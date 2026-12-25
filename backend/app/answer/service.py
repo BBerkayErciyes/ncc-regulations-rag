@@ -20,7 +20,7 @@ log = logging.getLogger(__name__)
 
 HITS = 5
 MAX_ATTEMPTS = 3
-# If the provider asks for a longer pause, the user gets the articles instead of waiting.
+# Someone is waiting for the answer, so a longer pause asked by the provider is cut to this.
 MAX_PAUSE_SECONDS = 8
 
 DISCLAIMERS = {
@@ -90,10 +90,10 @@ class AnswerService:
                 return output
             except LLMError as exc:
                 log.warning("answer attempt %d of %d failed: %s", attempt, MAX_ATTEMPTS, exc)
-                pause = exc.retry_after or 2 ** (attempt - 1) + random.random()
-                if not exc.retryable or attempt == MAX_ATTEMPTS or pause > MAX_PAUSE_SECONDS:
+                if not exc.retryable or attempt == MAX_ATTEMPTS:
                     return None
-            self._sleep(pause)
+                pause = exc.retry_after or 2 ** (attempt - 1) + random.random()
+            self._sleep(min(pause, MAX_PAUSE_SECONDS))
         return None
 
 

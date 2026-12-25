@@ -9,7 +9,7 @@ import pytest
 from app.answer.context import expand_to_articles
 from app.answer.gemini import GeminiProvider
 from app.answer.provider import LLMError, ModelAnswer, Prompt
-from app.answer.service import MAX_ATTEMPTS, AnswerService
+from app.answer.service import MAX_ATTEMPTS, MAX_PAUSE_SECONDS, AnswerService
 from app.config import settings
 from app.embed import DIMENSIONS
 from app.ingest.documents import Chunk, ListedDocument, ParsedDocument
@@ -247,20 +247,18 @@ def test_failures_are_retried_a_few_times_with_growing_pauses(library):
     assert 1 <= pauses[0] < pauses[1] <= 3
 
 
-def test_retry_follows_a_short_pause_asked_by_the_provider(library):
+@pytest.mark.parametrize(("asked", "pause"), [(5, 5), (60, MAX_PAUSE_SECONDS)])
+def test_retry_follows_the_pause_asked_by_the_provider_up_to_a_limit(library, asked, pause):
     pauses = []
-    provider = FakeProvider(LLMError("429", retry_after=5), good("A1"))
+    provider = FakeProvider(LLMError("429", retry_after=asked), good("A1"))
     hits = hits_for(library, (RULES, 5))
 
     assert service(library, hits, provider, pauses=pauses).ask("Exams?").status == "answered"
-    assert pauses == [5]
+    assert pauses == [pause]
 
 
-@pytest.mark.parametrize(
-    "error", [LLMError("bad key", retryable=False), LLMError("429", retry_after=60)]
-)
-def test_hopeless_failures_are_not_retried(library, error):
-    provider = FakeProvider(error)
+def test_hopeless_failures_are_not_retried(library):
+    provider = FakeProvider(LLMError("bad key", retryable=False))
     result = service(library, hits_for(library, (RULES, 5)), provider).ask("Exams?")
 
     assert result.status == "llm_unavailable"
