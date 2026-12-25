@@ -1,32 +1,16 @@
 """Runs the whole pipeline against a real database, with a fake site and a fake embedder."""
 
 import json
-import os
 from pathlib import Path
 
 import httpx
-import pytest
 
-from app.db import connect
-from app.ingest.embed import DIMENSIONS, OllamaEmbedder
+from app.embed import DIMENSIONS, OllamaEmbedder
 from app.ingest.fetch import Fetcher
 from app.ingest.pipeline import ingest
 
-DATABASE_URL = os.environ.get("TEST_DATABASE_URL")
 FIXTURES = Path(__file__).parent / "fixtures"
 SITE = "https://ncc.example.edu"
-
-pytestmark = pytest.mark.skipif(not DATABASE_URL, reason="TEST_DATABASE_URL is not set")
-
-
-@pytest.fixture
-def conn():
-    # Everything runs inside one transaction that is rolled back, so stored data is untouched.
-    with connect(DATABASE_URL) as connection:
-        connection.autocommit = False
-        connection.execute("DELETE FROM documents")
-        yield connection
-        connection.rollback()
 
 
 class FakeSite:

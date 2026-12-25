@@ -78,8 +78,9 @@ def replace_document(
             cur.executemany(
                 """
                 INSERT INTO chunks (document_id, ordinal, part, article_number, article_title,
-                                    clauses, language, content, content_hash, embedding)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                                    clauses, language, content, content_hash, embedding,
+                                    title_only)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                 """,
                 [
                     (
@@ -93,6 +94,7 @@ def replace_document(
                         chunk.content,
                         sha256(chunk.content.encode()).hexdigest(),
                         Vector(vector),
+                        chunk.title_only,
                     )
                     for chunk, vector in zip(chunks, embeddings, strict=True)
                 ],

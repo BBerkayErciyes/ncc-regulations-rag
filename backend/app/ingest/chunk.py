@@ -40,7 +40,8 @@ class Article:
 
 def chunk_document(lines: list[str]) -> list[Chunk]:
     chunks: list[Chunk] = []
-    for article in split_articles(lines):
+    for index, article in enumerate(split_articles(lines)):
+        title_only = index == 0 and is_title_block(article)
         for clauses, content in split_article(article.lines):
             chunks.append(
                 Chunk(
@@ -50,6 +51,7 @@ def chunk_document(lines: list[str]) -> list[Chunk]:
                     article_number=article.number,
                     article_title=article.title,
                     clauses=clauses,
+                    title_only=title_only,
                 )
             )
     return chunks
@@ -97,6 +99,15 @@ def is_part_name(lines: list[str], index: int) -> bool:
 def is_section_heading(line: str) -> bool:
     """A heading such as "Practical Courses:" in a document that has no articles."""
     return line.endswith(":") and len(line) <= MAX_HEADING_CHARS and is_title(line)
+
+
+def is_title_block(article: Article) -> bool:
+    """True for the lines above the first article when none of them is a sentence."""
+    return (
+        article.number is None
+        and article.title is None
+        and all(is_title(line) for line in article.lines)
+    )
 
 
 def take_title(previous: list[str]) -> str | None:

@@ -102,3 +102,12 @@ def test_numbering_warnings():
     assert numbering_warnings(["ARTICLE 1 – (1) a", "(2) b", "(1) c"]) == [
         "clauses of article 1 are not in sequence: 1, 2, 1"
     ]
+
+
+def test_only_a_block_of_bare_titles_is_title_only():
+    def first(*preamble):
+        return chunk_document([*preamble, "ARTICLE 1 – (1) Text."])[0]
+
+    assert first("Example Directive", "In case of discrepancy, Turkish applies").title_only
+    assert not first("Example Directive", "This directive regulates exchanges.").title_only
+    assert not first("PART I").title_only

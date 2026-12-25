@@ -9,11 +9,11 @@ from hashlib import sha256
 import httpx
 import psycopg
 
+from app.embed import EmbeddingError, OllamaEmbedder
 from app.ingest import store
 from app.ingest.chunk import MAX_CHARS, chunk_document, numbering_warnings
 from app.ingest.discover import discover
 from app.ingest.documents import Chunk, ListedDocument, ParsedDocument, ParseError
-from app.ingest.embed import EmbeddingError, OllamaEmbedder
 from app.ingest.fetch import Fetcher, FetchError, Response
 from app.ingest.language import detect_language
 from app.ingest.parse_html import parse_html
@@ -22,7 +22,7 @@ from app.ingest.parse_pdf import parse_pdf
 log = logging.getLogger(__name__)
 
 # Bump when parsing or chunking changes, so that stored documents are rebuilt.
-PARSER_VERSION = 1
+PARSER_VERSION = 2
 
 
 @dataclass

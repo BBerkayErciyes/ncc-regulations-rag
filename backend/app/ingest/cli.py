@@ -7,9 +7,9 @@ import psycopg
 
 from app.config import settings
 from app.db import connect
+from app.embed import OllamaEmbedder
 from app.ingest import store
 from app.ingest.documents import ParseError
-from app.ingest.embed import OllamaEmbedder
 from app.ingest.fetch import Fetcher, FetchError
 from app.ingest.pipeline import DocumentResult, IngestReport, ingest
 

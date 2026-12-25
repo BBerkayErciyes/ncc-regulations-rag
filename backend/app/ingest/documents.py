@@ -33,3 +33,4 @@ class Chunk:
     article_number: str | None = None
     article_title: str | None = None
     clauses: str | None = None  # "3" or "2-5"; None when the article is a single chunk
+    title_only: bool = False

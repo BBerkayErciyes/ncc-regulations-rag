@@ -18,10 +18,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+rerank = [
+    "huggingface-hub>=1.0",
+    "numpy>=2.0",
+    "onnxruntime>=1.20",
+    "tokenizers>=0.21",
+]
 dev = ["pytest>=8.3", "ruff>=0.9"]
 
 [project.scripts]
 ncc-ingest = "app.ingest.cli:main"
+ncc-eval = "app.evaluation.cli:main"
 
 [build-system]
 requires = ["setuptools>=75"]
@@ -39,3 +46,4 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"] # word lists read better as text
