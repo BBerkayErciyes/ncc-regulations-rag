@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "vitest"],
+  "categories": { "correctness": "error", "suspicious": "error" },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    // <output> and <fieldset> are read less reliably than the roles.
+    "jsx-a11y/prefer-tag-over-role": "off",
+    // Queries that throw when nothing matches are assertions too.
+    "vitest/expect-expect": [
+      "error",
+      { "assertFunctionNames": ["expect", "screen.getBy*", "screen.findBy*"] }
+    ],
+    "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }]
+  },
+  "ignorePatterns": ["dist"]
+}

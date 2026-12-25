@@ -17,7 +17,7 @@ Two columns, aligned to the left edge of the page, not centred:
 |---------------|------------------------------------------------------|
 | Examples      | question, one per line                               |
 |---------------|------------------------------------------------------|
-| Summary       | The question as heading, then the summary            |
+| Answer        | The summary                                          |
 |---------------|------------------------------------------------------|
 | Article       | Title of the article                                 |
 | 12            | Document · official page                             |
@@ -63,13 +63,16 @@ Motion: one, the line that moves while an answer is being written. It stands sti
 | State | From | What is shown |
 | --- | --- | --- |
 | Empty | start | Example questions; one click asks |
-| Loading | request sent | The question, a moving line and how long it usually takes. After 12 s: that it is taking longer. The button is inactive |
+| Loading | request sent | A moving line and how long it usually takes. After 12 s: that it is taking longer. The button is inactive |
 | Answered | `answered` | Summary, then its sources |
 | Refused | `refused` | That no basis was found, which does not mean there is no rule; what to try; link to the official list |
 | No summary | `llm_unavailable` | That no summary could be written, retry, and the articles that were found, marked as unchecked |
 | Rate limited | HTTP 429 | How long to wait, from `Retry-After`; retry becomes active when the time is over |
 | Network error | no response within 150 s | Check the connection, retry |
 | Service error | any other status | The service has a problem, retry |
+
+The question stays in the text field. When the reader changes it, the question that was asked appears
+above its answer.
 
 The limit of 150 s is above the longest time the server needs when every attempt fails.
 

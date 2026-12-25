@@ -20,6 +20,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 
+# screenshots of the interface, for review
+frontend/screenshots/
+
 # editors
 .idea/
 .vscode/
