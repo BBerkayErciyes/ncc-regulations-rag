@@ -4,8 +4,8 @@ A question answering assistant over the public METU Northern Cyprus Campus regul
 directives ([list](https://ncc.metu.edu.tr/node/792)). Users ask in Turkish or English and get
 answers that cite the article they come from.
 
-Status: phases 1 (scaffold, schema, ingestion) and 2 (retrieval and its evaluation) are
-implemented. Sections marked *planned* are agreed but not built yet.
+Status: phases 1 (scaffold, schema, ingestion), 2 (retrieval and its evaluation) and 3 (answers with
+citations) are implemented. The web interface is not built yet.
 
 ## Stack
 
@@ -15,7 +15,7 @@ implemented. Sections marked *planned* are agreed but not built yet.
 | Storage and search | PostgreSQL + pgvector |
 | Frontend | React, TypeScript, Vite |
 | Embeddings | bge-m3 through a local Ollama |
-| Answer generation (*planned*) | `LLMProvider` interface: Gemini free tier (Flash-Lite) or Ollama |
+| Answer generation | `LLMProvider` interface with one implementation: Gemini, a free-tier Flash-Lite model |
 | Packaging | Docker Compose |
 
 There is no LangChain and no message queue: the pipeline is a few plain functions, and
@@ -106,9 +106,26 @@ little to offer Turkish questions; those rely on the multilingual vectors.
 refusal threshold on one half of the questions to report it on the other. `ncc-eval review` exports
 a checklist for verifying the labels by hand.
 
-## Answers (*planned*)
+## Answers
 
-- **Refusal.** When nothing relevant is found, the assistant says so instead of answering.
-- **Checked citations.** Every citation in an answer must refer to a chunk that was retrieved for
-  that question. Others are rejected.
-- **Providers.** `LLMProvider` hides whether Gemini or a local Ollama model writes the answer.
+`POST /api/answer` and the `ncc-ask` command answer a question from the regulations, or refuse.
+
+```
+question -> dense search (top 5) -> threshold gate -> expand hits to full articles
+         -> LLM -> citation check -> response
+```
+
+- **Two refusals.** Below the similarity threshold the LLM is not called at all. Above it, the model
+  can still say that the articles do not contain the answer.
+- **Whole articles.** Each hit is expanded to every chunk of its article. Text without an article
+  number is expanded only to its own section.
+- **Checked citations.** The model may only cite articles that were sent for that question. An answer
+  without a valid citation is never returned. Titles and URLs come from the database.
+- **Failure.** After a few attempts the response is `llm_unavailable`, with the retrieved articles and
+  no generated answer.
+- **Provider.** `LLMProvider` hides which model writes the answer. Gemini is the only implementation;
+  there is no local fallback.
+
+[ADR 2](adr/0002-answer-generation.md) has the reasons and the details.
+
+`ncc-eval answers` runs the question set through the whole pipeline with the real model.
