@@ -6,7 +6,7 @@ them.
 
 ## Layout
 
-Two columns, aligned to the left edge of the page, not centred:
+Two columns, centred on the page as one block. The text in them is left-aligned:
 
 ```
 | margin 8.5rem | text, at most 42rem                                  |
@@ -30,9 +30,9 @@ The margin holds what a handbook puts there: labels and article numbers. Below 4
 column. Labels move above their text, and an article number stays to the left of its title, while
 the full text uses the whole width.
 
-The notice at the bottom sticks to the window, so it is visible in every state. On windows lower
-than 30rem, for example a phone on its side or a page at 400% zoom, it is at the end of the page
-instead, where it does not cover the text.
+The notice at the bottom sticks to the window, so it is visible in every state. In one column, and
+on windows lower than 30rem, it is at the end of the page instead, where it does not cover the text.
+In one column a short line under the answer says "AI summary, check the article".
 
 ## Tokens
 
@@ -64,7 +64,7 @@ Motion: one, the line that moves while an answer is being written. It stands sti
 | --- | --- | --- |
 | Empty | start | Example questions; one click asks |
 | Loading | request sent | A moving line and how long it usually takes. After 12 s: that it is taking longer. The button is inactive |
-| Answered | `answered` | Summary, then its sources |
+| Answered | `answered` | The direct answer as a paragraph, its conditions as a list, then the sources, best match of the search first |
 | Refused | `refused` | That no basis was found, which does not mean there is no rule; what to try; link to the official list |
 | No summary | `llm_unavailable` | That no summary could be written, retry, and the articles that were found, marked as unchecked |
 | Rate limited | HTTP 429 | How long to wait, from `Retry-After`; retry becomes active when the time is over |

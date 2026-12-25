@@ -37,7 +37,8 @@ changes it. Requests set `store=false`, so that Google does not keep them for la
 `thinking_level=medium` (see the comparison below; translation uses `minimal`).
 Sampling parameters are not set; this model ignores them. There is no local fallback model.
 
-**Structured output.** The model returns `answerable`, `answer` and `cited_ids`. The IDs are short
+**Structured output.** The model returns `answerable`, `answer` (the direct answer in one or two
+sentences), `conditions` (what it depends on, one point each) and `cited_ids`. The IDs are short
 labels made up for each request (`A1`, `A2`, ...).
 
 **Prompt.** The rules ask for every condition, exception and deadline that can change the answer, and
@@ -65,7 +66,7 @@ Other errors, such as a missing or wrong key, are not retried.
 After that the response has the status `llm_unavailable`, no answer, and the retrieved articles.
 The SDK's own retries are off, so that there is one limit and not two.
 
-**Response.** `status` (`answered`, `refused`, `llm_unavailable`), `answer`, `citations` (document,
+**Response.** `status` (`answered`, `refused`, `llm_unavailable`), `answer`, `conditions`, `citations` (document,
 article number, title, source URL), `retrieved_articles` (only for `llm_unavailable`) and a
 `disclaimer` that the Turkish version of the regulations is binding. The answer and the disclaimer
 are in the language of the question, which is detected by code and not left to the model.

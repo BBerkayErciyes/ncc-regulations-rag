@@ -55,6 +55,7 @@ const en = {
   answered: (sources: number) =>
     `The summary is ready, with ${sources} ${sources === 1 ? 'source' : 'sources'}.`,
 
+  checkNote: 'AI summary, check the article',
   notice: 'AI summary, may miss conditions; the Turkish text of the regulations is binding.',
   unofficial: 'Unofficial student project.',
 }
@@ -112,6 +113,7 @@ const tr: typeof en = {
 
   answered: (sources) => `Özet hazır, ${sources} kaynak var.`,
 
+  checkNote: 'Yapay zekâ özeti, maddeye bakın',
   notice: 'Yapay zekâ özeti, koşulları atlayabilir; yönetmeliklerin Türkçe metni bağlayıcıdır.',
   unofficial: 'Resmî olmayan öğrenci projesi.',
 }

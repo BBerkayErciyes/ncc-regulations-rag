@@ -71,8 +71,9 @@ curl http://127.0.0.1:8001/api/answer -H "Content-Type: application/json" \
 | Field | Meaning |
 | --- | --- |
 | `status` | `answered`, `refused` (the regulations do not seem to answer it) or `llm_unavailable` |
-| `answer` | The answer in the language of the question; `null` unless `answered` |
-| `citations` | Document, article number, title, source URL and full text of every article the answer relies on |
+| `answer` | The direct answer, in the language of the question; `null` unless `answered` |
+| `conditions` | What the answer depends on: conditions, exceptions, deadlines, rules for other groups |
+| `citations` | Document, article number, title, source URL and full text of every article the answer relies on, best match of the search first |
 | `retrieved_articles` | For `llm_unavailable` only: the articles that were found, in the same form |
 | `disclaimer` | A reminder that the Turkish version of the regulations is binding |
 

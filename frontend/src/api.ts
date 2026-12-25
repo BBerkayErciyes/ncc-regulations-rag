@@ -10,7 +10,15 @@ export interface SourceArticle {
 
 /** The body of a successful `POST /api/answer`. */
 export type AnswerResponse =
-  | { status: 'answered'; answer: string; citations: SourceArticle[] }
+  | {
+      status: 'answered'
+      /** The direct answer, in a sentence or two. */
+      answer: string
+      /** What it depends on, one point each. */
+      conditions: string[]
+      /** The best match of the search first. */
+      citations: SourceArticle[]
+    }
   | { status: 'refused' }
   | { status: 'llm_unavailable'; retrieved_articles: SourceArticle[] }
 
@@ -60,6 +68,8 @@ function isAnswerResponse(body: unknown): body is AnswerResponse {
       return (
         'answer' in body &&
         typeof body.answer === 'string' &&
+        'conditions' in body &&
+        Array.isArray(body.conditions) &&
         'citations' in body &&
         Array.isArray(body.citations)
       )

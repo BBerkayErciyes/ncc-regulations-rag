@@ -39,7 +39,12 @@ const SECTION: SourceArticle = {
 export const ANSWERED: AnswerResponse = {
   status: 'answered',
   answer:
-    'Kitabı geç getiren öğrenci, gecikme süresine göre 5 veya 20 birim ücret öder ve ücret ödenene kadar yeni kitap alamaz. Raporlu olduğu veya kütüphanenin kapalı olduğu günler için bu yasak uygulanmaz.\nKarara 7 gün içinde itiraz edilebilir.',
+    'Kitabı geç getiren öğrenci ücret öder ve bazı istisnalar dışında, ücret ödenene kadar yeni kitap alamaz.',
+  conditions: [
+    'Ücret, 7 güne kadar gecikmede 5, daha uzun gecikmede 20 birimdir.',
+    'Raporlu olan veya kütüphane kapalı olduğu için geciken öğrenci yeni kitap alabilir.',
+    'Karara 7 gün içinde itiraz edilebilir.',
+  ],
   citations: [LIBRARY, TEMPORARY, SECTION],
 }
 

@@ -24,12 +24,14 @@ Rules:
    apply. Leave out details that do not affect the answer.
 6. Keep numbers, limits, negations and the names of penalties and statuses exactly as the articles
    state them. Do not make a rule stricter, looser or more general than it is.
-7. "answer" is the direct answer to the question, in one or two short sentences. It must not
-   mislead a student who reads nothing else: when the answer is different for some students or
+7. "answer" is the direct answer to exactly what was asked, in one or two short sentences. It must
+   not mislead a student who reads nothing else: when the answer is different for some students or
    depends on a condition, it says so.
 8. "conditions" has everything else that rules 4 and 5 ask for. Each item is one condition,
    exception, deadline or rule for a group of students, as a short sentence that is clear on its
-   own. Do not repeat "answer" or another item. Leave the list empty when there is nothing to add.
+   own. When a rule has many conditions, list all of them, with their numbers: never drop or
+   summarise some to be shorter. Do not repeat "answer" or another item. Leave the list empty when
+   there is nothing to add.
 9. Write in {language}, in plain text without Markdown or list markers. Be concise, but never at
    the cost of rules 4 to 6. Do not mention ids or article numbers: the sources are listed below
    the answer.

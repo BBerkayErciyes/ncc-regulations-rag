@@ -37,7 +37,7 @@ test.each([
   ['an error status', new Response('{}', { status: 503 })],
   ['a page instead of JSON', new Response('<html>')],
   ['an unknown status', Response.json({ status: 'new' })],
-  ['an answer without sources', Response.json({ status: 'answered', answer: 'Yes.' })],
+  ['an answer without sources', Response.json({ status: 'answered', answer: 'Yes.', conditions: [] })],
 ])('is a service error: %s', async (_, response) => {
   respond(response)
   expect(await askQuestion('Fee?')).toEqual({ status: 'service_error' })

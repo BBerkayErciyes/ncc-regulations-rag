@@ -46,11 +46,19 @@ function Summary({ t, outcome, onRetry }: Pick<Props, 't' | 'outcome' | 'onRetry
   switch (outcome.status) {
     case 'answered':
       return (
-        <div className="answer" lang={languageOf(outcome.answer)}>
-          {outcome.answer.split(/\n+/).map((paragraph, index) => (
-            <p key={index}>{paragraph}</p>
-          ))}
-        </div>
+        <>
+          <div className="answer" lang={languageOf(outcome.answer)}>
+            <p>{outcome.answer}</p>
+            {outcome.conditions.length > 0 && (
+              <ul>
+                {outcome.conditions.map((condition, index) => (
+                  <li key={index}>{condition}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <p className="check-note">{t.checkNote}</p>
+        </>
       )
     case 'refused':
       return (

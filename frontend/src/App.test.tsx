@@ -78,6 +78,8 @@ test('answered: shows the answer and its sources', async () => {
 
   const answer = await screen.findByText(/^Kitabı geç getiren/)
   expect(answer.closest('[lang]')?.getAttribute('lang')).toBe('tr')
+  expect(within(answer.parentElement!).getAllByRole('listitem')).toHaveLength(3)
+  screen.getByText(t.checkNote)
   screen.getByRole('heading', { name: 'Is there a fee?' })
   expect(screen.getByRole('status').textContent).toBe('The summary is ready, with 3 sources.')
 
@@ -185,4 +187,11 @@ test('the question is repeated above the answer once the text field shows anothe
   expect(heading.className).toBe('visually-hidden')
   await user.type(screen.getByLabelText(t.question), ' And')
   expect(heading.className).toBe('asked')
+})
+
+test('an answer without conditions has no empty list', async () => {
+  reply(() => Response.json({ ...ANSWERED, conditions: [], citations: [] }))
+  await ask()
+  const answer = await screen.findByText(/^Kitabı geç getiren/)
+  expect(within(answer.parentElement!).queryByRole('list')).toBeNull()
 })
