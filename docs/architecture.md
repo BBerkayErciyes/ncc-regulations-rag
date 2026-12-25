@@ -111,16 +111,20 @@ a checklist for verifying the labels by hand.
 `POST /api/answer` and the `ncc-ask` command answer a question from the regulations, or refuse.
 
 ```
-question -> dense search (top 5) -> threshold gate -> expand hits to full articles
-         -> LLM -> citation check -> response
+question -> dense search -> threshold gate
+         -> Turkish question: translate to English, search again, merge the rankings
+         -> top 8 chunks, expanded to full articles -> LLM -> output check -> response
 ```
 
 - **Two refusals.** Below the similarity threshold the LLM is not called at all. Above it, the model
   can still say that the articles do not contain the answer.
+- **Translated query.** The regulations are in English, so a Turkish question that passes the gate is
+  also searched in English. That costs a second call to the model.
 - **Whole articles.** Each hit is expanded to every chunk of its article. Text without an article
   number is expanded only to its own section.
-- **Checked citations.** The model may only cite articles that were sent for that question. An answer
-  without a valid citation is never returned. Titles and URLs come from the database.
+- **Checked output.** The model may only cite articles that were sent for that question. An answer
+  without a valid citation is never returned. Titles and URLs come from the
+  database. Text with letters of another language is rejected too.
 - **Failure.** After a few attempts the response is `llm_unavailable`, with the retrieved articles and
   no generated answer.
 - **Provider.** `LLMProvider` hides which model writes the answer. Gemini is the only implementation;
@@ -128,4 +132,5 @@ question -> dense search (top 5) -> threshold gate -> expand hits to full articl
 
 [ADR 2](adr/0002-answer-generation.md) has the reasons and the details.
 
-`ncc-eval answers` runs the question set through the whole pipeline with the real model.
+`ncc-eval answers` runs the question set through the whole pipeline with the real model. It counts
+refusals and citations; whether an answer is correct has to be read.

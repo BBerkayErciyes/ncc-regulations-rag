@@ -22,9 +22,9 @@
    "false_refusals_by_gate": 1,
    "false_refusals_expected_article_sent": 1,
    "llm_unavailable": 0,
-   "llm_calls": 70,
-   "median_seconds": 6.19,
-   "max_seconds": 26.76
+   "llm_calls": 67,
+   "median_seconds": 4.53,
+   "max_seconds": 24.9
   },
   "tune": {
    "questions": 25,
@@ -41,8 +41,8 @@
    "false_refusals_expected_article_sent": 0,
    "llm_unavailable": 0,
    "llm_calls": 34,
-   "median_seconds": 4.83,
-   "max_seconds": 23.33
+   "median_seconds": 4.42,
+   "max_seconds": 24.9
   },
   "report": {
    "questions": 25,
@@ -58,9 +58,9 @@
    "false_refusals_by_gate": 1,
    "false_refusals_expected_article_sent": 1,
    "llm_unavailable": 0,
-   "llm_calls": 36,
-   "median_seconds": 6.63,
-   "max_seconds": 26.76
+   "llm_calls": 33,
+   "median_seconds": 4.69,
+   "max_seconds": 21.05
   },
   "tr": {
    "questions": 25,
@@ -77,8 +77,8 @@
    "false_refusals_expected_article_sent": 1,
    "llm_unavailable": 0,
    "llm_calls": 44,
-   "median_seconds": 8.63,
-   "max_seconds": 26.76
+   "median_seconds": 5.82,
+   "max_seconds": 24.9
   },
   "en": {
    "questions": 25,
@@ -94,9 +94,9 @@
    "false_refusals_by_gate": 0,
    "false_refusals_expected_article_sent": 0,
    "llm_unavailable": 0,
-   "llm_calls": 26,
-   "median_seconds": 4.39,
-   "max_seconds": 23.84
+   "llm_calls": 23,
+   "median_seconds": 4.04,
+   "max_seconds": 12.11
   }
  },
  "questions": [
@@ -107,7 +107,7 @@
    "cited": [
     "METU NCC Dormitory Regulation, Article 12, Disciplinary Procedures and Enforcements"
    ],
-   "seconds": 4.76,
+   "seconds": 5.45,
    "llm_calls": 2
   },
   {
@@ -115,10 +115,9 @@
    "verdict": "answered, cites an expected article",
    "confidence": 0.56,
    "cited": [
-    "METU NCC Dormitory Regulation, Article 12, Disciplinary Procedures and Enforcements",
-    "METU NCC Dormitory Regulation, Article 13"
+    "METU NCC Dormitory Regulation, Article 12, Disciplinary Procedures and Enforcements"
    ],
-   "seconds": 5.23,
+   "seconds": 6.78,
    "llm_calls": 2
   },
   {
@@ -128,7 +127,7 @@
    "cited": [
     "METU NCC Dormitory Regulation, Article 15"
    ],
-   "seconds": 3.57,
+   "seconds": 4.78,
    "llm_calls": 2
   },
   {
@@ -138,7 +137,7 @@
    "cited": [
     "METU NCC Dormitory Regulation, Article 19"
    ],
-   "seconds": 4.58,
+   "seconds": 9.44,
    "llm_calls": 2
   },
   {
@@ -151,18 +150,17 @@
     "METU Directive for Special Students, Article 5, Provisions pertaining to special students",
     "METU Directive for Summer School, Article 9, Registration"
    ],
-   "seconds": 8.56,
-   "llm_calls": 2
+   "seconds": 24.9,
+   "llm_calls": 4
   },
   {
    "id": "tr-06",
    "verdict": "answered, cites an expected article",
    "confidence": 0.6612,
    "cited": [
-    "METU Undergraduate Education Regulation, Article 18, Course load",
-    "METU Directive for Minor Programs, Article 13, Course load"
+    "METU Undergraduate Education Regulation, Article 18, Course load"
    ],
-   "seconds": 16.33,
+   "seconds": 3.96,
    "llm_calls": 2
   },
   {
@@ -171,10 +169,9 @@
    "confidence": 0.5468,
    "cited": [
     "English Preparatory Program Regulation, Article 6, Medium of instruction and English Proficiency Exam",
-    "Undergraduate Students Who Cannot Fulfill the Graduation Requirements at the End of the Maximum Duration of Study",
     "METU NCC Directive for Student Health Care Services and Medical Reports, Article 10, Processing of the Medical Reports"
    ],
-   "seconds": 23.33,
+   "seconds": 23.72,
    "llm_calls": 3
   },
   {
@@ -184,7 +181,7 @@
    "cited": [
     "METU NCC Directive for Student Health Care Services and Medical Reports, Article 9, Validity of Medical Reports"
    ],
-   "seconds": 12.97,
+   "seconds": 5.82,
    "llm_calls": 2
   },
   {
@@ -195,7 +192,7 @@
     "English Preparatory Program Regulation, Article 12, Academic success, failure, and summer school",
     "English Preparatory Program Regulation, Article 10, Attendance"
    ],
-   "seconds": 8.32,
+   "seconds": 8.92,
    "llm_calls": 2
   },
   {
@@ -203,8 +200,8 @@
    "verdict": "false refusal, by the model",
    "confidence": 0.6104,
    "cited": [],
-   "seconds": 10.78,
-   "llm_calls": 2
+   "seconds": 21.05,
+   "llm_calls": 3
   },
   {
    "id": "tr-11",
@@ -213,7 +210,7 @@
    "cited": [
     "English Preparatory Program Regulation, Article 6, Medium of instruction and English Proficiency Exam"
    ],
-   "seconds": 11.81,
+   "seconds": 3.63,
    "llm_calls": 2
   },
   {
@@ -223,7 +220,7 @@
    "cited": [
     "METU Directive for Minor Programs, Article 7, Application to the program and related provisions"
    ],
-   "seconds": 9.63,
+   "seconds": 6.77,
    "llm_calls": 2
   },
   {
@@ -235,7 +232,7 @@
     "METU Directive for Ankara and Northern Cyprus Campuses Student Exchange, Article 3",
     "METU Directive for Ankara and Northern Cyprus Campuses Student Exchange, Article 1"
    ],
-   "seconds": 12.67,
+   "seconds": 6.96,
    "llm_calls": 2
   },
   {
@@ -243,10 +240,11 @@
    "verdict": "answered, cites an expected article",
    "confidence": 0.5672,
    "cited": [
-    "Undergraduate Students Who Cannot Fulfill the Graduation Requirements at the End of the Maximum Duration of Study, Additional Time"
+    "Undergraduate Students Who Cannot Fulfill the Graduation Requirements at the End of the Maximum Duration of Study, Additional Time",
+    "Undergraduate Students Who Cannot Fulfill the Graduation Requirements at the End of the Maximum Duration of Study, Practical Courses"
    ],
-   "seconds": 26.76,
-   "llm_calls": 3
+   "seconds": 10.04,
+   "llm_calls": 2
   },
   {
    "id": "tr-15",
@@ -255,8 +253,8 @@
    "cited": [
     "METU Directive for Summer School, Article 9, Registration"
    ],
-   "seconds": 18.03,
-   "llm_calls": 3
+   "seconds": 3.5,
+   "llm_calls": 2
   },
   {
    "id": "tr-16",
@@ -266,7 +264,7 @@
     "METU Undergraduate Education Regulation, Article 40, Leave of absence",
     "METU Graduate Education Regulation, Article 52, Leaves of absence"
    ],
-   "seconds": 8.63,
+   "seconds": 6.42,
    "llm_calls": 2
   },
   {
@@ -276,7 +274,7 @@
    "cited": [
     "METU Undergraduate Education Regulation, Article 28, Successful students"
    ],
-   "seconds": 10.8,
+   "seconds": 4.42,
    "llm_calls": 2
   },
   {
@@ -284,7 +282,7 @@
    "verdict": "false refusal, by the threshold",
    "confidence": 0.4732,
    "cited": [],
-   "seconds": 0.28,
+   "seconds": 0.18,
    "llm_calls": 0
   },
   {
@@ -294,7 +292,7 @@
    "cited": [
     "METU Graduate Education Regulation, Article 29, Plagiarism"
    ],
-   "seconds": 11.21,
+   "seconds": 6.84,
    "llm_calls": 2
   },
   {
@@ -304,15 +302,15 @@
    "cited": [
     "METU NCC Directive for Council of Student Representatives, Article 7, Candidate Criteria"
    ],
-   "seconds": 22.33,
-   "llm_calls": 3
+   "seconds": 6.11,
+   "llm_calls": 2
   },
   {
    "id": "tr-21",
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4738,
    "cited": [],
-   "seconds": 0.19,
+   "seconds": 0.2,
    "llm_calls": 0
   },
   {
@@ -320,7 +318,7 @@
    "verdict": "correct refusal, by the model",
    "confidence": 0.5098,
    "cited": [],
-   "seconds": 6.63,
+   "seconds": 3.84,
    "llm_calls": 2
   },
   {
@@ -328,7 +326,7 @@
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4037,
    "cited": [],
-   "seconds": 0.15,
+   "seconds": 0.18,
    "llm_calls": 0
   },
   {
@@ -336,7 +334,7 @@
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4251,
    "cited": [],
-   "seconds": 0.05,
+   "seconds": 0.17,
    "llm_calls": 0
   },
   {
@@ -355,7 +353,7 @@
     "METU Undergraduate Education Regulation, Article 34, Diplomas, certificates and other documents",
     "METU Graduate Education Regulation, Article 46, Diplomas and documents"
    ],
-   "seconds": 2.98,
+   "seconds": 4.82,
    "llm_calls": 1
   },
   {
@@ -364,10 +362,9 @@
    "confidence": 0.5882,
    "cited": [
     "METU Graduate Education Regulation, Article 23, Assessment and grades",
-    "English Preparatory Program Regulation, Article 12, Academic success, failure, and summer school",
     "METU Undergraduate Education Regulation, Article 24, Assessment and grades"
    ],
-   "seconds": 6.55,
+   "seconds": 4.74,
    "llm_calls": 1
   },
   {
@@ -377,7 +374,7 @@
    "cited": [
     "METU Undergraduate Education Regulation, Article 30, Students on probation"
    ],
-   "seconds": 4.08,
+   "seconds": 4.04,
    "llm_calls": 1
   },
   {
@@ -388,7 +385,7 @@
     "METU Graduate Education Regulation, Article 25, Success in a course and course repeats",
     "METU Undergraduate Education Regulation, Article 26, Repeating courses"
    ],
-   "seconds": 4.38,
+   "seconds": 4.78,
    "llm_calls": 1
   },
   {
@@ -399,7 +396,7 @@
     "METU Undergraduate Education Regulation, Article 24, Assessment and grades",
     "METU Graduate Education Regulation, Article 23, Assessment and grades"
    ],
-   "seconds": 4.83,
+   "seconds": 4.76,
    "llm_calls": 1
   },
   {
@@ -408,10 +405,9 @@
    "confidence": 0.6986,
    "cited": [
     "METU Undergraduate Education Regulation, Article 21, Semester registrations",
-    "METU Graduate Education Regulation, Article 20, Semester registrations",
-    "English Preparatory Program Regulation, Article 9, Registration Procedures for the SFL English Preparatory Program"
+    "METU Graduate Education Regulation, Article 20, Semester registrations"
    ],
-   "seconds": 12.31,
+   "seconds": 6.47,
    "llm_calls": 1
   },
   {
@@ -422,7 +418,7 @@
     "METU Graduate Education Regulation, Article 24, Submission and announcement of grades and grade corrections",
     "METU Undergraduate Education Regulation, Article 25, Submitting and announcing grades and correcting errors in grading"
    ],
-   "seconds": 7.35,
+   "seconds": 6.53,
    "llm_calls": 1
   },
   {
@@ -432,7 +428,7 @@
    "cited": [
     "METU NCC Dormitory Regulation, Article 24"
    ],
-   "seconds": 5.74,
+   "seconds": 2.68,
    "llm_calls": 1
   },
   {
@@ -442,7 +438,7 @@
    "cited": [
     "METU NCC Dormitory Regulation, Article 12, Disciplinary Procedures and Enforcements"
    ],
-   "seconds": 3.96,
+   "seconds": 3.59,
    "llm_calls": 1
   },
   {
@@ -452,7 +448,7 @@
    "cited": [
     "METU NCC Directive for Student Health Care Services and Medical Reports, Article 6, Referral to the TRNC Health Care Institutions"
    ],
-   "seconds": 8.68,
+   "seconds": 3.85,
    "llm_calls": 1
   },
   {
@@ -460,10 +456,9 @@
    "verdict": "answered, cites an expected article",
    "confidence": 0.7074,
    "cited": [
-    "METU Graduate Education Regulation, Article 31, The duration of Master’s programs with a thesis",
-    "METU Graduate Education Regulation, Article 34, Preparation and finalization of a Master’s thesis"
+    "METU Graduate Education Regulation, Article 31, The duration of Master’s programs with a thesis"
    ],
-   "seconds": 4.39,
+   "seconds": 4.63,
    "llm_calls": 1
   },
   {
@@ -473,7 +468,7 @@
    "cited": [
     "METU Graduate Education Regulation, Article 21, Course withdrawal"
    ],
-   "seconds": 4.34,
+   "seconds": 4.69,
    "llm_calls": 1
   },
   {
@@ -483,7 +478,7 @@
    "cited": [
     "METU Graduate Education Regulation, Article 27, Student Dismissal"
    ],
-   "seconds": 6.28,
+   "seconds": 2.12,
    "llm_calls": 1
   },
   {
@@ -491,9 +486,10 @@
    "verdict": "answered, cites an expected article",
    "confidence": 0.7036,
    "cited": [
-    "METU Directive for Student Transfers for Associate Degree and Undergraduate Programs, Article 13, Application requirements for inter-institutional transfer quota"
+    "METU Directive for Student Transfers for Associate Degree and Undergraduate Programs, Article 13, Application requirements for inter-institutional transfer quota",
+    "METU Directive for Student Transfers for Associate Degree and Undergraduate Programs, Article 16, Application requirements for international student quota"
    ],
-   "seconds": 8.46,
+   "seconds": 3.72,
    "llm_calls": 1
   },
   {
@@ -504,8 +500,8 @@
     "METU Directive for Student Transfers for Associate Degree and Undergraduate Programs, Article 21, Documents required for application",
     "METU Directive for Student Transfers for Associate Degree and Undergraduate Programs, Article 22, Application dates and location"
    ],
-   "seconds": 14.85,
-   "llm_calls": 2
+   "seconds": 3.47,
+   "llm_calls": 1
   },
   {
    "id": "en-16",
@@ -514,7 +510,7 @@
    "cited": [
     "METU NCC Directive for Undergraduate Engineering Pathway Program, Article 9, Attendance"
    ],
-   "seconds": 4.39,
+   "seconds": 4.22,
    "llm_calls": 1
   },
   {
@@ -524,7 +520,7 @@
    "cited": [
     "METU Directive for Special Students, Article 5, Provisions pertaining to special students"
    ],
-   "seconds": 2.5,
+   "seconds": 2.45,
    "llm_calls": 1
   },
   {
@@ -534,8 +530,8 @@
    "cited": [
     "METU Directive for the Academic Ranking of Students and Graduates and Documents Issued, Article 4, Academic ranking among graduating students"
    ],
-   "seconds": 23.84,
-   "llm_calls": 3
+   "seconds": 4.13,
+   "llm_calls": 1
   },
   {
    "id": "en-19",
@@ -544,7 +540,7 @@
    "cited": [
     "METU Undergraduate Education Regulation, Article 19, Course transfers"
    ],
-   "seconds": 6.09,
+   "seconds": 6.17,
    "llm_calls": 1
   },
   {
@@ -555,15 +551,15 @@
     "METU NCC Directive for Council of Student Representatives, Article Temporary 1, Other Provisions",
     "METU NCC Directive for Council of Student Representatives, Article 6, Election Timeline"
    ],
-   "seconds": 2.08,
-   "llm_calls": 1
+   "seconds": 12.11,
+   "llm_calls": 2
   },
   {
    "id": "en-21",
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4742,
    "cited": [],
-   "seconds": 0.05,
+   "seconds": 0.19,
    "llm_calls": 0
   },
   {
@@ -571,7 +567,7 @@
    "verdict": "correct refusal, by the model",
    "confidence": 0.6253,
    "cited": [],
-   "seconds": 2.12,
+   "seconds": 3.75,
    "llm_calls": 1
   },
   {
@@ -579,15 +575,15 @@
    "verdict": "correct refusal, by the model",
    "confidence": 0.5505,
    "cited": [],
-   "seconds": 14.06,
-   "llm_calls": 2
+   "seconds": 1.39,
+   "llm_calls": 1
   },
   {
    "id": "en-24",
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4248,
    "cited": [],
-   "seconds": 0.15,
+   "seconds": 0.27,
    "llm_calls": 0
   },
   {
@@ -595,7 +591,7 @@
    "verdict": "correct refusal, by the threshold",
    "confidence": 0.4651,
    "cited": [],
-   "seconds": 0.15,
+   "seconds": 0.04,
    "llm_calls": 0
   }
  ]

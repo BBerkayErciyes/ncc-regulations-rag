@@ -70,9 +70,9 @@ still starts; answers then have the status `llm_unavailable`.
 
 ### What is sent to Google
 
-When a question passes the relevance check, **the question itself and up to five articles of the
-public regulations** are sent to the Gemini API, with fixed instructions. Nothing else is sent. Embeddings and search run
-locally, and a question that fails the check is not sent at all.
+When a question passes the relevance check, **the question itself and up to eight articles of the
+public regulations** are sent to the Gemini API, with fixed instructions. A Turkish question is sent
+twice, first to be translated for the search. Nothing else is sent. Embeddings and search run locally, and a question that fails the check is not sent at all.
 
 What the [Gemini API terms](https://ai.google.dev/gemini-api/terms) (effective March 23, 2026, read
 on December 25, 2026) say about the free tier:
@@ -118,7 +118,10 @@ ncc-eval answers                    # answers every question with the real model
 
 `ncc-eval answers` needs the Gemini key. It paces itself to about `--rpm` requests per minute (8 by
 default), saves each result at once and continues where it stopped when it is run again. The answers go to
-`eval/answers.md` for reading, which is not committed either.
+`eval/answers.md` for reading, which is not committed either. `--split`, `--hits`, `--threshold`,
+`--translate` and `--thinking` compare other setups. Replies are cached, so that the same request is
+not paid for twice; `--sample NAME` asks anew. The table counts answers that cite an expected article,
+which is not a measure of correct answers.
 
 The 50 questions are in `backend/eval/questions.json`. Their labels are
 `ai-reviewed`: **written by an AI and reviewed by an AI, not verified by a person**. The review file
