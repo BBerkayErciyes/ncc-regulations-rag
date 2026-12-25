@@ -8,6 +8,7 @@ from dataclasses import dataclass, field, replace
 
 import psycopg
 
+from app.config import settings
 from app.embed import OllamaEmbedder
 from app.retrieval.language import is_turkish
 from app.retrieval.rerank import Reranker
@@ -35,8 +36,8 @@ class Variant:
 
 
 VARIANTS = {
-    "dense": Variant(threshold=0.5094),
-    "hybrid": Variant(full_text=True, threshold=0.5094),
+    "dense": Variant(threshold=settings.dense_threshold),
+    "hybrid": Variant(full_text=True, threshold=settings.dense_threshold),
     "hybrid-translate": Variant(full_text=True, translate=True, threshold=0.5693),
     "dense-rerank": Variant(rerank=True, threshold=0.0005),
 }
