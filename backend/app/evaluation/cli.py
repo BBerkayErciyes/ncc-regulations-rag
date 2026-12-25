@@ -10,13 +10,13 @@ import psycopg
 
 from app.config import settings
 from app.db import connect
-from app.embed import EmbeddingError, OllamaEmbedder
+from app.embed import EmbeddingError
 from app.evaluation.questions import load_questions
 from app.evaluation.review import expected_chunks, review_markdown
 from app.evaluation.run import Outcome, run_variant, summarise
-from app.retrieval.rerank import MODEL_FILE, REPOSITORY, Reranker, RerankerUnavailable
-from app.retrieval.service import VARIANTS, Retriever
-from app.retrieval.translate import OllamaTranslator
+from app.factory import build_retriever
+from app.retrieval.rerank import MODEL_FILE, REPOSITORY, RerankerUnavailable
+from app.retrieval.service import VARIANTS
 
 
 def ranking_table(summaries: dict[str, dict]) -> str:
@@ -83,11 +83,7 @@ def main() -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
     sys.stdout.reconfigure(encoding="utf-8")
     questions = load_questions(args.questions)
-    retriever = Retriever(
-        OllamaEmbedder(settings.ollama_url, settings.embedding_model),
-        OllamaTranslator(settings.ollama_url, settings.translation_model),
-        Reranker(),
-    )
+    retriever = build_retriever()
     try:
         with connect() as conn:
             for question in questions:
