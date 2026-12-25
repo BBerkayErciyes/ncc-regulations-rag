@@ -2,10 +2,10 @@
 
 A question answering assistant over the public
 [METU Northern Cyprus Campus regulations and directives](https://ncc.metu.edu.tr/node/792).
-Users will ask in Turkish or English and get answers that cite the article they come from.
+Ask in Turkish or English and get an answer that cites the articles it comes from, or a refusal.
 
-**Status:** phase 2. Ingestion and retrieval work, and retrieval is measured on a question set.
-Answers and the web interface are not built yet. The design is in
+**Status:** phase 3. Ingestion, retrieval and answers with citations work and are measured on a
+question set. The web interface is not built yet. The design is in
 [docs/architecture.md](docs/architecture.md).
 
 This is an unofficial project. The university's own pages are the authoritative text, and several
@@ -42,6 +42,53 @@ site's robots.txt asks, so a run takes a few minutes. The exit code is 1 if a do
 
 Downloaded documents are processed in memory and are not part of this repository.
 
+## Answers
+
+Set `GEMINI_API_KEY` in `.env` ([get a key](https://aistudio.google.com/apikey)). `GEMINI_MODEL`
+changes the model, `gemini-3.5-flash-lite` by default.
+
+```sh
+ncc-ask "Can the dorm staff enter my room?"
+
+uvicorn app.main:app --port 8001
+curl http://127.0.0.1:8001/api/answer -H "Content-Type: application/json" \
+  -d '{"question": "Can the dorm staff enter my room?"}'
+```
+
+| Field | Meaning |
+| --- | --- |
+| `status` | `answered`, `refused` (the regulations do not seem to answer it) or `llm_unavailable` |
+| `answer` | The answer in the language of the question; `null` unless `answered` |
+| `citations` | Document, article number, title and source URL of every article the answer relies on |
+| `retrieved_articles` | For `llm_unavailable` only: the articles that were found, with their text |
+| `disclaimer` | A reminder that the Turkish version of the regulations is binding |
+
+A citation is checked against the articles that were sent to the model. That does not prove that the
+answer reads them correctly, so open the source before relying on it. Without a key the application
+still starts; answers then have the status `llm_unavailable`.
+[ADR 2](docs/adr/0002-answer-generation.md) explains the design.
+
+### What is sent to Google
+
+When a question passes the relevance check, **the question itself and up to five articles of the
+public regulations** are sent to the Gemini API, with fixed instructions. Nothing else is sent. Embeddings and search run
+locally, and a question that fails the check is not sent at all.
+
+What the [Gemini API terms](https://ai.google.dev/gemini-api/terms) (effective March 23, 2026, read
+on December 25, 2026) say about the free tier:
+
+- Google uses the content and the responses to provide, improve and develop its products and machine
+  learning technologies. Human reviewers may read them, after they are disconnected from the
+  account and key.
+- "Do not submit sensitive, confidential, or personal information to the Unpaid Services." **So do
+  not put names, student numbers or health details in a question.**
+- Applications made available to users in the European Economic Area, Switzerland or the United
+  Kingdom may only use the paid tier. The API may not be used in applications directed towards, or
+  likely to be used by, people under 18.
+
+Requests set `store=false`, so they are not kept as retrievable interactions. That does not change
+the points above. With billing enabled, Google does not use prompts to improve its products.
+
 ## Search
 
 ```sh
@@ -66,7 +113,12 @@ Ollama only listens on Windows' own loopback by default, so run the API on Windo
 ncc-eval run                        # recall, MRR, latency and refusal, per variant and language
 ncc-eval run --variants dense hybrid --output eval/results.json
 ncc-eval review                     # writes eval/review.md, a checklist with the article texts
+ncc-eval answers                    # answers every question with the real model
 ```
+
+`ncc-eval answers` needs the Gemini key. It paces itself to about `--rpm` requests per minute (8 by
+default), saves each result at once and continues where it stopped when it is run again. The answers go to
+`eval/answers.md` for reading, which is not committed either.
 
 The 50 questions are in `backend/eval/questions.json`. Their labels are
 `ai-reviewed`: **written by an AI and reviewed by an AI, not verified by a person**. The review file
