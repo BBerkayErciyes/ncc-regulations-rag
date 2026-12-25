@@ -172,7 +172,9 @@ def main() -> int:
     answers.add_argument("--split", choices=["tune", "report"], help="only this half")
     answers.add_argument("--hits", type=int, default=defaults.hits)
     answers.add_argument("--threshold", type=float, default=defaults.threshold)
-    answers.add_argument("--translate", action="store_true", default=defaults.translate)
+    answers.add_argument(
+        "--translate", action=argparse.BooleanOptionalAction, default=defaults.translate
+    )
     answers.add_argument(
         "--thinking",
         choices=["minimal", "low", "medium", "high"],

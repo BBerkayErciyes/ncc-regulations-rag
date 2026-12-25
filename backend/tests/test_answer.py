@@ -424,6 +424,14 @@ def test_gemini_translates_a_question(gemini):
     assert requests[0]["generation_config"]["thinking_level"] == "minimal"
 
 
+def test_gemini_empty_translation_is_an_error(gemini):
+    provider, replies, _ = gemini
+    replies.append(interaction('{"english": " "}'))
+
+    with pytest.raises(LLMError, match="empty"):
+        provider.to_english("Sınav var mı?")
+
+
 def test_gemini_connection_failure_is_retryable():
     with pytest.raises(LLMError) as caught:
         GeminiProvider("test-key", "m", "low", base_url="http://127.0.0.1:9").generate(PROMPT)

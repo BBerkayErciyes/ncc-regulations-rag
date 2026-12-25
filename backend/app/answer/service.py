@@ -39,11 +39,11 @@ class AnswerOptions:
     """What ADR 2 compares. The defaults are what it chose."""
 
     # Chunks that are expanded to articles and sent.
-    hits: int = 5
+    hits: int = 8
     threshold: float = settings.dense_threshold
     # Also search with an English translation of a Turkish question.
-    translate: bool = False
-    thinking_level: str = "low"
+    translate: bool = True
+    thinking_level: str = "medium"
 
 
 @dataclass(frozen=True)

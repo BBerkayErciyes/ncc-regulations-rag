@@ -50,7 +50,10 @@ class GeminiProvider:
         text = self._request(
             TRANSLATION_INSTRUCTIONS, question, _Translation.model_json_schema(), "minimal"
         )
-        return _parse(_Translation, text).english
+        english = _parse(_Translation, text).english.strip()
+        if not english:
+            raise LLMError("the translation is empty")
+        return english
 
     def _request(self, instructions: str, data: str, schema: dict, thinking_level: str) -> str:
         if self._client is None:
