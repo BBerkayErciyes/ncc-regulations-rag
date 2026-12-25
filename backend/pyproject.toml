@@ -1,0 +1,41 @@
+[project]
+name = "ncc-regulations-rag"
+version = "0.1.0"
+description = "RAG assistant over the public METU NCC regulations and directives"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14",
+    "beautifulsoup4>=4.12",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "lxml>=5.3",
+    "pgvector>=0.3.6",
+    "psycopg[binary]>=3.2",
+    "pydantic-settings>=2.7",
+    "pypdf>=5.1",
+    "sqlalchemy>=2.0",
+    "uvicorn>=0.34",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "ruff>=0.9"]
+
+[project.scripts]
+ncc-ingest = "app.ingest.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
