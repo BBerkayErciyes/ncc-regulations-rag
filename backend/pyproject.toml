@@ -7,6 +7,7 @@ dependencies = [
     "alembic>=1.14",
     "beautifulsoup4>=4.12",
     "fastapi>=0.115",
+    "google-genai>=3.12",
     "httpx>=0.28",
     "lxml>=5.3",
     "pgvector>=0.3.6",
@@ -28,6 +29,7 @@ dev = ["pytest>=8.3", "ruff>=0.9"]
 
 [project.scripts]
 ncc-ingest = "app.ingest.cli:main"
+ncc-ask = "app.answer.cli:main"
 ncc-eval = "app.evaluation.cli:main"
 
 [build-system]
