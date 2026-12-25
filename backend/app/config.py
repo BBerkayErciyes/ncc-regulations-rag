@@ -1,4 +1,4 @@
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +19,9 @@ class Settings(BaseSettings):
 
     gemini_api_key: SecretStr = SecretStr("")
     gemini_model: str = "gemini-3.5-flash-lite"
+
+    # Questions one client may ask in any 60 seconds. 0 turns the limit off.
+    answer_rate_limit: int = Field(default=5, ge=0)
 
     list_url: str = "https://ncc.metu.edu.tr/node/792"
     user_agent: str = "ncc-regulations-rag/0.1"

@@ -18,6 +18,19 @@ class Article:
     part: str | None
     content: str
 
+    @property
+    def text(self) -> str:
+        """The content for a reader.
+
+        When a long clause is split, every chunk repeats its first line ("(2) Students are
+        dismissed if:"). That helps search and the model, but is not in the source.
+        """
+        lines: list[str] = []
+        for line in self.content.split("\n"):
+            if not (line.endswith(":") and line in lines):
+                lines.append(line)
+        return "\n".join(lines)
+
 
 def expand_to_articles(conn: psycopg.Connection, hits: list[Hit]) -> list[Article]:
     """The articles of the hits, best hit first, each with all of its chunks in document order.

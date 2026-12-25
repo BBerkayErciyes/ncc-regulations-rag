@@ -12,6 +12,7 @@ from app.config import settings
 from app.db import connect
 from app.embed import EmbeddingError
 from app.factory import build_answer_service, build_retriever
+from app.ratelimit import RateLimiter
 from app.retrieval.rerank import RerankerUnavailable
 from app.retrieval.search import Hit
 from app.retrieval.service import VARIANTS
@@ -25,6 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         raise ValueError(f"unknown RETRIEVAL_VARIANT: {settings.retrieval_variant}")
     app.state.retriever = build_retriever()
     app.state.answers = build_answer_service(app.state.retriever)
+    app.state.answer_limiter = RateLimiter(settings.answer_rate_limit)
     yield
 
 
@@ -68,33 +70,32 @@ class AnswerRequest(BaseModel):
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=500)]
 
 
-class Citation(BaseModel):
+class SourceArticle(BaseModel):
     document: str
     article: str | None
     title: str | None
     source_url: str
+    # The whole article, in the language it was read in.
+    content: str
 
     @classmethod
-    def from_article(cls, article: Article) -> "Citation":
+    def from_article(cls, article: Article) -> "SourceArticle":
         return cls(
             document=article.document_title,
             article=article.number,
             title=article.title,
             source_url=article.source_url,
+            content=article.text,
         )
-
-
-class RetrievedArticle(Citation):
-    content: str
 
 
 class AnswerResponse(BaseModel):
     status: Status
     answer: str | None
-    citations: list[Citation]
+    citations: list[SourceArticle]
     # What was found, for the reader to look through. Only filled when the status is
     # llm_unavailable; nothing has checked that these articles answer the question.
-    retrieved_articles: list[RetrievedArticle]
+    retrieved_articles: list[SourceArticle]
     disclaimer: str
 
     @classmethod
@@ -103,13 +104,8 @@ class AnswerResponse(BaseModel):
         return cls(
             status=result.status,
             answer=result.answer,
-            citations=[Citation.from_article(article) for article in result.citations],
-            retrieved_articles=[
-                RetrievedArticle(
-                    **Citation.from_article(article).model_dump(), content=article.content
-                )
-                for article in retrieved
-            ],
+            citations=[SourceArticle.from_article(article) for article in result.citations],
+            retrieved_articles=[SourceArticle.from_article(article) for article in retrieved],
             disclaimer=result.disclaimer,
         )
 
@@ -157,6 +153,11 @@ def search(
 
 @app.post("/api/answer")
 def answer(request: Request, body: AnswerRequest) -> AnswerResponse:
+    client = request.client.host if request.client else "unknown"
+    if wait := request.app.state.answer_limiter.seconds_to_wait(client):
+        raise HTTPException(
+            status_code=429, detail="too many questions", headers={"Retry-After": str(wait)}
+        )
     with unavailable_as_503():
         result = request.app.state.answers.ask(body.question)
     return AnswerResponse.from_result(result)

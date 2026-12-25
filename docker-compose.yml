@@ -23,6 +23,7 @@ services:
       OLLAMA_URL: ${API_OLLAMA_URL:-http://host.docker.internal:11434}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
+      ANSWER_RATE_LIMIT: ${ANSWER_RATE_LIMIT:-}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:

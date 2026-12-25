@@ -7,6 +7,7 @@ import app.main as main
 from app.answer.context import Article
 from app.answer.service import AnswerResult
 from app.embed import EmbeddingError
+from app.ratelimit import RateLimiter
 from app.retrieval.search import Hit
 from app.retrieval.service import SearchResult
 
@@ -92,7 +93,13 @@ def test_answer_with_citations(client):
         "status": "answered",
         "answer": "Yes.",
         "citations": [
-            {"document": "Dorm Rules", "article": "4", "title": "Fees", "source_url": URL}
+            {
+                "document": "Dorm Rules",
+                "article": "4",
+                "title": "Fees",
+                "source_url": URL,
+                "content": "Whole text",
+            }
         ],
         "retrieved_articles": [],
         "disclaimer": "Binding.",
@@ -129,3 +136,18 @@ def test_answer_needs_the_embedding_model(client):
 
     answers_with(client, fail)
     assert ask(client).status_code == 503
+
+
+def test_answers_are_limited_per_client(client):
+    answers_with(client, lambda q: AnswerResult("refused", "Binding.", 0.1))
+    client.app.state.answer_limiter = RateLimiter(2)
+
+    assert ask(client, "x").status_code == 422  # does not count
+    assert [ask(client).status_code for _ in range(3)] == [200, 200, 429]
+    assert 0 < int(ask(client).headers["Retry-After"]) <= 60
+
+
+def test_article_text_does_not_repeat_the_line_that_every_chunk_starts_with():
+    content = "(1) One.\n(2) Dismissed if:\na) late\n(2) Dismissed if:\nb) absent\nb) absent"
+    article = Article("A1", "Dorm Rules", URL, "4", None, None, content)
+    assert article.text == "(1) One.\n(2) Dismissed if:\na) late\nb) absent\nb) absent"
