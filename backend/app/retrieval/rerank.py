@@ -31,7 +31,7 @@ class Reranker:
             try:
                 import onnxruntime
                 from huggingface_hub import hf_hub_download
-                from tokenizers import Tokenizer
+                from tokenizers import Padding, Tokenizer, Truncation
             except ImportError as exc:
                 raise RerankerUnavailable('install the "rerank" extra') from exc
             try:
@@ -40,9 +40,9 @@ class Reranker:
             except OSError as exc:
                 raise RerankerUnavailable(f"cannot download the reranker: {exc}") from exc
             tokenizer = Tokenizer.from_file(tokenizer_path)
-            tokenizer.enable_truncation(MAX_TOKENS, strategy="only_second")
-            tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
-            self._tokenizer = tokenizer
+            tokenizer.truncation = Truncation(MAX_TOKENS, strategy="only_second")
+            tokenizer.padding = Padding(pad_id=1, pad_token="<pad>")
+            self._tokenizer = tokenizer.compile()
             self._session = onnxruntime.InferenceSession(
                 model_path, providers=["CPUExecutionProvider"]
             )

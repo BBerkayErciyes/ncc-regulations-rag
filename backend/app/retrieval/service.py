@@ -35,12 +35,10 @@ class Variant:
 
 
 VARIANTS = {
-    "dense": Variant(),
-    "hybrid": Variant(full_text=True),
-    "hybrid-translate": Variant(full_text=True, translate=True),
-    "dense-rerank": Variant(rerank=True),
-    "hybrid-rerank": Variant(full_text=True, rerank=True),
-    "hybrid-translate-rerank": Variant(full_text=True, translate=True, rerank=True),
+    "dense": Variant(threshold=0.5094),
+    "hybrid": Variant(full_text=True, threshold=0.5094),
+    "hybrid-translate": Variant(full_text=True, translate=True, threshold=0.5693),
+    "dense-rerank": Variant(rerank=True, threshold=0.0005),
 }
 
 

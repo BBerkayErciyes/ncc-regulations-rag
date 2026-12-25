@@ -4,8 +4,8 @@ A question answering assistant over the public METU Northern Cyprus Campus regul
 directives ([list](https://ncc.metu.edu.tr/node/792)). Users ask in Turkish or English and get
 answers that cite the article they come from.
 
-Status: phase 1 (scaffold, schema, ingestion) is implemented. Sections marked *planned* are
-agreed but not built yet.
+Status: phases 1 (scaffold, schema, ingestion) and 2 (retrieval and its evaluation) are
+implemented. Sections marked *planned* are agreed but not built yet.
 
 ## Stack
 
@@ -73,18 +73,42 @@ Migrations are managed with Alembic and written in SQL.
 - `documents`: source URL (unique), title, category, format, language, content hash, pipeline
   version, warnings, `fetched_at` (last successful fetch), `updated_at` (last rebuild).
 - `chunks`: article number and title, part, clauses, content, content hash, `vector(1024)`
-  embedding (HNSW, cosine) and a generated `tsvector` (GIN) in the document's language.
+  embedding (HNSW, cosine), `title_only` flag and a generated `tsvector`
+  (GIN) in the document's language.
 
 Source URL, title and `fetched_at` live only on `documents`; a chunk reaches them by its foreign key.
 
-## Retrieval and answers (*planned*)
+## Retrieval
 
-- **Hybrid retrieval.** Vector search and full-text search, merged into one ranking.
+`GET /api/search?q=...` returns the best chunks with document, article (or section heading), source
+URL and text. It takes one of four variants, all built from the same steps:
+
+```
+question -> translate to English? -> embed -> vector search -> fuse with full-text? -> rerank?
+```
+
+- Each search contributes 20 chunks. Title-only chunks and unlisted documents are left out.
+- Fusion is reciprocal rank fusion, which needs no tuning of score scales.
+- If translation fails, the original question is searched.
+- The response has a `confidence` (best cosine similarity, or best reranker score) and `relevant`,
+  which is false when the confidence is below the threshold of that variant.
+
+The default is plain vector search. [ADR 1](adr/0001-default-retrieval-variant.md) has the
+measurements behind it, which rest on labels that are not verified yet.
+
+The regulations are published in English, so the stored text is English. Full-text search has
+little to offer Turkish questions; those rely on the multilingual vectors.
+
+### Evaluation
+
+`backend/eval/questions.json` holds questions with the document and article that answers them.
+`ncc-eval run` measures recall@1, recall@5, MRR and latency per variant and language, and tunes the
+refusal threshold on one half of the questions to report it on the other. `ncc-eval review` exports
+a checklist for verifying the labels by hand.
+
+## Answers (*planned*)
+
 - **Refusal.** When nothing relevant is found, the assistant says so instead of answering.
 - **Checked citations.** Every citation in an answer must refer to a chunk that was retrieved for
   that question. Others are rejected.
 - **Providers.** `LLMProvider` hides whether Gemini or a local Ollama model writes the answer.
-- **Evaluation.** A set of questions with expected articles comes later.
-
-The regulations are published in English, so the stored text is English. Full-text search
-therefore helps mostly with English questions; Turkish ones rely on the multilingual vectors.

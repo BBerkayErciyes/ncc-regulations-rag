@@ -1,0 +1,3953 @@
+{
+ "labels": "50 of 50 unverified",
+ "models": {
+  "embedding": "bge-m3",
+  "translation": "translategemma:4b",
+  "reranker": "onnx-community/bge-reranker-v2-m3-ONNX/onnx/model_int8.onnx"
+ },
+ "variants": {
+  "dense": {
+   "measured_at": "2026-12-25T14:00:15+00:00",
+   "summary": {
+    "ranking": {
+     "all": {
+      "questions": 40,
+      "recall@1": 0.525,
+      "recall@5": 0.875,
+      "mrr": 0.684,
+      "median_ms": 22,
+      "p95_ms": 34
+     },
+     "tr": {
+      "questions": 20,
+      "recall@1": 0.45,
+      "recall@5": 0.8,
+      "mrr": 0.593,
+      "median_ms": 22,
+      "p95_ms": 34
+     },
+     "en": {
+      "questions": 20,
+      "recall@1": 0.6,
+      "recall@5": 0.95,
+      "mrr": 0.774,
+      "median_ms": 23,
+      "p95_ms": 33
+     },
+     "tune": {
+      "questions": 20,
+      "recall@1": 0.65,
+      "recall@5": 0.9,
+      "mrr": 0.749,
+      "median_ms": 23,
+      "p95_ms": 34
+     },
+     "report": {
+      "questions": 20,
+      "recall@1": 0.4,
+      "recall@5": 0.85,
+      "mrr": 0.618,
+      "median_ms": 22,
+      "p95_ms": 33
+     }
+    },
+    "refusal": {
+     "threshold": 0.5094,
+     "tune": {
+      "refused_unanswerable": 4,
+      "unanswerable": 5,
+      "refused_answerable": 0,
+      "answerable": 20,
+      "balanced_accuracy": 0.9
+     },
+     "report": {
+      "refused_unanswerable": 3,
+      "unanswerable": 5,
+      "refused_answerable": 1,
+      "answerable": 20,
+      "balanced_accuracy": 0.775
+     },
+     "auc_all": 0.917
+    }
+   },
+   "questions": [
+    {
+     "id": "tr-01",
+     "rank": 1,
+     "confidence": 0.545,
+     "latency_ms": 155,
+     "timings_ms": {
+      "embed": 150,
+      "search": 5
+     },
+     "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 13",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 14"
+     ]
+    },
+    {
+     "id": "en-01",
+     "rank": 1,
+     "confidence": 0.6228,
+     "latency_ms": 34,
+     "timings_ms": {
+      "embed": 29,
+      "search": 4
+     },
+     "searched_text": "I lost my diploma, can I get another one?",
+     "top": [
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 46",
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 46",
+      "engineering-pathway-program-directive: article 11"
+     ]
+    },
+    {
+     "id": "tr-02",
+     "rank": 1,
+     "confidence": 0.56,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 3
+     },
+     "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 10",
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 7"
+     ]
+    },
+    {
+     "id": "en-02",
+     "rank": 1,
+     "confidence": 0.5882,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "what grade do i get if i skip too many classes",
+     "top": [
+      "graduate-education-regulation: article 23",
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 12",
+      "procedures-and-principles-determined: Additional Time"
+     ]
+    },
+    {
+     "id": "tr-03",
+     "rank": 1,
+     "confidence": 0.5504,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 20,
+      "search": 4
+     },
+     "searched_text": "Yurttan aldığım cezaya itiraz edebilir miyim, kaç günüm var?",
+     "top": [
+      "dorms-regulation: article 15",
+      "student-council-directive: article 13",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "en-03",
+     "rank": 1,
+     "confidence": 0.6506,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 26",
+      "prep-school-regulation: article 12",
+      "undergraduate-education-regulation: article Provisional 2",
+      "engineering-pathway-program-directive: article 11"
+     ]
+    },
+    {
+     "id": "tr-04",
+     "rank": 2,
+     "confidence": 0.5248,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 19,
+      "search": 3
+     },
+     "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
+     "top": [
+      "dorms-regulation: article 20",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 10",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-04",
+     "rank": 3,
+     "confidence": 0.6374,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 22,
+      "search": 4
+     },
+     "searched_text": "Can I retake a class I passed with a CC to raise my average?",
+     "top": [
+      "graduate-education-regulation: article 25",
+      "engineering-pathway-program-directive: article 11",
+      "undergraduate-education-regulation: article 26",
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 30"
+     ]
+    },
+    {
+     "id": "tr-05",
+     "rank": 1,
+     "confidence": 0.6405,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Bir dönemde en fazla kaç dersten çekilebilirim?",
+     "top": [
+      "minor-programs-directive: article 14",
+      "undergraduate-education-regulation: article 22",
+      "special-students-directive: article 5",
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-05",
+     "rank": 1,
+     "confidence": 0.6445,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 4
+     },
+     "searched_text": "How long do I have to get my incomplete turned into a real grade?",
+     "top": [
+      "undergraduate-education-regulation: article 24",
+      "graduate-education-regulation: article 23",
+      "graduate-education-regulation: article 15",
+      "procedures-and-principles-determined: introduction",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "tr-06",
+     "rank": 1,
+     "confidence": 0.6612,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 21,
+      "search": 3
+     },
+     "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
+     "top": [
+      "undergraduate-education-regulation: article 18",
+      "minor-programs-directive: article 13",
+      "undergraduate-education-regulation: article 30",
+      "special-students-directive: article 5",
+      "undergraduate-education-regulation: article 26"
+     ]
+    },
+    {
+     "id": "en-06",
+     "rank": 1,
+     "confidence": 0.6986,
+     "latency_ms": 33,
+     "timings_ms": {
+      "embed": 29,
+      "search": 4
+     },
+     "searched_text": "What happens if I just don't register for a semester?",
+     "top": [
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article 20",
+      "graduate-education-regulation: article 20",
+      "prep-school-regulation: article 12",
+      "undergraduate-education-regulation: article 21"
+     ]
+    },
+    {
+     "id": "tr-07",
+     "rank": null,
+     "confidence": 0.5468,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "Raporum var ama sınavı kaçırdım, telafi hakkım oluyor mu?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 6",
+      "prep-school-regulation: article 12",
+      "resit-exams-directive: article 4"
+     ]
+    },
+    {
+     "id": "en-07",
+     "rank": 1,
+     "confidence": 0.6223,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 3
+     },
+     "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
+     "top": [
+      "graduate-education-regulation: article 24",
+      "undergraduate-education-regulation: article 25",
+      "procedures-and-principles-determined: introduction",
+      "resit-exams-directive: article 3",
+      "graduate-education-regulation: article 23"
+     ]
+    },
+    {
+     "id": "tr-08",
+     "rank": 3,
+     "confidence": 0.6381,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 3
+     },
+     "searched_text": "Devlet hastanesinden aldığım raporu okula ne zamana kadar vermem lazım?",
+     "top": [
+      "medical-reports-directive: article 10",
+      "medical-reports-directive: article 8",
+      "medical-reports-directive: article 9",
+      "medical-reports-directive: article 5",
+      "medical-reports-directive: article 11"
+     ]
+    },
+    {
+     "id": "en-08",
+     "rank": 1,
+     "confidence": 0.6892,
+     "latency_ms": 33,
+     "timings_ms": {
+      "embed": 30,
+      "search": 4
+     },
+     "searched_text": "Can the dorm staff search my stuff?",
+     "top": [
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 7",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 27"
+     ]
+    },
+    {
+     "id": "tr-09",
+     "rank": 4,
+     "confidence": 0.5703,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Hazırlıkta devamsızlık sınırı ne, geçersem ne oluyor?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-09",
+     "rank": 1,
+     "confidence": 0.5518,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 18,
+      "search": 3
+     },
+     "searched_text": "Is it ok to have beer in my dorm room?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 27",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 8",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-10",
+     "rank": 2,
+     "confidence": 0.6104,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "graduate-education-regulation: article 15",
+      "prep-school-regulation: article 13",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-10",
+     "rank": 2,
+     "confidence": 0.6176,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 3
+     },
+     "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
+     "top": [
+      "medical-reports-directive: article 7",
+      "medical-reports-directive: article 6",
+      "campus-exchange-directive: article 8",
+      "medical-reports-directive: article 5",
+      "dorms-regulation: article 17"
+     ]
+    },
+    {
+     "id": "tr-11",
+     "rank": 7,
+     "confidence": 0.5581,
+     "latency_ms": 34,
+     "timings_ms": {
+      "embed": 30,
+      "search": 4
+     },
+     "searched_text": "Hazırlığı atlamak için yeterlik sınavından kaç almam gerekiyor?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15",
+      "undergraduate-transfer-directive: article 13",
+      "undergraduate-transfer-directive: article 15",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-11",
+     "rank": 1,
+     "confidence": 0.7074,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "What's the longest I can take to finish a master's with a thesis?",
+     "top": [
+      "graduate-education-regulation: article 31",
+      "graduate-education-regulation: article 32",
+      "graduate-education-regulation: article 35",
+      "graduate-education-regulation: article 39",
+      "graduate-education-regulation: article 45"
+     ]
+    },
+    {
+     "id": "tr-12",
+     "rank": 17,
+     "confidence": 0.5142,
+     "latency_ms": 33,
+     "timings_ms": {
+      "embed": 29,
+      "search": 3
+     },
+     "searched_text": "Yan dal yapmak için not ortalamam kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "engineering-pathway-program-directive: article 11",
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 24",
+      "undergraduate-transfer-directive: article 15"
+     ]
+    },
+    {
+     "id": "en-12",
+     "rank": 7,
+     "confidence": 0.6338,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Can I drop a course as a PhD student?",
+     "top": [
+      "minor-programs-directive: article 14",
+      "minor-programs-directive: article 16",
+      "undergraduate-education-regulation: article 22",
+      "graduate-education-regulation: article 40",
+      "graduate-education-regulation: article 39"
+     ]
+    },
+    {
+     "id": "tr-13",
+     "rank": 3,
+     "confidence": 0.6516,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "campus-exchange-directive: article 10",
+      "campus-exchange-directive: article 2",
+      "campus-exchange-directive: article 3",
+      "campus-exchange-directive: introduction"
+     ]
+    },
+    {
+     "id": "en-13",
+     "rank": 1,
+     "confidence": 0.5816,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
+     "top": [
+      "graduate-education-regulation: article 27",
+      "graduate-education-regulation: article 40",
+      "prep-school-regulation: article 12",
+      "graduate-education-regulation: article 32",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-14",
+     "rank": 1,
+     "confidence": 0.5672,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "graduate-education-regulation: article 15",
+      "graduate-education-regulation: article 15",
+      "procedures-and-principles-determined: introduction",
+      "graduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "en-14",
+     "rank": 2,
+     "confidence": 0.7036,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "I want to switch from another university to METU, what GPA do I need?",
+     "top": [
+      "undergraduate-transfer-directive: article 15",
+      "undergraduate-transfer-directive: article 13",
+      "undergraduate-transfer-directive: article 5",
+      "undergraduate-education-regulation: article 31",
+      "undergraduate-transfer-directive: article 16"
+     ]
+    },
+    {
+     "id": "tr-15",
+     "rank": 1,
+     "confidence": 0.6883,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Yaz okulunda üç ders alabilir miyim?",
+     "top": [
+      "summer-school-directive: article 9",
+      "summer-school-directive: article 8",
+      "undergraduate-education-regulation: article 7",
+      "summer-school-directive: article 7",
+      "graduate-education-regulation: article 7"
+     ]
+    },
+    {
+     "id": "en-15",
+     "rank": 2,
+     "confidence": 0.6472,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 4
+     },
+     "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
+     "top": [
+      "undergraduate-transfer-directive: article 21",
+      "undergraduate-transfer-directive: article 22",
+      "undergraduate-education-regulation: article 40",
+      "undergraduate-transfer-directive: article 23",
+      "undergraduate-transfer-directive: article 13"
+     ]
+    },
+    {
+     "id": "tr-16",
+     "rank": 1,
+     "confidence": 0.542,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 20,
+      "search": 4
+     },
+     "searched_text": "Bölümdeyim, dönem dondurmak için en geç ne zaman başvurmalıyım?",
+     "top": [
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40",
+      "minor-programs-directive: article Temporary 1",
+      "medical-reports-directive: article 11"
+     ]
+    },
+    {
+     "id": "en-16",
+     "rank": 2,
+     "confidence": 0.6484,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "How much can I miss class in the engineering pathway program?",
+     "top": [
+      "engineering-pathway-program-directive: article 13",
+      "engineering-pathway-program-directive: article 9",
+      "engineering-pathway-program-directive: article 7",
+      "engineering-pathway-program-directive: article 5",
+      "engineering-pathway-program-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-17",
+     "rank": 1,
+     "confidence": 0.6089,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 3
+     },
+     "searched_text": "Şeref öğrencisi olmak için ortalama kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 24",
+      "undergraduate-education-regulation: article 18",
+      "undergraduate-education-regulation: article 29"
+     ]
+    },
+    {
+     "id": "en-17",
+     "rank": 2,
+     "confidence": 0.6157,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 20,
+      "search": 3
+     },
+     "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
+     "top": [
+      "campus-exchange-directive: article 2",
+      "special-students-directive: article 5",
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 35",
+      "undergraduate-education-regulation: article 6"
+     ]
+    },
+    {
+     "id": "tr-18",
+     "rank": null,
+     "confidence": 0.4732,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Bütünlemeye kimler girebiliyor?",
+     "top": [
+      "graduate-education-regulation: article 42",
+      "dorms-regulation: article 8",
+      "undergraduate-transfer-directive: article 18",
+      "procedures-and-principles-determined: Additional Time",
+      "dorms-regulation: article 6"
+     ]
+    },
+    {
+     "id": "en-18",
+     "rank": 1,
+     "confidence": 0.5926,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 19,
+      "search": 3
+     },
+     "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
+     "top": [
+      "ranking-directive: article 4",
+      "ranking-directive: article 3",
+      "undergraduate-education-regulation: article 34",
+      "ranking-directive: article 4",
+      "campus-exchange-directive: article 1"
+     ]
+    },
+    {
+     "id": "tr-19",
+     "rank": 4,
+     "confidence": 0.5584,
+     "latency_ms": 31,
+     "timings_ms": {
+      "embed": 27,
+      "search": 3
+     },
+     "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
+     "top": [
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 29",
+      "graduate-education-regulation: article 44"
+     ]
+    },
+    {
+     "id": "en-19",
+     "rank": 1,
+     "confidence": 0.6009,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 3
+     },
+     "searched_text": "I already finished a degree somewhere else, will those credits count here?",
+     "top": [
+      "undergraduate-education-regulation: article 19",
+      "graduate-education-regulation: article 19",
+      "graduate-education-regulation: article 25",
+      "undergraduate-education-regulation: article 34",
+      "engineering-pathway-program-directive: article 11"
+     ]
+    },
+    {
+     "id": "tr-20",
+     "rank": 2,
+     "confidence": 0.6671,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Öğrenci temsilcisi adayı olmak istiyorum, hangi şartları sağlamam lazım?",
+     "top": [
+      "student-council-directive: article 10",
+      "student-council-directive: article 7",
+      "student-council-directive: article 14",
+      "undergraduate-transfer-directive: article 17",
+      "undergraduate-transfer-directive: article 15"
+     ]
+    },
+    {
+     "id": "en-20",
+     "rank": 2,
+     "confidence": 0.6266,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "When are the student council elections?",
+     "top": [
+      "student-council-directive: article Temporary 1",
+      "student-council-directive: article 6",
+      "student-council-directive: article 10",
+      "student-council-directive: article 11",
+      "student-council-directive: article 16"
+     ]
+    },
+    {
+     "id": "tr-21",
+     "rank": null,
+     "confidence": 0.4738,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 18",
+      "undergraduate-transfer-directive: article 13",
+      "campus-exchange-directive: article 3",
+      "prep-school-regulation: article 8"
+     ]
+    },
+    {
+     "id": "en-21",
+     "rank": null,
+     "confidence": 0.4742,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "What date does add/drop start this spring?",
+     "top": [
+      "undergraduate-education-regulation: article 46",
+      "graduate-education-regulation: article 20",
+      "engineering-pathway-program-directive: article 18",
+      "undergraduate-education-regulation: article Provisional 2",
+      "prep-school-regulation: article 18"
+     ]
+    },
+    {
+     "id": "tr-22",
+     "rank": null,
+     "confidence": 0.5098,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Bu yıl yurt ücretleri ne kadar?",
+     "top": [
+      "dorms-regulation: article 18",
+      "campus-exchange-directive: article 8",
+      "dorms-regulation: article 19",
+      "undergraduate-education-regulation: article 39",
+      "undergraduate-transfer-directive: article 10"
+     ]
+    },
+    {
+     "id": "en-22",
+     "rank": null,
+     "confidence": 0.6253,
+     "latency_ms": 31,
+     "timings_ms": {
+      "embed": 28,
+      "search": 3
+     },
+     "searched_text": "How much is tuition for international students?",
+     "top": [
+      "undergraduate-transfer-directive: article 10",
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 16",
+      "dorms-regulation: article 18",
+      "campus-exchange-directive: article 8"
+     ]
+    },
+    {
+     "id": "tr-23",
+     "rank": null,
+     "confidence": 0.4037,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 3
+     },
+     "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
+     "top": [
+      "dorms-regulation: article 10",
+      "graduate-education-regulation: article 22",
+      "undergraduate-education-regulation: article 23",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 25"
+     ]
+    },
+    {
+     "id": "en-23",
+     "rank": null,
+     "confidence": 0.5505,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Do high honor students get a scholarship?",
+     "top": [
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 34",
+      "ranking-directive: article 4",
+      "prep-school-regulation: article 12",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-24",
+     "rank": null,
+     "confidence": 0.4251,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 19,
+      "search": 3
+     },
+     "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
+     "top": [
+      "graduate-education-regulation: article 52",
+      "dorms-regulation: article 10",
+      "dorms-regulation: article 19",
+      "prep-school-regulation: article 10",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-24",
+     "rank": null,
+     "confidence": 0.4248,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Where do I get a parking sticker for my car?",
+     "top": [
+      "student-council-directive: article 9",
+      "medical-reports-directive: article 5",
+      "dorms-regulation: article 6",
+      "resit-exams-directive: article 4",
+      "campus-exchange-directive: article 8"
+     ]
+    },
+    {
+     "id": "tr-25",
+     "rank": null,
+     "confidence": 0.3962,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "Yurtta kedi besleyebilir miyim?",
+     "top": [
+      "dorms-regulation: article 12",
+      "undergraduate-transfer-directive: article 11",
+      "campus-exchange-directive: article 3",
+      "dorms-regulation: article 12",
+      "campus-exchange-directive: introduction"
+     ]
+    },
+    {
+     "id": "en-25",
+     "rank": null,
+     "confidence": 0.4651,
+     "latency_ms": 20,
+     "timings_ms": {
+      "embed": 17,
+      "search": 3
+     },
+     "searched_text": "How do I connect my laptop to the campus wifi?",
+     "top": [
+      "undergraduate-education-regulation: article 42",
+      "campus-exchange-directive: article 8",
+      "engineering-pathway-program-directive: article 15",
+      "graduate-education-regulation: article 52",
+      "campus-exchange-directive: article 7"
+     ]
+    }
+   ]
+  },
+  "hybrid": {
+   "measured_at": "2026-12-25T14:00:15+00:00",
+   "summary": {
+    "ranking": {
+     "all": {
+      "questions": 40,
+      "recall@1": 0.45,
+      "recall@5": 0.8,
+      "mrr": 0.603,
+      "median_ms": 22,
+      "p95_ms": 24
+     },
+     "tr": {
+      "questions": 20,
+      "recall@1": 0.4,
+      "recall@5": 0.75,
+      "mrr": 0.545,
+      "median_ms": 22,
+      "p95_ms": 24
+     },
+     "en": {
+      "questions": 20,
+      "recall@1": 0.5,
+      "recall@5": 0.85,
+      "mrr": 0.66,
+      "median_ms": 23,
+      "p95_ms": 24
+     },
+     "tune": {
+      "questions": 20,
+      "recall@1": 0.6,
+      "recall@5": 0.8,
+      "mrr": 0.688,
+      "median_ms": 22,
+      "p95_ms": 24
+     },
+     "report": {
+      "questions": 20,
+      "recall@1": 0.3,
+      "recall@5": 0.8,
+      "mrr": 0.517,
+      "median_ms": 22,
+      "p95_ms": 24
+     }
+    },
+    "refusal": {
+     "threshold": 0.5094,
+     "tune": {
+      "refused_unanswerable": 4,
+      "unanswerable": 5,
+      "refused_answerable": 0,
+      "answerable": 20,
+      "balanced_accuracy": 0.9
+     },
+     "report": {
+      "refused_unanswerable": 3,
+      "unanswerable": 5,
+      "refused_answerable": 1,
+      "answerable": 20,
+      "balanced_accuracy": 0.775
+     },
+     "auc_all": 0.917
+    }
+   },
+   "questions": [
+    {
+     "id": "tr-01",
+     "rank": 1,
+     "confidence": 0.545,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 18,
+      "search": 6
+     },
+     "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 13",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 14"
+     ]
+    },
+    {
+     "id": "en-01",
+     "rank": 1,
+     "confidence": 0.6228,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "I lost my diploma, can I get another one?",
+     "top": [
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 46",
+      "graduate-education-regulation: article 46",
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 18"
+     ]
+    },
+    {
+     "id": "tr-02",
+     "rank": 1,
+     "confidence": 0.56,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 10",
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 7"
+     ]
+    },
+    {
+     "id": "en-02",
+     "rank": 3,
+     "confidence": 0.5882,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "what grade do i get if i skip too many classes",
+     "top": [
+      "resit-exams-directive: article 3",
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 11",
+      "engineering-pathway-program-directive: article 11",
+      "graduate-education-regulation: article 23"
+     ]
+    },
+    {
+     "id": "tr-03",
+     "rank": 1,
+     "confidence": 0.5504,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "Yurttan aldığım cezaya itiraz edebilir miyim, kaç günüm var?",
+     "top": [
+      "dorms-regulation: article 15",
+      "student-council-directive: article 13",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "en-03",
+     "rank": 8,
+     "confidence": 0.6506,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 18,
+      "search": 6
+     },
+     "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
+     "top": [
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 26",
+      "procedures-and-principles-determined: Practical Courses",
+      "procedures-and-principles-determined: Additional Time",
+      "resit-exams-directive: article 3"
+     ]
+    },
+    {
+     "id": "tr-04",
+     "rank": 2,
+     "confidence": 0.5248,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
+     "top": [
+      "dorms-regulation: article 20",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 10",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-04",
+     "rank": 6,
+     "confidence": 0.6374,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 20,
+      "search": 6
+     },
+     "searched_text": "Can I retake a class I passed with a CC to raise my average?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15",
+      "minor-programs-directive: article 16",
+      "graduate-education-regulation: article 25",
+      "procedures-and-principles-determined: introduction"
+     ]
+    },
+    {
+     "id": "tr-05",
+     "rank": 1,
+     "confidence": 0.6405,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Bir dönemde en fazla kaç dersten çekilebilirim?",
+     "top": [
+      "minor-programs-directive: article 14",
+      "undergraduate-education-regulation: article 22",
+      "special-students-directive: article 5",
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-05",
+     "rank": 1,
+     "confidence": 0.6445,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "How long do I have to get my incomplete turned into a real grade?",
+     "top": [
+      "undergraduate-education-regulation: article 24",
+      "graduate-education-regulation: article 23",
+      "graduate-education-regulation: article 23",
+      "procedures-and-principles-determined: introduction",
+      "undergraduate-education-regulation: article 25"
+     ]
+    },
+    {
+     "id": "tr-06",
+     "rank": 1,
+     "confidence": 0.6612,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
+     "top": [
+      "undergraduate-education-regulation: article 18",
+      "undergraduate-education-regulation: article 6",
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 6",
+      "minor-programs-directive: article 13"
+     ]
+    },
+    {
+     "id": "en-06",
+     "rank": 1,
+     "confidence": 0.6986,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "What happens if I just don't register for a semester?",
+     "top": [
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "procedures-and-principles-determined: Additional Time"
+     ]
+    },
+    {
+     "id": "tr-07",
+     "rank": null,
+     "confidence": 0.5468,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Raporum var ama sınavı kaçırdım, telafi hakkım oluyor mu?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 6",
+      "prep-school-regulation: article 12",
+      "resit-exams-directive: article 4"
+     ]
+    },
+    {
+     "id": "en-07",
+     "rank": 1,
+     "confidence": 0.6223,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
+     "top": [
+      "graduate-education-regulation: article 24",
+      "procedures-and-principles-determined: introduction",
+      "undergraduate-education-regulation: article 25",
+      "graduate-education-regulation: article 23",
+      "resit-exams-directive: article 3"
+     ]
+    },
+    {
+     "id": "tr-08",
+     "rank": 3,
+     "confidence": 0.6381,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "Devlet hastanesinden aldığım raporu okula ne zamana kadar vermem lazım?",
+     "top": [
+      "medical-reports-directive: article 10",
+      "medical-reports-directive: article 8",
+      "medical-reports-directive: article 9",
+      "medical-reports-directive: article 5",
+      "medical-reports-directive: article 11"
+     ]
+    },
+    {
+     "id": "en-08",
+     "rank": 2,
+     "confidence": 0.6892,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Can the dorm staff search my stuff?",
+     "top": [
+      "graduate-education-regulation: article 46",
+      "dorms-regulation: article 24",
+      "graduate-education-regulation: article 37",
+      "dorms-regulation: article 12",
+      "graduate-education-regulation: article 4"
+     ]
+    },
+    {
+     "id": "tr-09",
+     "rank": 4,
+     "confidence": 0.5703,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Hazırlıkta devamsızlık sınırı ne, geçersem ne oluyor?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-09",
+     "rank": 1,
+     "confidence": 0.5518,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Is it ok to have beer in my dorm room?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 27",
+      "graduate-education-regulation: article 45",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-10",
+     "rank": 2,
+     "confidence": 0.6104,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "graduate-education-regulation: article 15",
+      "prep-school-regulation: article 13",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-10",
+     "rank": 2,
+     "confidence": 0.6176,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 6
+     },
+     "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "medical-reports-directive: article 6",
+      "medical-reports-directive: article 2",
+      "medical-reports-directive: article 9",
+      "dorms-regulation: article 19"
+     ]
+    },
+    {
+     "id": "tr-11",
+     "rank": 7,
+     "confidence": 0.5581,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Hazırlığı atlamak için yeterlik sınavından kaç almam gerekiyor?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15",
+      "undergraduate-transfer-directive: article 13",
+      "undergraduate-transfer-directive: article 15",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-11",
+     "rank": 3,
+     "confidence": 0.7074,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "What's the longest I can take to finish a master's with a thesis?",
+     "top": [
+      "graduate-education-regulation: article 32",
+      "graduate-education-regulation: article 35",
+      "graduate-education-regulation: article 31",
+      "graduate-education-regulation: article 36",
+      "graduate-education-regulation: article 4"
+     ]
+    },
+    {
+     "id": "tr-12",
+     "rank": 17,
+     "confidence": 0.5142,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Yan dal yapmak için not ortalamam kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "engineering-pathway-program-directive: article 11",
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 24",
+      "undergraduate-transfer-directive: article 15"
+     ]
+    },
+    {
+     "id": "en-12",
+     "rank": 1,
+     "confidence": 0.6338,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "Can I drop a course as a PhD student?",
+     "top": [
+      "graduate-education-regulation: article 21",
+      "minor-programs-directive: article 14",
+      "undergraduate-education-regulation: article 22",
+      "undergraduate-education-regulation: article 40",
+      "summer-school-directive: article 9"
+     ]
+    },
+    {
+     "id": "tr-13",
+     "rank": 6,
+     "confidence": 0.6516,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "campus-exchange-directive: introduction",
+      "campus-exchange-directive: article 10",
+      "undergraduate-transfer-directive: article 8",
+      "undergraduate-transfer-directive: article 9"
+     ]
+    },
+    {
+     "id": "en-13",
+     "rank": 1,
+     "confidence": 0.5816,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
+     "top": [
+      "graduate-education-regulation: article 27",
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-14",
+     "rank": 5,
+     "confidence": 0.5672,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
+     "top": [
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 21",
+      "special-students-directive: article 5",
+      "undergraduate-education-regulation: article 17",
+      "procedures-and-principles-determined: Additional Time"
+     ]
+    },
+    {
+     "id": "en-14",
+     "rank": 6,
+     "confidence": 0.7036,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "I want to switch from another university to METU, what GPA do I need?",
+     "top": [
+      "undergraduate-transfer-directive: article 15",
+      "undergraduate-transfer-directive: article 16",
+      "undergraduate-education-regulation: article 31",
+      "undergraduate-transfer-directive: article 25",
+      "undergraduate-transfer-directive: article 1"
+     ]
+    },
+    {
+     "id": "tr-15",
+     "rank": 1,
+     "confidence": 0.6883,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Yaz okulunda üç ders alabilir miyim?",
+     "top": [
+      "summer-school-directive: article 9",
+      "summer-school-directive: article 8",
+      "undergraduate-education-regulation: article 7",
+      "summer-school-directive: article 7",
+      "graduate-education-regulation: article 7"
+     ]
+    },
+    {
+     "id": "en-15",
+     "rank": 2,
+     "confidence": 0.6472,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
+     "top": [
+      "undergraduate-transfer-directive: article 21",
+      "undergraduate-transfer-directive: article 22",
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 23",
+      "undergraduate-transfer-directive: article 5"
+     ]
+    },
+    {
+     "id": "tr-16",
+     "rank": 1,
+     "confidence": 0.542,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 19,
+      "search": 4
+     },
+     "searched_text": "Bölümdeyim, dönem dondurmak için en geç ne zaman başvurmalıyım?",
+     "top": [
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 52",
+      "undergraduate-education-regulation: article 40",
+      "minor-programs-directive: article Temporary 1",
+      "medical-reports-directive: article 11"
+     ]
+    },
+    {
+     "id": "en-16",
+     "rank": 4,
+     "confidence": 0.6484,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "How much can I miss class in the engineering pathway program?",
+     "top": [
+      "engineering-pathway-program-directive: article 13",
+      "engineering-pathway-program-directive: article 7",
+      "engineering-pathway-program-directive: article 5",
+      "engineering-pathway-program-directive: article 9",
+      "engineering-pathway-program-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-17",
+     "rank": 1,
+     "confidence": 0.6089,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Şeref öğrencisi olmak için ortalama kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 24",
+      "undergraduate-education-regulation: article 18",
+      "undergraduate-education-regulation: article 29"
+     ]
+    },
+    {
+     "id": "en-17",
+     "rank": 1,
+     "confidence": 0.6157,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 6
+     },
+     "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
+     "top": [
+      "special-students-directive: article 5",
+      "procedures-and-principles-determined: Practical Courses",
+      "procedures-and-principles-determined: General Principles",
+      "prep-school-regulation: article 11",
+      "campus-exchange-directive: article 2"
+     ]
+    },
+    {
+     "id": "tr-18",
+     "rank": null,
+     "confidence": 0.4732,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Bütünlemeye kimler girebiliyor?",
+     "top": [
+      "graduate-education-regulation: article 42",
+      "dorms-regulation: article 8",
+      "undergraduate-transfer-directive: article 18",
+      "procedures-and-principles-determined: Additional Time",
+      "dorms-regulation: article 6"
+     ]
+    },
+    {
+     "id": "en-18",
+     "rank": 1,
+     "confidence": 0.5926,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
+     "top": [
+      "ranking-directive: article 4",
+      "ranking-directive: article 4",
+      "undergraduate-education-regulation: article 34",
+      "campus-exchange-directive: article 1",
+      "ranking-directive: article 1"
+     ]
+    },
+    {
+     "id": "tr-19",
+     "rank": 4,
+     "confidence": 0.5584,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
+     "top": [
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 29",
+      "graduate-education-regulation: article 44"
+     ]
+    },
+    {
+     "id": "en-19",
+     "rank": 1,
+     "confidence": 0.6009,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "I already finished a degree somewhere else, will those credits count here?",
+     "top": [
+      "undergraduate-education-regulation: article 19",
+      "graduate-education-regulation: article 40",
+      "graduate-education-regulation: article 36",
+      "undergraduate-education-regulation: article 20",
+      "graduate-education-regulation: article 32"
+     ]
+    },
+    {
+     "id": "tr-20",
+     "rank": 2,
+     "confidence": 0.6671,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Öğrenci temsilcisi adayı olmak istiyorum, hangi şartları sağlamam lazım?",
+     "top": [
+      "student-council-directive: article 10",
+      "student-council-directive: article 7",
+      "student-council-directive: article 14",
+      "undergraduate-transfer-directive: article 17",
+      "undergraduate-transfer-directive: article 15"
+     ]
+    },
+    {
+     "id": "en-20",
+     "rank": 3,
+     "confidence": 0.6266,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "When are the student council elections?",
+     "top": [
+      "student-council-directive: article Temporary 1",
+      "student-council-directive: article 16",
+      "student-council-directive: article 6",
+      "student-council-directive: article 12",
+      "student-council-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-21",
+     "rank": null,
+     "confidence": 0.4738,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 18",
+      "undergraduate-transfer-directive: article 13",
+      "campus-exchange-directive: article 3",
+      "prep-school-regulation: article 8"
+     ]
+    },
+    {
+     "id": "en-21",
+     "rank": null,
+     "confidence": 0.4742,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "What date does add/drop start this spring?",
+     "top": [
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article Transitory 1",
+      "procedures-and-principles-determined: General Principles"
+     ]
+    },
+    {
+     "id": "tr-22",
+     "rank": null,
+     "confidence": 0.5098,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Bu yıl yurt ücretleri ne kadar?",
+     "top": [
+      "dorms-regulation: article 18",
+      "campus-exchange-directive: article 8",
+      "dorms-regulation: article 19",
+      "undergraduate-education-regulation: article 39",
+      "undergraduate-transfer-directive: article 10"
+     ]
+    },
+    {
+     "id": "en-22",
+     "rank": null,
+     "confidence": 0.6253,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 16,
+      "search": 6
+     },
+     "searched_text": "How much is tuition for international students?",
+     "top": [
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 10",
+      "undergraduate-transfer-directive: article 16",
+      "campus-exchange-directive: article 8",
+      "undergraduate-transfer-directive: article 17"
+     ]
+    },
+    {
+     "id": "tr-23",
+     "rank": null,
+     "confidence": 0.4037,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
+     "top": [
+      "dorms-regulation: article 10",
+      "graduate-education-regulation: article 22",
+      "undergraduate-education-regulation: article 23",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 25"
+     ]
+    },
+    {
+     "id": "en-23",
+     "rank": null,
+     "confidence": 0.5505,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 16,
+      "search": 6
+     },
+     "searched_text": "Do high honor students get a scholarship?",
+     "top": [
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 34",
+      "undergraduate-education-regulation: article 34",
+      "undergraduate-transfer-directive: article 7",
+      "undergraduate-education-regulation: article 37"
+     ]
+    },
+    {
+     "id": "tr-24",
+     "rank": null,
+     "confidence": 0.4251,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 18,
+      "search": 4
+     },
+     "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
+     "top": [
+      "graduate-education-regulation: article 52",
+      "dorms-regulation: article 10",
+      "dorms-regulation: article 19",
+      "prep-school-regulation: article 10",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-24",
+     "rank": null,
+     "confidence": 0.4248,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Where do I get a parking sticker for my car?",
+     "top": [
+      "dorms-regulation: article 20",
+      "student-council-directive: article 9",
+      "medical-reports-directive: article 5",
+      "dorms-regulation: article 6",
+      "resit-exams-directive: article 4"
+     ]
+    },
+    {
+     "id": "tr-25",
+     "rank": null,
+     "confidence": 0.3962,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 4
+     },
+     "searched_text": "Yurtta kedi besleyebilir miyim?",
+     "top": [
+      "dorms-regulation: article 12",
+      "undergraduate-transfer-directive: article 11",
+      "campus-exchange-directive: article 3",
+      "dorms-regulation: article 12",
+      "campus-exchange-directive: introduction"
+     ]
+    },
+    {
+     "id": "en-25",
+     "rank": null,
+     "confidence": 0.4651,
+     "latency_ms": 21,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "How do I connect my laptop to the campus wifi?",
+     "top": [
+      "campus-exchange-directive: article 12",
+      "campus-exchange-directive: article 7",
+      "undergraduate-education-regulation: article 42",
+      "summer-school-directive: article 13",
+      "campus-exchange-directive: article 8"
+     ]
+    }
+   ]
+  },
+  "hybrid-translate": {
+   "measured_at": "2026-12-25T14:01:29+00:00",
+   "summary": {
+    "ranking": {
+     "all": {
+      "questions": 40,
+      "recall@1": 0.45,
+      "recall@5": 0.75,
+      "mrr": 0.594,
+      "median_ms": 1057,
+      "p95_ms": 2617
+     },
+     "tr": {
+      "questions": 20,
+      "recall@1": 0.4,
+      "recall@5": 0.65,
+      "mrr": 0.528,
+      "median_ms": 2323,
+      "p95_ms": 2653
+     },
+     "en": {
+      "questions": 20,
+      "recall@1": 0.5,
+      "recall@5": 0.85,
+      "mrr": 0.66,
+      "median_ms": 25,
+      "p95_ms": 36
+     },
+     "tune": {
+      "questions": 20,
+      "recall@1": 0.65,
+      "recall@5": 0.85,
+      "mrr": 0.748,
+      "median_ms": 2077,
+      "p95_ms": 2546
+     },
+     "report": {
+      "questions": 20,
+      "recall@1": 0.25,
+      "recall@5": 0.65,
+      "mrr": 0.441,
+      "median_ms": 36,
+      "p95_ms": 2653
+     }
+    },
+    "refusal": {
+     "threshold": 0.5693,
+     "tune": {
+      "refused_unanswerable": 4,
+      "unanswerable": 5,
+      "refused_answerable": 2,
+      "answerable": 20,
+      "balanced_accuracy": 0.85
+     },
+     "report": {
+      "refused_unanswerable": 4,
+      "unanswerable": 5,
+      "refused_answerable": 2,
+      "answerable": 20,
+      "balanced_accuracy": 0.85
+     },
+     "auc_all": 0.922
+    }
+   },
+   "questions": [
+    {
+     "id": "tr-01",
+     "rank": 1,
+     "confidence": 0.6516,
+     "latency_ms": 2077,
+     "timings_ms": {
+      "translate": 1811,
+      "embed": 261,
+      "search": 5
+     },
+     "searched_text": "What kind of penalties can I expect if I listen to music at a high volume in my dorm room late at night?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 12",
+      "campus-exchange-directive: article 4"
+     ]
+    },
+    {
+     "id": "en-01",
+     "rank": 1,
+     "confidence": 0.6228,
+     "latency_ms": 32,
+     "timings_ms": {
+      "embed": 27,
+      "search": 5
+     },
+     "searched_text": "I lost my diploma, can I get another one?",
+     "top": [
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 46",
+      "graduate-education-regulation: article 46",
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 18"
+     ]
+    },
+    {
+     "id": "tr-02",
+     "rank": 1,
+     "confidence": 0.5946,
+     "latency_ms": 2747,
+     "timings_ms": {
+      "translate": 2625,
+      "embed": 117,
+      "search": 5
+     },
+     "searched_text": "They found an electric heater and a stove in my room, and I'm worried they'll kick me out of the dorm.",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 12",
+      "graduate-education-regulation: article 45",
+      "dorms-regulation: article 24"
+     ]
+    },
+    {
+     "id": "en-02",
+     "rank": 3,
+     "confidence": 0.5882,
+     "latency_ms": 22,
+     "timings_ms": {
+      "embed": 17,
+      "search": 5
+     },
+     "searched_text": "what grade do i get if i skip too many classes",
+     "top": [
+      "resit-exams-directive: article 3",
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 11",
+      "engineering-pathway-program-directive: article 11",
+      "graduate-education-regulation: article 23"
+     ]
+    },
+    {
+     "id": "tr-03",
+     "rank": 1,
+     "confidence": 0.6469,
+     "latency_ms": 2546,
+     "timings_ms": {
+      "translate": 2422,
+      "embed": 118,
+      "search": 7
+     },
+     "searched_text": "Can I appeal the penalty I received from the authorities? How much time do I have to do so?",
+     "top": [
+      "dorms-regulation: article 15",
+      "dorms-regulation: article 13",
+      "undergraduate-education-regulation: article 40",
+      "dorms-regulation: article 12",
+      "campus-exchange-directive: article 4"
+     ]
+    },
+    {
+     "id": "en-03",
+     "rank": 8,
+     "confidence": 0.6506,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 19,
+      "search": 7
+     },
+     "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
+     "top": [
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 26",
+      "procedures-and-principles-determined: Practical Courses",
+      "procedures-and-principles-determined: Additional Time",
+      "resit-exams-directive: article 3"
+     ]
+    },
+    {
+     "id": "tr-04",
+     "rank": 12,
+     "confidence": 0.6029,
+     "latency_ms": 2417,
+     "timings_ms": {
+      "translate": 2295,
+      "embed": 116,
+      "search": 6
+     },
+     "searched_text": "Would I get my money back if I dropped out of school during the middle of the semester?",
+     "top": [
+      "dorms-regulation: article 20",
+      "undergraduate-education-regulation: article 40",
+      "undergraduate-transfer-directive: article 20",
+      "undergraduate-education-regulation: article 4",
+      "graduate-education-regulation: article 52"
+     ]
+    },
+    {
+     "id": "en-04",
+     "rank": 6,
+     "confidence": 0.6374,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 18,
+      "search": 6
+     },
+     "searched_text": "Can I retake a class I passed with a CC to raise my average?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15",
+      "minor-programs-directive: article 16",
+      "graduate-education-regulation: article 25",
+      "procedures-and-principles-determined: introduction"
+     ]
+    },
+    {
+     "id": "tr-05",
+     "rank": 7,
+     "confidence": 0.7072,
+     "latency_ms": 2280,
+     "timings_ms": {
+      "translate": 1975,
+      "embed": 299,
+      "search": 5
+     },
+     "searched_text": "How many courses can I drop out of at a time?",
+     "top": [
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 21",
+      "undergraduate-education-regulation: article 26",
+      "procedures-and-principles-determined: Additional Time"
+     ]
+    },
+    {
+     "id": "en-05",
+     "rank": 1,
+     "confidence": 0.6445,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "How long do I have to get my incomplete turned into a real grade?",
+     "top": [
+      "undergraduate-education-regulation: article 24",
+      "graduate-education-regulation: article 23",
+      "graduate-education-regulation: article 23",
+      "procedures-and-principles-determined: introduction",
+      "undergraduate-education-regulation: article 25"
+     ]
+    },
+    {
+     "id": "tr-06",
+     "rank": 1,
+     "confidence": 0.7103,
+     "latency_ms": 2653,
+     "timings_ms": {
+      "translate": 2524,
+      "embed": 121,
+      "search": 7
+     },
+     "searched_text": "My average is 2.6. How many more courses can I take on top of the standard course load?",
+     "top": [
+      "undergraduate-education-regulation: article 18",
+      "graduate-education-regulation: article 32",
+      "minor-programs-directive: article 13",
+      "graduate-education-regulation: article 36",
+      "undergraduate-education-regulation: article 30"
+     ]
+    },
+    {
+     "id": "en-06",
+     "rank": 1,
+     "confidence": 0.6986,
+     "latency_ms": 36,
+     "timings_ms": {
+      "embed": 30,
+      "search": 6
+     },
+     "searched_text": "What happens if I just don't register for a semester?",
+     "top": [
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "procedures-and-principles-determined: Additional Time"
+     ]
+    },
+    {
+     "id": "tr-07",
+     "rank": 2,
+     "confidence": 0.6202,
+     "latency_ms": 2610,
+     "timings_ms": {
+      "translate": 2489,
+      "embed": 114,
+      "search": 7
+     },
+     "searched_text": "I have a report, but I missed the exam. Am I entitled to a make-up exam?",
+     "top": [
+      "resit-exams-directive: article 3",
+      "medical-reports-directive: article 10",
+      "graduate-education-regulation: article 22",
+      "prep-school-regulation: article 6",
+      "medical-reports-directive: article 9"
+     ]
+    },
+    {
+     "id": "en-07",
+     "rank": 1,
+     "confidence": 0.6223,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 21,
+      "search": 5
+     },
+     "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
+     "top": [
+      "graduate-education-regulation: article 24",
+      "procedures-and-principles-determined: introduction",
+      "undergraduate-education-regulation: article 25",
+      "graduate-education-regulation: article 23",
+      "resit-exams-directive: article 3"
+     ]
+    },
+    {
+     "id": "tr-08",
+     "rank": 4,
+     "confidence": 0.6719,
+     "latency_ms": 2386,
+     "timings_ms": {
+      "translate": 2277,
+      "embed": 104,
+      "search": 5
+     },
+     "searched_text": "How long do I have to submit the report I received from the hospital to the school?",
+     "top": [
+      "medical-reports-directive: article 11",
+      "medical-reports-directive: article 8",
+      "medical-reports-directive: article 10",
+      "medical-reports-directive: article 9",
+      "graduate-education-regulation: article 45"
+     ]
+    },
+    {
+     "id": "en-08",
+     "rank": 2,
+     "confidence": 0.6892,
+     "latency_ms": 32,
+     "timings_ms": {
+      "embed": 28,
+      "search": 4
+     },
+     "searched_text": "Can the dorm staff search my stuff?",
+     "top": [
+      "graduate-education-regulation: article 46",
+      "dorms-regulation: article 24",
+      "graduate-education-regulation: article 37",
+      "dorms-regulation: article 12",
+      "graduate-education-regulation: article 4"
+     ]
+    },
+    {
+     "id": "tr-09",
+     "rank": 1,
+     "confidence": 0.6154,
+     "latency_ms": 2293,
+     "timings_ms": {
+      "translate": 2190,
+      "embed": 99,
+      "search": 5
+     },
+     "searched_text": "What is the attendance threshold for excused absences, and what happens if I exceed it?",
+     "top": [
+      "prep-school-regulation: article 10",
+      "undergraduate-education-regulation: article 40",
+      "dorms-regulation: article 11",
+      "engineering-pathway-program-directive: article 9",
+      "medical-reports-directive: article 11"
+     ]
+    },
+    {
+     "id": "en-09",
+     "rank": 1,
+     "confidence": 0.5518,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 20,
+      "search": 4
+     },
+     "searched_text": "Is it ok to have beer in my dorm room?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 27",
+      "graduate-education-regulation: article 45",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-10",
+     "rank": 2,
+     "confidence": 0.6244,
+     "latency_ms": 2542,
+     "timings_ms": {
+      "translate": 2427,
+      "embed": 109,
+      "search": 6
+     },
+     "searched_text": "If I am unable to complete the preparations within two years, will my enrollment in the program be terminated?",
+     "top": [
+      "prep-school-regulation: article 8",
+      "prep-school-regulation: article 12",
+      "prep-school-regulation: article 6",
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 16"
+     ]
+    },
+    {
+     "id": "en-10",
+     "rank": 2,
+     "confidence": 0.6176,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "medical-reports-directive: article 6",
+      "medical-reports-directive: article 2",
+      "medical-reports-directive: article 9",
+      "dorms-regulation: article 19"
+     ]
+    },
+    {
+     "id": "tr-11",
+     "rank": 1,
+     "confidence": 0.5565,
+     "latency_ms": 2413,
+     "timings_ms": {
+      "translate": 2306,
+      "embed": 100,
+      "search": 6
+     },
+     "searched_text": "What score do I need on the entrance exam to avoid having to go through the preparatory course?",
+     "top": [
+      "prep-school-regulation: article 6",
+      "undergraduate-transfer-directive: article 5",
+      "prep-school-regulation: article 12",
+      "undergraduate-transfer-directive: article 15",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-11",
+     "rank": 3,
+     "confidence": 0.7074,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "What's the longest I can take to finish a master's with a thesis?",
+     "top": [
+      "graduate-education-regulation: article 32",
+      "graduate-education-regulation: article 35",
+      "graduate-education-regulation: article 31",
+      "graduate-education-regulation: article 36",
+      "graduate-education-regulation: article 4"
+     ]
+    },
+    {
+     "id": "tr-12",
+     "rank": null,
+     "confidence": 0.5354,
+     "latency_ms": 2273,
+     "timings_ms": {
+      "translate": 2165,
+      "embed": 103,
+      "search": 5
+     },
+     "searched_text": "What average score do I need to achieve to be eligible for a side branch?",
+     "top": [
+      "campus-exchange-directive: article 3",
+      "undergraduate-transfer-directive: article 18",
+      "graduate-education-regulation: article 23",
+      "undergraduate-transfer-directive: article 16",
+      "prep-school-regulation: article 11"
+     ]
+    },
+    {
+     "id": "en-12",
+     "rank": 1,
+     "confidence": 0.6338,
+     "latency_ms": 35,
+     "timings_ms": {
+      "embed": 29,
+      "search": 5
+     },
+     "searched_text": "Can I drop a course as a PhD student?",
+     "top": [
+      "graduate-education-regulation: article 21",
+      "minor-programs-directive: article 14",
+      "undergraduate-education-regulation: article 22",
+      "undergraduate-education-regulation: article 40",
+      "summer-school-directive: article 9"
+     ]
+    },
+    {
+     "id": "tr-13",
+     "rank": 10,
+     "confidence": 0.6843,
+     "latency_ms": 2330,
+     "timings_ms": {
+      "translate": 2222,
+      "embed": 103,
+      "search": 5
+     },
+     "searched_text": "I would like to spend a semester at the Ankara campus, what are the requirements?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "campus-exchange-directive: introduction",
+      "campus-exchange-directive: article 10",
+      "undergraduate-transfer-directive: article 8",
+      "undergraduate-transfer-directive: article 9"
+     ]
+    },
+    {
+     "id": "en-13",
+     "rank": 1,
+     "confidence": 0.5816,
+     "latency_ms": 27,
+     "timings_ms": {
+      "embed": 22,
+      "search": 5
+     },
+     "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
+     "top": [
+      "graduate-education-regulation: article 27",
+      "procedures-and-principles-determined: Additional Time",
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 12",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-14",
+     "rank": 8,
+     "confidence": 0.5504,
+     "latency_ms": 2534,
+     "timings_ms": {
+      "translate": 2411,
+      "embed": 118,
+      "search": 5
+     },
+     "searched_text": "The only thing left is my graduation, but my 7 years are also up. What happens now?",
+     "top": [
+      "procedures-and-principles-determined: General Principles",
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 15",
+      "procedures-and-principles-determined: introduction",
+      "ranking-directive: article 4"
+     ]
+    },
+    {
+     "id": "en-14",
+     "rank": 6,
+     "confidence": 0.7036,
+     "latency_ms": 23,
+     "timings_ms": {
+      "embed": 18,
+      "search": 5
+     },
+     "searched_text": "I want to switch from another university to METU, what GPA do I need?",
+     "top": [
+      "undergraduate-transfer-directive: article 15",
+      "undergraduate-transfer-directive: article 16",
+      "undergraduate-education-regulation: article 31",
+      "undergraduate-transfer-directive: article 25",
+      "undergraduate-transfer-directive: article 1"
+     ]
+    },
+    {
+     "id": "tr-15",
+     "rank": 1,
+     "confidence": 0.7116,
+     "latency_ms": 2206,
+     "timings_ms": {
+      "translate": 1865,
+      "embed": 335,
+      "search": 6
+     },
+     "searched_text": "Can I take three courses during the summer program?",
+     "top": [
+      "summer-school-directive: article 9",
+      "summer-school-directive: article 7",
+      "graduate-education-regulation: article 36",
+      "undergraduate-education-regulation: article 7",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-15",
+     "rank": 2,
+     "confidence": 0.6472,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
+     "top": [
+      "undergraduate-transfer-directive: article 21",
+      "undergraduate-transfer-directive: article 22",
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 23",
+      "undergraduate-transfer-directive: article 5"
+     ]
+    },
+    {
+     "id": "tr-16",
+     "rank": 9,
+     "confidence": 0.6001,
+     "latency_ms": 2617,
+     "timings_ms": {
+      "translate": 2507,
+      "embed": 104,
+      "search": 6
+     },
+     "searched_text": "I'm in a department; what is the latest date I should apply to defer my studies for a semester?",
+     "top": [
+      "procedures-and-principles-determined: General Principles",
+      "graduate-education-regulation: article Transitory 1",
+      "graduate-education-regulation: article 52",
+      "graduate-education-regulation: article 20",
+      "graduate-education-regulation: article 20"
+     ]
+    },
+    {
+     "id": "en-16",
+     "rank": 4,
+     "confidence": 0.6484,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "How much can I miss class in the engineering pathway program?",
+     "top": [
+      "engineering-pathway-program-directive: article 13",
+      "engineering-pathway-program-directive: article 7",
+      "engineering-pathway-program-directive: article 5",
+      "engineering-pathway-program-directive: article 9",
+      "engineering-pathway-program-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-17",
+     "rank": 4,
+     "confidence": 0.6138,
+     "latency_ms": 2182,
+     "timings_ms": {
+      "translate": 1909,
+      "embed": 267,
+      "search": 6
+     },
+     "searched_text": "What average score is needed to become a distinguished student?",
+     "top": [
+      "undergraduate-education-regulation: article 29",
+      "undergraduate-education-regulation: article 24",
+      "graduate-education-regulation: article 23",
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 30"
+     ]
+    },
+    {
+     "id": "en-17",
+     "rank": 1,
+     "confidence": 0.6157,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
+     "top": [
+      "special-students-directive: article 5",
+      "procedures-and-principles-determined: Practical Courses",
+      "procedures-and-principles-determined: General Principles",
+      "prep-school-regulation: article 11",
+      "campus-exchange-directive: article 2"
+     ]
+    },
+    {
+     "id": "tr-18",
+     "rank": null,
+     "confidence": 0.6049,
+     "latency_ms": 2165,
+     "timings_ms": {
+      "translate": 1724,
+      "embed": 436,
+      "search": 5
+     },
+     "searched_text": "Who is eligible to apply for admission?",
+     "top": [
+      "graduate-education-regulation: article 12",
+      "undergraduate-transfer-directive: article 18",
+      "graduate-education-regulation: article 12",
+      "undergraduate-education-regulation: article 15",
+      "dorms-regulation: article 6"
+     ]
+    },
+    {
+     "id": "en-18",
+     "rank": 1,
+     "confidence": 0.5926,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 21,
+      "search": 5
+     },
+     "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
+     "top": [
+      "ranking-directive: article 4",
+      "ranking-directive: article 4",
+      "undergraduate-education-regulation: article 34",
+      "campus-exchange-directive: article 1",
+      "ranking-directive: article 1"
+     ]
+    },
+    {
+     "id": "tr-19",
+     "rank": 1,
+     "confidence": 0.7083,
+     "latency_ms": 2249,
+     "timings_ms": {
+      "translate": 2146,
+      "embed": 96,
+      "search": 6
+     },
+     "searched_text": "What happens if I get accused of plagiarism in my master's thesis?",
+     "top": [
+      "graduate-education-regulation: article 29",
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 4",
+      "graduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "en-19",
+     "rank": 1,
+     "confidence": 0.6009,
+     "latency_ms": 36,
+     "timings_ms": {
+      "embed": 28,
+      "search": 7
+     },
+     "searched_text": "I already finished a degree somewhere else, will those credits count here?",
+     "top": [
+      "undergraduate-education-regulation: article 19",
+      "graduate-education-regulation: article 40",
+      "graduate-education-regulation: article 36",
+      "undergraduate-education-regulation: article 20",
+      "graduate-education-regulation: article 32"
+     ]
+    },
+    {
+     "id": "tr-20",
+     "rank": 2,
+     "confidence": 0.6814,
+     "latency_ms": 2349,
+     "timings_ms": {
+      "translate": 2257,
+      "embed": 85,
+      "search": 6
+     },
+     "searched_text": "I would like to be a student representative candidate. What requirements do I need to meet?",
+     "top": [
+      "student-council-directive: article 10",
+      "student-council-directive: article 7",
+      "student-council-directive: article 14",
+      "undergraduate-transfer-directive: article 16",
+      "student-council-directive: article 1"
+     ]
+    },
+    {
+     "id": "en-20",
+     "rank": 3,
+     "confidence": 0.6266,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 20,
+      "search": 6
+     },
+     "searched_text": "When are the student council elections?",
+     "top": [
+      "student-council-directive: article Temporary 1",
+      "student-council-directive: article 16",
+      "student-council-directive: article 6",
+      "student-council-directive: article 12",
+      "student-council-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-21",
+     "rank": null,
+     "confidence": 0.5571,
+     "latency_ms": 2323,
+     "timings_ms": {
+      "translate": 2218,
+      "embed": 100,
+      "search": 5
+     },
+     "searched_text": "What is the minimum GPA I need to have in order to pursue a dual major?",
+     "top": [
+      "minor-programs-directive: article 5",
+      "minor-programs-directive: article 11",
+      "undergraduate-transfer-directive: article 13",
+      "undergraduate-education-regulation: article 34",
+      "minor-programs-directive: article 7"
+     ]
+    },
+    {
+     "id": "en-21",
+     "rank": null,
+     "confidence": 0.4742,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 18,
+      "search": 6
+     },
+     "searched_text": "What date does add/drop start this spring?",
+     "top": [
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article Transitory 1",
+      "procedures-and-principles-determined: General Principles"
+     ]
+    },
+    {
+     "id": "tr-22",
+     "rank": null,
+     "confidence": 0.5876,
+     "latency_ms": 2150,
+     "timings_ms": {
+      "translate": 1773,
+      "embed": 373,
+      "search": 5
+     },
+     "searched_text": "What are the tuition fees for this year?",
+     "top": [
+      "undergraduate-education-regulation: article 39",
+      "engineering-pathway-program-directive: article 14",
+      "graduate-education-regulation: article 51",
+      "undergraduate-transfer-directive: article 28",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-22",
+     "rank": null,
+     "confidence": 0.6253,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "How much is tuition for international students?",
+     "top": [
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 10",
+      "undergraduate-transfer-directive: article 16",
+      "campus-exchange-directive: article 8",
+      "undergraduate-transfer-directive: article 17"
+     ]
+    },
+    {
+     "id": "tr-23",
+     "rank": null,
+     "confidence": 0.4335,
+     "latency_ms": 2146,
+     "timings_ms": {
+      "translate": 1785,
+      "embed": 356,
+      "search": 5
+     },
+     "searched_text": "What time does the cafeteria close on weekends?",
+     "top": [
+      "dorms-regulation: article 25",
+      "undergraduate-education-regulation: article 23",
+      "prep-school-regulation: article 13",
+      "undergraduate-education-regulation: article 40",
+      "dorms-regulation: article 10"
+     ]
+    },
+    {
+     "id": "en-23",
+     "rank": null,
+     "confidence": 0.5505,
+     "latency_ms": 26,
+     "timings_ms": {
+      "embed": 21,
+      "search": 5
+     },
+     "searched_text": "Do high honor students get a scholarship?",
+     "top": [
+      "undergraduate-education-regulation: article 28",
+      "undergraduate-education-regulation: article 34",
+      "undergraduate-education-regulation: article 34",
+      "undergraduate-transfer-directive: article 7",
+      "undergraduate-education-regulation: article 37"
+     ]
+    },
+    {
+     "id": "tr-24",
+     "rank": null,
+     "confidence": 0.4894,
+     "latency_ms": 2153,
+     "timings_ms": {
+      "translate": 2059,
+      "embed": 90,
+      "search": 5
+     },
+     "searched_text": "What time does the bus from the campus depart for Lefkoşa?",
+     "top": [
+      "graduate-education-regulation: article 4",
+      "campus-exchange-directive: article 12",
+      "graduate-education-regulation: article 55",
+      "graduate-education-regulation: article 52",
+      "dorms-regulation: article 5"
+     ]
+    },
+    {
+     "id": "en-24",
+     "rank": null,
+     "confidence": 0.4248,
+     "latency_ms": 25,
+     "timings_ms": {
+      "embed": 20,
+      "search": 5
+     },
+     "searched_text": "Where do I get a parking sticker for my car?",
+     "top": [
+      "dorms-regulation: article 20",
+      "student-council-directive: article 9",
+      "medical-reports-directive: article 5",
+      "dorms-regulation: article 6",
+      "resit-exams-directive: article 4"
+     ]
+    },
+    {
+     "id": "tr-25",
+     "rank": null,
+     "confidence": 0.5287,
+     "latency_ms": 2151,
+     "timings_ms": {
+      "translate": 1841,
+      "embed": 306,
+      "search": 4
+     },
+     "searched_text": "Can I keep a cat in my dorm room?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 8"
+     ]
+    },
+    {
+     "id": "en-25",
+     "rank": null,
+     "confidence": 0.4651,
+     "latency_ms": 24,
+     "timings_ms": {
+      "embed": 19,
+      "search": 5
+     },
+     "searched_text": "How do I connect my laptop to the campus wifi?",
+     "top": [
+      "campus-exchange-directive: article 12",
+      "campus-exchange-directive: article 7",
+      "undergraduate-education-regulation: article 42",
+      "summer-school-directive: article 13",
+      "campus-exchange-directive: article 8"
+     ]
+    }
+   ]
+  },
+  "dense-rerank": {
+   "measured_at": "2026-12-25T14:06:05+00:00",
+   "summary": {
+    "ranking": {
+     "all": {
+      "questions": 40,
+      "recall@1": 0.5,
+      "recall@5": 0.85,
+      "mrr": 0.64,
+      "median_ms": 5402,
+      "p95_ms": 6547
+     },
+     "tr": {
+      "questions": 20,
+      "recall@1": 0.35,
+      "recall@5": 0.7,
+      "mrr": 0.492,
+      "median_ms": 5388,
+      "p95_ms": 6169
+     },
+     "en": {
+      "questions": 20,
+      "recall@1": 0.65,
+      "recall@5": 1,
+      "mrr": 0.787,
+      "median_ms": 5417,
+      "p95_ms": 6608
+     },
+     "tune": {
+      "questions": 20,
+      "recall@1": 0.6,
+      "recall@5": 0.8,
+      "mrr": 0.698,
+      "median_ms": 5556,
+      "p95_ms": 6324
+     },
+     "report": {
+      "questions": 20,
+      "recall@1": 0.4,
+      "recall@5": 0.9,
+      "mrr": 0.581,
+      "median_ms": 5146,
+      "p95_ms": 6547
+     }
+    },
+    "refusal": {
+     "threshold": 0.0005,
+     "tune": {
+      "refused_unanswerable": 4,
+      "unanswerable": 5,
+      "refused_answerable": 0,
+      "answerable": 20,
+      "balanced_accuracy": 0.9
+     },
+     "report": {
+      "refused_unanswerable": 2,
+      "unanswerable": 5,
+      "refused_answerable": 3,
+      "answerable": 20,
+      "balanced_accuracy": 0.625
+     },
+     "auc_all": 0.828
+    }
+   },
+   "questions": [
+    {
+     "id": "tr-01",
+     "rank": 1,
+     "confidence": 0.2116,
+     "latency_ms": 6086,
+     "timings_ms": {
+      "embed": 158,
+      "search": 6,
+      "rerank": 5922
+     },
+     "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 14",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-01",
+     "rank": 1,
+     "confidence": 0.4557,
+     "latency_ms": 5534,
+     "timings_ms": {
+      "embed": 172,
+      "search": 4,
+      "rerank": 5358
+     },
+     "searched_text": "I lost my diploma, can I get another one?",
+     "top": [
+      "undergraduate-education-regulation: article 34",
+      "graduate-education-regulation: article 46",
+      "graduate-education-regulation: article 18",
+      "graduate-education-regulation: article 46",
+      "undergraduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "tr-02",
+     "rank": 1,
+     "confidence": 0.0004,
+     "latency_ms": 3899,
+     "timings_ms": {
+      "embed": 172,
+      "search": 4,
+      "rerank": 3722
+     },
+     "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 13",
+      "dorms-regulation: article 10",
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-02",
+     "rank": 1,
+     "confidence": 0.0236,
+     "latency_ms": 6371,
+     "timings_ms": {
+      "embed": 160,
+      "search": 4,
+      "rerank": 6207
+     },
+     "searched_text": "what grade do i get if i skip too many classes",
+     "top": [
+      "undergraduate-education-regulation: article 24",
+      "prep-school-regulation: article 12",
+      "resit-exams-directive: article 3",
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 11"
+     ]
+    },
+    {
+     "id": "tr-03",
+     "rank": 1,
+     "confidence": 0.0563,
+     "latency_ms": 5634,
+     "timings_ms": {
+      "embed": 154,
+      "search": 4,
+      "rerank": 5475
+     },
+     "searched_text": "Yurttan aldığım cezaya itiraz edebilir miyim, kaç günüm var?",
+     "top": [
+      "dorms-regulation: article 15",
+      "dorms-regulation: article 14",
+      "undergraduate-education-regulation: article 40",
+      "student-council-directive: article 13",
+      "dorms-regulation: article 13"
+     ]
+    },
+    {
+     "id": "en-03",
+     "rank": 1,
+     "confidence": 0.2647,
+     "latency_ms": 6324,
+     "timings_ms": {
+      "embed": 176,
+      "search": 3,
+      "rerank": 6145
+     },
+     "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
+     "top": [
+      "undergraduate-education-regulation: article 30",
+      "summer-school-directive: article 9",
+      "undergraduate-education-regulation: article 26",
+      "summer-school-directive: article 10",
+      "procedures-and-principles-determined: Practical Courses"
+     ]
+    },
+    {
+     "id": "tr-04",
+     "rank": 4,
+     "confidence": 0.0001,
+     "latency_ms": 4427,
+     "timings_ms": {
+      "embed": 161,
+      "search": 3,
+      "rerank": 4263
+     },
+     "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
+     "top": [
+      "prep-school-regulation: article 12",
+      "undergraduate-transfer-directive: article 10",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 19",
+      "campus-exchange-directive: article 10"
+     ]
+    },
+    {
+     "id": "en-04",
+     "rank": 3,
+     "confidence": 0.1531,
+     "latency_ms": 5307,
+     "timings_ms": {
+      "embed": 197,
+      "search": 3,
+      "rerank": 5107
+     },
+     "searched_text": "Can I retake a class I passed with a CC to raise my average?",
+     "top": [
+      "graduate-education-regulation: article 25",
+      "resit-exams-directive: article 3",
+      "undergraduate-education-regulation: article 26",
+      "procedures-and-principles-determined: introduction",
+      "minor-programs-directive: article 16"
+     ]
+    },
+    {
+     "id": "tr-05",
+     "rank": 1,
+     "confidence": 0.1543,
+     "latency_ms": 5373,
+     "timings_ms": {
+      "embed": 158,
+      "search": 4,
+      "rerank": 5212
+     },
+     "searched_text": "Bir dönemde en fazla kaç dersten çekilebilirim?",
+     "top": [
+      "minor-programs-directive: article 14",
+      "undergraduate-education-regulation: article 22",
+      "special-students-directive: article 5",
+      "procedures-and-principles-determined: Additional Time",
+      "summer-school-directive: article 9"
+     ]
+    },
+    {
+     "id": "en-05",
+     "rank": 1,
+     "confidence": 0.4864,
+     "latency_ms": 5759,
+     "timings_ms": {
+      "embed": 185,
+      "search": 4,
+      "rerank": 5571
+     },
+     "searched_text": "How long do I have to get my incomplete turned into a real grade?",
+     "top": [
+      "undergraduate-education-regulation: article 24",
+      "graduate-education-regulation: article 23",
+      "undergraduate-education-regulation: article 25",
+      "graduate-education-regulation: article 23",
+      "graduate-education-regulation: article 24"
+     ]
+    },
+    {
+     "id": "tr-06",
+     "rank": 2,
+     "confidence": 0.0029,
+     "latency_ms": 6120,
+     "timings_ms": {
+      "embed": 158,
+      "search": 3,
+      "rerank": 5958
+     },
+     "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
+     "top": [
+      "minor-programs-directive: article 13",
+      "undergraduate-education-regulation: article 18",
+      "special-students-directive: article 5",
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-06",
+     "rank": 1,
+     "confidence": 0.8246,
+     "latency_ms": 5146,
+     "timings_ms": {
+      "embed": 167,
+      "search": 3,
+      "rerank": 4976
+     },
+     "searched_text": "What happens if I just don't register for a semester?",
+     "top": [
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article 20",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 21",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "tr-07",
+     "rank": null,
+     "confidence": 0.0005,
+     "latency_ms": 6169,
+     "timings_ms": {
+      "embed": 155,
+      "search": 3,
+      "rerank": 6011
+     },
+     "searched_text": "Raporum var ama sınavı kaçırdım, telafi hakkım oluyor mu?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "resit-exams-directive: article 4",
+      "resit-exams-directive: article 3",
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-07",
+     "rank": 1,
+     "confidence": 0.2583,
+     "latency_ms": 5997,
+     "timings_ms": {
+      "embed": 157,
+      "search": 3,
+      "rerank": 5836
+     },
+     "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
+     "top": [
+      "undergraduate-education-regulation: article 25",
+      "graduate-education-regulation: article 24",
+      "prep-school-regulation: article 12",
+      "resit-exams-directive: article 3",
+      "graduate-education-regulation: article 23"
+     ]
+    },
+    {
+     "id": "tr-08",
+     "rank": 2,
+     "confidence": 0.0207,
+     "latency_ms": 5726,
+     "timings_ms": {
+      "embed": 176,
+      "search": 3,
+      "rerank": 5546
+     },
+     "searched_text": "Devlet hastanesinden aldığım raporu okula ne zamana kadar vermem lazım?",
+     "top": [
+      "dorms-regulation: article 11",
+      "medical-reports-directive: article 9",
+      "medical-reports-directive: article 11",
+      "medical-reports-directive: article 10",
+      "medical-reports-directive: article 5"
+     ]
+    },
+    {
+     "id": "en-08",
+     "rank": 1,
+     "confidence": 0.4547,
+     "latency_ms": 3714,
+     "timings_ms": {
+      "embed": 171,
+      "search": 3,
+      "rerank": 3539
+     },
+     "searched_text": "Can the dorm staff search my stuff?",
+     "top": [
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 22",
+      "dorms-regulation: article 23",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-09",
+     "rank": 7,
+     "confidence": 0.001,
+     "latency_ms": 5926,
+     "timings_ms": {
+      "embed": 154,
+      "search": 4,
+      "rerank": 5768
+     },
+     "searched_text": "Hazırlıkta devamsızlık sınırı ne, geçersem ne oluyor?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "minor-programs-directive: article 16",
+      "undergraduate-education-regulation: article 33",
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 6"
+     ]
+    },
+    {
+     "id": "en-09",
+     "rank": 1,
+     "confidence": 0.0747,
+     "latency_ms": 3689,
+     "timings_ms": {
+      "embed": 169,
+      "search": 3,
+      "rerank": 3516
+     },
+     "searched_text": "Is it ok to have beer in my dorm room?",
+     "top": [
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 24",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 14",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "tr-10",
+     "rank": 3,
+     "confidence": 0.003,
+     "latency_ms": 6547,
+     "timings_ms": {
+      "embed": 171,
+      "search": 3,
+      "rerank": 6374
+     },
+     "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "prep-school-regulation: article 8",
+      "prep-school-regulation: article 12",
+      "procedures-and-principles-determined: introduction",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-10",
+     "rank": 1,
+     "confidence": 0.1842,
+     "latency_ms": 3475,
+     "timings_ms": {
+      "embed": 172,
+      "search": 4,
+      "rerank": 3299
+     },
+     "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
+     "top": [
+      "medical-reports-directive: article 6",
+      "medical-reports-directive: article 7",
+      "campus-exchange-directive: article 8",
+      "medical-reports-directive: article 2",
+      "medical-reports-directive: article 9"
+     ]
+    },
+    {
+     "id": "tr-11",
+     "rank": 6,
+     "confidence": 0.0008,
+     "latency_ms": 5556,
+     "timings_ms": {
+      "embed": 163,
+      "search": 3,
+      "rerank": 5390
+     },
+     "searched_text": "Hazırlığı atlamak için yeterlik sınavından kaç almam gerekiyor?",
+     "top": [
+      "procedures-and-principles-determined: introduction",
+      "prep-school-regulation: article 8",
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-transfer-directive: article 15",
+      "prep-school-regulation: article 10"
+     ]
+    },
+    {
+     "id": "en-11",
+     "rank": 1,
+     "confidence": 0.931,
+     "latency_ms": 5980,
+     "timings_ms": {
+      "embed": 169,
+      "search": 3,
+      "rerank": 5807
+     },
+     "searched_text": "What's the longest I can take to finish a master's with a thesis?",
+     "top": [
+      "graduate-education-regulation: article 31",
+      "graduate-education-regulation: article 35",
+      "graduate-education-regulation: article 32",
+      "graduate-education-regulation: article 4",
+      "graduate-education-regulation: article 34"
+     ]
+    },
+    {
+     "id": "tr-12",
+     "rank": 13,
+     "confidence": 0.0008,
+     "latency_ms": 6123,
+     "timings_ms": {
+      "embed": 148,
+      "search": 3,
+      "rerank": 5972
+     },
+     "searched_text": "Yan dal yapmak için not ortalamam kaç olmalı?",
+     "top": [
+      "undergraduate-education-regulation: article 29",
+      "graduate-education-regulation: article 15",
+      "engineering-pathway-program-directive: article 10",
+      "engineering-pathway-program-directive: article 11",
+      "campus-exchange-directive: article 3"
+     ]
+    },
+    {
+     "id": "en-12",
+     "rank": 3,
+     "confidence": 0.0438,
+     "latency_ms": 4894,
+     "timings_ms": {
+      "embed": 171,
+      "search": 4,
+      "rerank": 4719
+     },
+     "searched_text": "Can I drop a course as a PhD student?",
+     "top": [
+      "graduate-education-regulation: article 40",
+      "graduate-education-regulation: article 27",
+      "graduate-education-regulation: article 21",
+      "minor-programs-directive: article 14",
+      "graduate-education-regulation: article 45"
+     ]
+    },
+    {
+     "id": "tr-13",
+     "rank": 3,
+     "confidence": 0.2065,
+     "latency_ms": 3790,
+     "timings_ms": {
+      "embed": 158,
+      "search": 3,
+      "rerank": 3629
+     },
+     "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
+     "top": [
+      "campus-exchange-directive: article 8",
+      "campus-exchange-directive: article 10",
+      "campus-exchange-directive: article 3",
+      "campus-exchange-directive: article 1",
+      "campus-exchange-directive: introduction"
+     ]
+    },
+    {
+     "id": "en-13",
+     "rank": 1,
+     "confidence": 0.0351,
+     "latency_ms": 6007,
+     "timings_ms": {
+      "embed": 139,
+      "search": 4,
+      "rerank": 5865
+     },
+     "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
+     "top": [
+      "graduate-education-regulation: article 27",
+      "graduate-education-regulation: article 42",
+      "procedures-and-principles-determined: Additional Time",
+      "graduate-education-regulation: article Transitory 1",
+      "graduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "tr-14",
+     "rank": 1,
+     "confidence": 0.0026,
+     "latency_ms": 5663,
+     "timings_ms": {
+      "embed": 177,
+      "search": 3,
+      "rerank": 5482
+     },
+     "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
+     "top": [
+      "procedures-and-principles-determined: Additional Time",
+      "special-students-directive: article 5",
+      "graduate-education-regulation: article 15",
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 41"
+     ]
+    },
+    {
+     "id": "en-14",
+     "rank": 3,
+     "confidence": 0.9634,
+     "latency_ms": 6010,
+     "timings_ms": {
+      "embed": 216,
+      "search": 3,
+      "rerank": 5790
+     },
+     "searched_text": "I want to switch from another university to METU, what GPA do I need?",
+     "top": [
+      "undergraduate-transfer-directive: article 15",
+      "undergraduate-transfer-directive: article 16",
+      "undergraduate-transfer-directive: article 13",
+      "undergraduate-transfer-directive: article 17",
+      "undergraduate-transfer-directive: article 25"
+     ]
+    },
+    {
+     "id": "tr-15",
+     "rank": 1,
+     "confidence": 0.2211,
+     "latency_ms": 4587,
+     "timings_ms": {
+      "embed": 151,
+      "search": 3,
+      "rerank": 4432
+     },
+     "searched_text": "Yaz okulunda üç ders alabilir miyim?",
+     "top": [
+      "summer-school-directive: article 9",
+      "summer-school-directive: article 6",
+      "summer-school-directive: article 8",
+      "prep-school-regulation: article 12",
+      "summer-school-directive: article 1"
+     ]
+    },
+    {
+     "id": "en-15",
+     "rank": 2,
+     "confidence": 0.5651,
+     "latency_ms": 4728,
+     "timings_ms": {
+      "embed": 141,
+      "search": 4,
+      "rerank": 4583
+     },
+     "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
+     "top": [
+      "undergraduate-transfer-directive: article 21",
+      "undergraduate-transfer-directive: article 22",
+      "undergraduate-transfer-directive: article 5",
+      "minor-programs-directive: article 9",
+      "undergraduate-transfer-directive: article 13"
+     ]
+    },
+    {
+     "id": "tr-16",
+     "rank": 5,
+     "confidence": 0.0041,
+     "latency_ms": 5060,
+     "timings_ms": {
+      "embed": 151,
+      "search": 4,
+      "rerank": 4905
+     },
+     "searched_text": "Bölümdeyim, dönem dondurmak için en geç ne zaman başvurmalıyım?",
+     "top": [
+      "dorms-regulation: article 10",
+      "resit-exams-directive: article 4",
+      "dorms-regulation: article 15",
+      "minor-programs-directive: article Temporary 1",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "en-16",
+     "rank": 4,
+     "confidence": 0.2371,
+     "latency_ms": 5762,
+     "timings_ms": {
+      "embed": 166,
+      "search": 3,
+      "rerank": 5593
+     },
+     "searched_text": "How much can I miss class in the engineering pathway program?",
+     "top": [
+      "engineering-pathway-program-directive: article 10",
+      "engineering-pathway-program-directive: article 13",
+      "engineering-pathway-program-directive: article 5",
+      "engineering-pathway-program-directive: article 9",
+      "engineering-pathway-program-directive: article 7"
+     ]
+    },
+    {
+     "id": "tr-17",
+     "rank": 4,
+     "confidence": 0.0027,
+     "latency_ms": 6074,
+     "timings_ms": {
+      "embed": 192,
+      "search": 3,
+      "rerank": 5878
+     },
+     "searched_text": "Şeref öğrencisi olmak için ortalama kaç olmalı?",
+     "top": [
+      "campus-exchange-directive: article 3",
+      "undergraduate-education-regulation: article 30",
+      "undergraduate-education-regulation: article 29",
+      "undergraduate-education-regulation: article 28",
+      "graduate-education-regulation: article 15"
+     ]
+    },
+    {
+     "id": "en-17",
+     "rank": 1,
+     "confidence": 0.0894,
+     "latency_ms": 5417,
+     "timings_ms": {
+      "embed": 159,
+      "search": 3,
+      "rerank": 5256
+     },
+     "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
+     "top": [
+      "special-students-directive: article 5",
+      "procedures-and-principles-determined: Additional Time",
+      "undergraduate-education-regulation: article 6",
+      "campus-exchange-directive: article 2",
+      "undergraduate-education-regulation: article 40"
+     ]
+    },
+    {
+     "id": "tr-18",
+     "rank": null,
+     "confidence": 0.0,
+     "latency_ms": 4983,
+     "timings_ms": {
+      "embed": 165,
+      "search": 3,
+      "rerank": 4815
+     },
+     "searched_text": "Bütünlemeye kimler girebiliyor?",
+     "top": [
+      "special-students-directive: article 3",
+      "undergraduate-education-regulation: article 14",
+      "graduate-education-regulation: article 16",
+      "graduate-education-regulation: article 42",
+      "procedures-and-principles-determined: introduction"
+     ]
+    },
+    {
+     "id": "en-18",
+     "rank": 1,
+     "confidence": 0.0358,
+     "latency_ms": 6608,
+     "timings_ms": {
+      "embed": 157,
+      "search": 3,
+      "rerank": 6447
+     },
+     "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
+     "top": [
+      "ranking-directive: article 4",
+      "undergraduate-education-regulation: article 34",
+      "ranking-directive: article 3",
+      "campus-exchange-directive: article 1",
+      "graduate-education-regulation: article 23"
+     ]
+    },
+    {
+     "id": "tr-19",
+     "rank": 13,
+     "confidence": 0.0006,
+     "latency_ms": 5845,
+     "timings_ms": {
+      "embed": 171,
+      "search": 4,
+      "rerank": 5670
+     },
+     "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
+     "top": [
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 45",
+      "graduate-education-regulation: article 34",
+      "procedures-and-principles-determined: Additional Time",
+      "graduate-education-regulation: article 27"
+     ]
+    },
+    {
+     "id": "en-19",
+     "rank": 2,
+     "confidence": 0.2068,
+     "latency_ms": 6739,
+     "timings_ms": {
+      "embed": 175,
+      "search": 3,
+      "rerank": 6561
+     },
+     "searched_text": "I already finished a degree somewhere else, will those credits count here?",
+     "top": [
+      "undergraduate-transfer-directive: article 25",
+      "undergraduate-education-regulation: article 19",
+      "undergraduate-education-regulation: article 19",
+      "minor-programs-directive: article 15",
+      "graduate-education-regulation: article 32"
+     ]
+    },
+    {
+     "id": "tr-20",
+     "rank": 1,
+     "confidence": 0.8653,
+     "latency_ms": 5274,
+     "timings_ms": {
+      "embed": 153,
+      "search": 3,
+      "rerank": 5117
+     },
+     "searched_text": "Öğrenci temsilcisi adayı olmak istiyorum, hangi şartları sağlamam lazım?",
+     "top": [
+      "student-council-directive: article 7",
+      "student-council-directive: article 10",
+      "student-council-directive: article 14",
+      "student-council-directive: article 16",
+      "student-council-directive: article Temporary 1"
+     ]
+    },
+    {
+     "id": "en-20",
+     "rank": 2,
+     "confidence": 0.6925,
+     "latency_ms": 4164,
+     "timings_ms": {
+      "embed": 183,
+      "search": 3,
+      "rerank": 3978
+     },
+     "searched_text": "When are the student council elections?",
+     "top": [
+      "student-council-directive: article Temporary 1",
+      "student-council-directive: article 6",
+      "student-council-directive: article 14",
+      "student-council-directive: article 16",
+      "student-council-directive: article 10"
+     ]
+    },
+    {
+     "id": "tr-21",
+     "rank": null,
+     "confidence": 0.0004,
+     "latency_ms": 5388,
+     "timings_ms": {
+      "embed": 162,
+      "search": 3,
+      "rerank": 5222
+     },
+     "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
+     "top": [
+      "campus-exchange-directive: article 3",
+      "undergraduate-education-regulation: article 30",
+      "graduate-education-regulation: article 15",
+      "undergraduate-education-regulation: article 24",
+      "minor-programs-directive: article 16"
+     ]
+    },
+    {
+     "id": "en-21",
+     "rank": null,
+     "confidence": 0.1504,
+     "latency_ms": 4747,
+     "timings_ms": {
+      "embed": 150,
+      "search": 4,
+      "rerank": 4594
+     },
+     "searched_text": "What date does add/drop start this spring?",
+     "top": [
+      "undergraduate-education-regulation: article 21",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 40",
+      "graduate-education-regulation: article Transitory 1",
+      "procedures-and-principles-determined: General Principles"
+     ]
+    },
+    {
+     "id": "tr-22",
+     "rank": null,
+     "confidence": 0.0011,
+     "latency_ms": 3376,
+     "timings_ms": {
+      "embed": 146,
+      "search": 4,
+      "rerank": 3226
+     },
+     "searched_text": "Bu yıl yurt ücretleri ne kadar?",
+     "top": [
+      "dorms-regulation: article 18",
+      "dorms-regulation: article 17",
+      "undergraduate-transfer-directive: article 28",
+      "dorms-regulation: article 16",
+      "engineering-pathway-program-directive: article 14"
+     ]
+    },
+    {
+     "id": "en-22",
+     "rank": null,
+     "confidence": 0.0143,
+     "latency_ms": 3840,
+     "timings_ms": {
+      "embed": 148,
+      "search": 3,
+      "rerank": 3689
+     },
+     "searched_text": "How much is tuition for international students?",
+     "top": [
+      "undergraduate-transfer-directive: article 28",
+      "undergraduate-transfer-directive: article 10",
+      "campus-exchange-directive: article 8",
+      "undergraduate-education-regulation: article 15",
+      "undergraduate-transfer-directive: article 16"
+     ]
+    },
+    {
+     "id": "tr-23",
+     "rank": null,
+     "confidence": 0.0001,
+     "latency_ms": 4514,
+     "timings_ms": {
+      "embed": 145,
+      "search": 4,
+      "rerank": 4365
+     },
+     "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
+     "top": [
+      "dorms-regulation: article 14",
+      "dorms-regulation: article 12",
+      "resit-exams-directive: article 3",
+      "undergraduate-education-regulation: article 23",
+      "dorms-regulation: article 25"
+     ]
+    },
+    {
+     "id": "en-23",
+     "rank": null,
+     "confidence": 0.0512,
+     "latency_ms": 6199,
+     "timings_ms": {
+      "embed": 146,
+      "search": 3,
+      "rerank": 6049
+     },
+     "searched_text": "Do high honor students get a scholarship?",
+     "top": [
+      "undergraduate-education-regulation: article 34",
+      "undergraduate-education-regulation: article 28",
+      "ranking-directive: article 4",
+      "undergraduate-education-regulation: article 34",
+      "special-students-directive: article 5"
+     ]
+    },
+    {
+     "id": "tr-24",
+     "rank": null,
+     "confidence": 0.0001,
+     "latency_ms": 4838,
+     "timings_ms": {
+      "embed": 156,
+      "search": 4,
+      "rerank": 4679
+     },
+     "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
+     "top": [
+      "graduate-education-regulation: article 4",
+      "prep-school-regulation: article 10",
+      "campus-exchange-directive: article 8",
+      "dorms-regulation: article 14",
+      "undergraduate-education-regulation: article 18"
+     ]
+    },
+    {
+     "id": "en-24",
+     "rank": null,
+     "confidence": 0.0,
+     "latency_ms": 4433,
+     "timings_ms": {
+      "embed": 173,
+      "search": 3,
+      "rerank": 4257
+     },
+     "searched_text": "Where do I get a parking sticker for my car?",
+     "top": [
+      "resit-exams-directive: article 4",
+      "medical-reports-directive: article 5",
+      "prep-school-regulation: article 9",
+      "dorms-regulation: article 14",
+      "engineering-pathway-program-directive: article 16"
+     ]
+    },
+    {
+     "id": "tr-25",
+     "rank": null,
+     "confidence": 0.0,
+     "latency_ms": 4474,
+     "timings_ms": {
+      "embed": 148,
+      "search": 3,
+      "rerank": 4323
+     },
+     "searched_text": "Yurtta kedi besleyebilir miyim?",
+     "top": [
+      "dorms-regulation: article 12",
+      "undergraduate-transfer-directive: article 15",
+      "undergraduate-transfer-directive: article 17",
+      "dorms-regulation: article 12",
+      "dorms-regulation: article 12"
+     ]
+    },
+    {
+     "id": "en-25",
+     "rank": null,
+     "confidence": 0.0001,
+     "latency_ms": 4116,
+     "timings_ms": {
+      "embed": 147,
+      "search": 3,
+      "rerank": 3965
+     },
+     "searched_text": "How do I connect my laptop to the campus wifi?",
+     "top": [
+      "graduate-education-regulation: article 34",
+      "graduate-education-regulation: article 20",
+      "undergraduate-education-regulation: article 42",
+      "campus-exchange-directive: article 8",
+      "undergraduate-education-regulation: article 16"
+     ]
+    }
+   ]
+  }
+ }
+}

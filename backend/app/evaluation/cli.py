@@ -70,7 +70,11 @@ def main() -> int:
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run", help="measure retrieval variants")
     run.add_argument("--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS))
-    run.add_argument("--output", type=Path, help="write details per question as JSON")
+    run.add_argument(
+        "--output",
+        type=Path,
+        help="write details per question as JSON; other variants already in the file are kept",
+    )
     review = commands.add_parser("review", help="export the questions for checking by hand")
     review.add_argument("--output", type=Path, default=Path("eval/review.md"))
     args = parser.parse_args()
@@ -106,16 +110,22 @@ def main() -> int:
     print("\nThresholds are tuned on one half of the questions and applied to the other.\n")
     print(refusal_table(summaries))
     if args.output:
+        # Running variants one at a time keeps only one large model in memory.
+        kept = {}
+        if args.output.exists():
+            kept = json.loads(args.output.read_text(encoding="utf-8"))["variants"]
+        measured_at = datetime.now(UTC).isoformat(timespec="seconds")
         record = {
-            "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "labels": f"{unverified} of {len(questions)} unverified",
             "models": {
                 "embedding": settings.embedding_model,
                 "translation": settings.translation_model,
                 "reranker": f"{REPOSITORY}/{MODEL_FILE}",
             },
-            "variants": {
+            "variants": kept
+            | {
                 name: {
+                    "measured_at": measured_at,
                     "summary": summaries[name],
                     "questions": [outcome_record(outcome) for outcome in outcomes],
                 }
