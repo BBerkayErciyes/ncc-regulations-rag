@@ -68,9 +68,9 @@ ncc-eval run --variants dense hybrid --output eval/results.json
 ncc-eval review                     # writes eval/review.md, a checklist with the article texts
 ```
 
-The 50 questions are in `backend/eval/questions.json`. **Their labels are unverified**: they were
-written by a machine and nobody has checked them yet. The review file quotes the regulations, so it
-stays out of the repository.
+The 50 questions are in `backend/eval/questions.json`. Their labels are
+`ai-reviewed`: **written by an AI and reviewed by an AI, not verified by a person**. The review file
+quotes the regulations, so it stays out of the repository.
 
 ## Development
 

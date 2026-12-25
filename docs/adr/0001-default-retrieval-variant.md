@@ -103,6 +103,8 @@ through the `variant` parameter of `/api/search`.
 - The sample is small. One question is 2.5 points of recall overall and 5 points per language, so
   most differences between variants are within noise. The five unanswerable questions per half say
   little about the threshold.
+- A long article is stored as several chunks, and any of them counts as a hit, even when the
+  retrieved part does not contain the answer. The scores can therefore be too high.
 - The reranker result is for the int8 export, not for the original weights, which were not tested
   because of their size. A reranker on top of hybrid search was not measured.
 - The word list that decides whether a question is Turkish was written with the questions known. It

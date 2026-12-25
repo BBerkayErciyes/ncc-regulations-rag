@@ -7,7 +7,8 @@ from app.retrieval.service import Retriever, Variant
 
 _HEADER = """# Evaluation questions to review
 
-Every label here was written by a machine and is **unverified**. For each question, check that:
+A label is only **verified** once a person has checked it; `ai-reviewed` ones are not.
+For each question, check that:
 
 1. a student would really ask it, and
 2. the expected article answers it (or, for unanswerable ones, that no document does).
