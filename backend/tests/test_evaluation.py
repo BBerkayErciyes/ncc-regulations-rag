@@ -4,6 +4,15 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from app.answer.context import Article
+from app.answer.service import AnswerResult
+from app.evaluation.answers import (
+    latest,
+    load_records,
+    run_answers,
+    summarise_answers,
+    verdict,
+)
 from app.evaluation.metrics import (
     apply_threshold,
     mean_reciprocal_rank,
@@ -80,3 +89,102 @@ def test_inconsistent_labels_are_rejected():
         Question(**data | {"answerable": False})
     with pytest.raises(ValidationError):
         Expected(document="dorms")
+
+
+def article(document: str, number: str) -> Article:
+    url = f"https://x.example/ro/{document}"
+    return Article("A1", "Title", url, number, None, None, "Regulation text")
+
+
+class FakeAnswers:
+    def __init__(self, *statuses):
+        self.statuses = list(statuses)
+        self.asked = []
+
+    def ask(self, question):
+        self.asked.append(question)
+        status = self.statuses.pop(0)
+        if status == "gate":
+            return AnswerResult("refused", "", 0.4)
+        found = [article("dorms", "1")]
+        if status == "answered":
+            return AnswerResult(status, "", 0.7, "Yes.", found, found)
+        return AnswerResult(status, "", 0.7, articles=found)
+
+
+def questions(*expected_articles):
+    return [
+        QUESTIONS[0].model_copy(
+            update={
+                "id": f"q{index}",
+                "question": f"Question {index}?",
+                "answerable": number is not None,
+                "expected": [Expected(document="dorms", article=number)] if number else [],
+            }
+        )
+        for index, number in enumerate(expected_articles)
+    ]
+
+
+def test_answers_are_saved_and_a_later_run_continues(tmp_path):
+    asked = questions("1", "1", "1")
+    path = tmp_path / "answers.jsonl"
+    pauses = []
+
+    first = FakeAnswers("gate", "llm_unavailable", "answered")
+    assert run_answers(first, asked, "setup", path, 5, pauses.append)
+    assert pauses == [5]  # none after the gate, which makes no call, and none at the end
+    assert "Regulation text" not in path.read_text(encoding="utf-8")
+
+    with path.open("a", encoding="utf-8") as file:
+        file.write('\n{"question_id": "q0", "sta')  # an interrupted write
+    second = FakeAnswers("answered")
+    assert run_answers(second, asked, "setup", path, 0)
+    assert second.asked == ["Question 1?"]
+    records = latest(load_records(path), asked, "setup")
+    assert [records[q.id].status for q in asked] == ["refused", "answered", "answered"]
+
+    other = FakeAnswers("gate", "gate", "gate")
+    assert run_answers(other, asked, "another setup", path, 0)
+    assert len(other.asked) == 3
+
+
+def test_run_stops_when_the_model_keeps_failing(tmp_path):
+    answers = FakeAnswers(*["llm_unavailable"] * 4)
+    path = tmp_path / "answers.jsonl"
+    assert not run_answers(answers, questions(*"1111"), "setup", path, 0, lambda _: None)
+    assert len(answers.asked) == 3
+
+
+def test_answer_summary_and_verdicts(tmp_path):
+    asked = questions("1", "2", "1", "2", "1", None, None, None)
+    statuses = ["answered", "answered", "refused", "gate", "llm_unavailable"]
+    statuses += ["gate", "refused", "answered"]
+    path = tmp_path / "answers.jsonl"
+    run_answers(FakeAnswers(*statuses), asked, "setup", path, 0)
+    records = latest(load_records(path), asked, "setup")
+
+    assert summarise_answers(asked, records) == {
+        "questions": 8,
+        "unanswerable": 3,
+        "correct_refusals": 2,
+        "correct_refusals_by_gate": 1,
+        "wrongly_answered": 1,
+        "answerable": 5,
+        "answered": 2,
+        "answers_citing_expected": 1,
+        "false_refusals": 2,
+        "false_refusals_by_gate": 1,
+        "false_refusals_expected_article_sent": 1,
+        "llm_unavailable": 1,
+    }
+    assert [verdict(q, records[q.id]) for q in asked] == [
+        "answered, cites an expected article",
+        "answered, cites OTHER articles",
+        "false refusal, by the model",
+        "false refusal, by the threshold",
+        "no answer: model unavailable",
+        "correct refusal, by the threshold",
+        "correct refusal, by the model",
+        "answered, but labelled as not answerable",
+    ]

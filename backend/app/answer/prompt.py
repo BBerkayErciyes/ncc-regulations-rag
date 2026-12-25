@@ -3,7 +3,7 @@ import json
 from app.answer.context import Article
 from app.answer.provider import Prompt
 
-_INSTRUCTIONS = """\
+INSTRUCTIONS = """\
 You answer students' questions about the regulations of a university campus.
 
 The input is one JSON object with "articles" (excerpts of the regulations, each with an "id") and
@@ -40,7 +40,7 @@ def build_prompt(question: str, articles: list[Article], language: str) -> Promp
         "question": question,
     }
     return Prompt(
-        instructions=_INSTRUCTIONS.format(language=language),
+        instructions=INSTRUCTIONS.format(language=language),
         data=json.dumps(data, ensure_ascii=False),
         article_ids=[article.id for article in articles],
     )

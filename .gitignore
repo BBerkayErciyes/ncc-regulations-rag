@@ -28,3 +28,5 @@ dist/
 # evaluation files that contain regulation text
 backend/eval/review.md
 backend/eval/corpus.txt
+backend/eval/answers.jsonl
+backend/eval/answers.md
