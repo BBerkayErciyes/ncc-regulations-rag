@@ -24,8 +24,8 @@ Rules:
 6. Keep numbers, limits, negations and the names of penalties and statuses exactly as the articles
    state them. Do not make a rule stricter, looser or more general than it is.
 7. Write the answer in {language}, in plain text without Markdown. Be concise, but never at the
-   cost of rules 4 to 6. Do not mention the ids; name the regulation and article number instead if
-   that helps.
+   cost of rules 4 to 6. Do not mention ids or article numbers: the sources are listed below the
+   answer.
 """
 
 # The words of the official Turkish texts: the undergraduate regulation of METU, the dormitory

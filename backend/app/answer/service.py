@@ -2,6 +2,7 @@
 
 import logging
 import random
+import string
 import time
 import unicodedata
 from collections.abc import Callable
@@ -21,6 +22,8 @@ from app.retrieval.service import CANDIDATES, VARIANTS, Retriever, fuse
 
 log = logging.getLogger(__name__)
 
+# With the circumflex of words like "kâğıt". The regulations use no other letters.
+ALPHABET = frozenset(string.ascii_letters + "çğıöşüâîûÇĞİÖŞÜÂÎÛ")
 MAX_ATTEMPTS = 3
 # Someone is waiting for the answer, so a longer pause asked by the provider is cut to this.
 MAX_PAUSE_SECONDS = 8
@@ -138,10 +141,15 @@ def check_output(output: ModelAnswer, article_ids: list[str]) -> None:
         raise LLMError("the answer has no citation")
     if not set(output.cited_ids) <= set(article_ids):
         raise LLMError("the answer cites an article that was not sent")
-    if not is_latin(output.answer):
-        raise LLMError("the answer has letters of another script")
+    if not is_readable(output.answer):
+        raise LLMError("the answer has letters of another language")
 
 
-def is_latin(text: str) -> bool:
-    """Turkish and English use Latin letters only. Digits, signs and punctuation do not matter."""
-    return all(unicodedata.name(char, "").startswith("LATIN") for char in text if char.isalpha())
+def is_readable(text: str) -> bool:
+    """Whether all letters are used in Turkish or English.
+
+    The model sometimes slips into another script, or writes other Latin letters for Turkish ones.
+    Digits, signs and punctuation do not matter.
+    """
+    letters = (char for char in unicodedata.normalize("NFC", text) if char.isalpha())
+    return all(char in ALPHABET for char in letters)

@@ -14,7 +14,7 @@ from app.answer.service import (
     MAX_PAUSE_SECONDS,
     AnswerOptions,
     AnswerService,
-    is_latin,
+    is_readable,
 )
 from app.config import settings
 from app.embed import DIMENSIONS
@@ -268,10 +268,12 @@ def test_only_turkish_answers_get_the_glossary(library):
         ("kullan거나", False),
         ("yönetmeлик", False),
         ("α", False),
+        ("baőarısız vđrenci", False),
+        ("o\u0308g\u0306renci", True),  # combining marks
     ],
 )
-def test_is_latin(text, expected):
-    assert is_latin(text) is expected
+def test_is_readable(text, expected):
+    assert is_readable(text) is expected
 
 
 # --- options
