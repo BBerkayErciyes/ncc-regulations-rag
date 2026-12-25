@@ -3,14 +3,15 @@ import json
 import logging
 import sys
 from collections import Counter
+from dataclasses import asdict
 from datetime import UTC, datetime
 from pathlib import Path
 
 import psycopg
 
-from app.answer.gemini import THINKING_LEVEL
-from app.answer.prompt import INSTRUCTIONS
-from app.answer.service import HITS
+from app.answer.gemini import TRANSLATION_INSTRUCTIONS
+from app.answer.prompt import GLOSSARY, INSTRUCTIONS
+from app.answer.service import AnswerOptions, AnswerService
 from app.config import settings
 from app.db import connect
 from app.embed import EmbeddingError
@@ -22,10 +23,11 @@ from app.evaluation.answers import (
     summarise_answers,
     verdict,
 )
+from app.evaluation.meter import MeteredProvider
 from app.evaluation.questions import Question, load_questions
 from app.evaluation.review import expected_chunks, review_markdown
 from app.evaluation.run import Outcome, run_variant, summarise
-from app.factory import build_answer_service, build_retriever
+from app.factory import build_provider, build_retriever
 from app.retrieval.rerank import MODEL_FILE, REPOSITORY, RerankerUnavailable
 from app.retrieval.service import VARIANTS, Retriever
 
@@ -76,29 +78,37 @@ def outcome_record(outcome: Outcome) -> dict:
     }
 
 
+def _warm_up(retriever: Retriever) -> None:
+    """Load the embedding model, so that the first question is not slower than the others."""
+    with connect() as conn:
+        retriever.search(conn, "warm-up", VARIANTS["dense"], 1)
+
+
 def answers_command(retriever: Retriever, questions: list[Question], args) -> int:
+    options = AnswerOptions(args.hits, args.threshold, args.translate, args.thinking)
+    if args.split:
+        questions = [q for q in questions if q.split == args.split]
     # Everything that shapes an answer. Results of another setup are not reused.
+    prompts = INSTRUCTIONS + GLOSSARY + TRANSLATION_INSTRUCTIONS
     setup = "|".join(
-        [
-            settings.gemini_model,
-            THINKING_LEVEL,
-            settings.embedding_model,
-            str(settings.dense_threshold),
-            str(HITS),
-            INSTRUCTIONS,
-        ]
+        [settings.gemini_model, settings.embedding_model, repr(options), prompts, args.sample]
     )
-    finished = run_answers(
-        build_answer_service(retriever), questions, setup, args.records, 60 / args.rpm
-    )
+    cache = None if args.sample else args.records.with_name("answers_cache.jsonl")
+    meter = MeteredProvider(build_provider(options), cache, args.rpm)
+    _warm_up(retriever)
+    service = AnswerService(retriever, meter, connect, options)
+    finished = run_answers(service, questions, setup, args.records, meter)
     records = latest(load_records(args.records), questions, setup)
     args.review.write_text(answers_markdown(questions, records), encoding="utf-8", newline="\n")
 
     groups = {"all": questions}
+    if not args.split:
+        for split in ("tune", "report"):
+            groups[split] = [q for q in questions if q.split == split]
     for language in ("tr", "en"):
         groups[language] = [q for q in questions if q.language == language]
     summary = {name: summarise_answers(group, records) for name, group in groups.items()}
-    print(f"\n{label_note(questions)}\nModel: {settings.gemini_model}\n")
+    print(f"\n{label_note(questions)}\nModel: {settings.gemini_model}, {options}\n")
     print("| | " + " | ".join(summary) + " |\n| --- |" + " --- |" * len(summary))
     for measure in summary["all"]:
         counts = " | ".join(str(counts[measure]) for counts in summary.values())
@@ -109,6 +119,7 @@ def answers_command(retriever: Retriever, questions: list[Question], args) -> in
         record = {
             "labels": label_note(questions),
             "model": settings.gemini_model,
+            "options": asdict(options),
             "summary": summary,
             "questions": [
                 {
@@ -117,6 +128,7 @@ def answers_command(retriever: Retriever, questions: list[Question], args) -> in
                     "confidence": records[question.id].confidence,
                     "cited": [str(place) for place in records[question.id].citations],
                     "seconds": records[question.id].seconds,
+                    "llm_calls": records[question.id].llm_calls,
                 }
                 for question in questions
                 if question.id in records
@@ -155,6 +167,21 @@ def main() -> int:
         type=Path,
         default=Path("eval/answers.jsonl"),
         help="results so far; delete the file to start again",
+    )
+    defaults = AnswerOptions()
+    answers.add_argument("--split", choices=["tune", "report"], help="only this half")
+    answers.add_argument("--hits", type=int, default=defaults.hits)
+    answers.add_argument("--threshold", type=float, default=defaults.threshold)
+    answers.add_argument("--translate", action="store_true", default=defaults.translate)
+    answers.add_argument(
+        "--thinking",
+        choices=["minimal", "low", "medium", "high"],
+        default=defaults.thinking_level,
+    )
+    answers.add_argument(
+        "--sample",
+        default="",
+        help="any name: asks the model again instead of reusing earlier replies",
     )
     answers.add_argument("--review", type=Path, default=Path("eval/answers.md"))
     answers.add_argument("--output", type=Path, help="write the outcome without the answers")

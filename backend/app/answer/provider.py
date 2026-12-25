@@ -36,3 +36,7 @@ class LLMProvider(Protocol):
     def generate(self, prompt: Prompt) -> ModelAnswer:
         """One attempt. Raises LLMError when it fails."""
         ...
+
+    def to_english(self, question: str) -> str:
+        """One attempt. Raises LLMError when it fails."""
+        ...

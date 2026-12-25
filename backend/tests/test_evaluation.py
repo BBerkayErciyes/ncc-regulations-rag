@@ -5,6 +5,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.answer.context import Article
+from app.answer.provider import ModelAnswer, Prompt
 from app.answer.service import AnswerResult
 from app.evaluation.answers import (
     latest,
@@ -13,6 +14,7 @@ from app.evaluation.answers import (
     summarise_answers,
     verdict,
 )
+from app.evaluation.meter import MeteredProvider
 from app.evaluation.metrics import (
     apply_threshold,
     mean_reciprocal_rank,
@@ -126,33 +128,69 @@ def questions(*expected_articles):
     ]
 
 
+class FakeModel:
+    model = "test"
+    thinking_level = "low"
+
+    def __init__(self):
+        self.made = 0
+
+    def generate(self, prompt):
+        self.made += 1
+        return ModelAnswer(answerable=True, answer=f"Reply {self.made}", cited_ids=["A1"])
+
+    def to_english(self, question):
+        self.made += 1
+        return f"Translation {self.made}"
+
+
+def meter(model=None, cache=None, sleep=lambda _: None):
+    return MeteredProvider(model or FakeModel(), cache, 10, sleep)
+
+
+def test_meter_reuses_replies_and_keeps_to_the_rate(tmp_path):
+    cache, model, pauses = tmp_path / "cache.jsonl", FakeModel(), []
+    prompt = Prompt("Rules", "{}", ["A1"])
+    first = meter(model, cache, pauses.append)
+    # The same request twice for one question is a retry, so it needs a new reply.
+    assert [first.generate(prompt).answer for _ in range(2)] == ["Reply 1", "Reply 2"]
+    assert first.to_english("Soru?") == "Translation 3"
+    assert first.calls == 3
+    assert pauses[0] == 0
+    assert 5 < pauses[1] <= 6
+
+    second = meter(model, cache)
+    assert [second.generate(prompt).answer for _ in range(2)] == ["Reply 1", "Reply 2"]
+    second.start_question()
+    assert second.generate(prompt).answer == "Reply 1"
+    assert (second.calls, model.made) == (1, 3)
+
+
 def test_answers_are_saved_and_a_later_run_continues(tmp_path):
     asked = questions("1", "1", "1")
     path = tmp_path / "answers.jsonl"
-    pauses = []
 
     first = FakeAnswers("gate", "llm_unavailable", "answered")
-    assert run_answers(first, asked, "setup", path, 5, pauses.append)
-    assert pauses == [5]  # none after the gate, which makes no call, and none at the end
+    assert run_answers(first, asked, "setup", path, meter())
     assert "Regulation text" not in path.read_text(encoding="utf-8")
 
     with path.open("a", encoding="utf-8") as file:
         file.write('\n{"question_id": "q0", "sta')  # an interrupted write
     second = FakeAnswers("answered")
-    assert run_answers(second, asked, "setup", path, 0)
+    assert run_answers(second, asked, "setup", path, meter())
     assert second.asked == ["Question 1?"]
     records = latest(load_records(path), asked, "setup")
     assert [records[q.id].status for q in asked] == ["refused", "answered", "answered"]
 
     other = FakeAnswers("gate", "gate", "gate")
-    assert run_answers(other, asked, "another setup", path, 0)
+    assert run_answers(other, asked, "another setup", path, meter())
     assert len(other.asked) == 3
 
 
 def test_run_stops_when_the_model_keeps_failing(tmp_path):
     answers = FakeAnswers(*["llm_unavailable"] * 4)
     path = tmp_path / "answers.jsonl"
-    assert not run_answers(answers, questions(*"1111"), "setup", path, 0, lambda _: None)
+    assert not run_answers(answers, questions(*"1111"), "setup", path, meter())
     assert len(answers.asked) == 3
 
 
@@ -161,22 +199,26 @@ def test_answer_summary_and_verdicts(tmp_path):
     statuses = ["answered", "answered", "refused", "gate", "llm_unavailable"]
     statuses += ["gate", "refused", "answered"]
     path = tmp_path / "answers.jsonl"
-    run_answers(FakeAnswers(*statuses), asked, "setup", path, 0)
+    run_answers(FakeAnswers(*statuses), asked, "setup", path, meter())
     records = latest(load_records(path), asked, "setup")
 
-    assert summarise_answers(asked, records) == {
+    summary = summarise_answers(asked, records)
+    del summary["median_seconds"], summary["max_seconds"]
+    assert summary == {
         "questions": 8,
         "unanswerable": 3,
         "correct_refusals": 2,
         "correct_refusals_by_gate": 1,
         "wrongly_answered": 1,
         "answerable": 5,
+        "expected_article_sent": 3,
         "answered": 2,
         "answers_citing_expected": 1,
         "false_refusals": 2,
         "false_refusals_by_gate": 1,
         "false_refusals_expected_article_sent": 1,
         "llm_unavailable": 1,
+        "llm_calls": 0,
     }
     assert [verdict(q, records[q.id]) for q in asked] == [
         "answered, cites an expected article",

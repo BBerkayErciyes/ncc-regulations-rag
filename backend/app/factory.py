@@ -1,7 +1,8 @@
 """Builds the services from the settings."""
 
 from app.answer.gemini import GeminiProvider
-from app.answer.service import AnswerService
+from app.answer.provider import LLMProvider
+from app.answer.service import AnswerOptions, AnswerService
 from app.config import settings
 from app.db import connect
 from app.embed import OllamaEmbedder
@@ -18,6 +19,12 @@ def build_retriever() -> Retriever:
     )
 
 
+def build_provider(options: AnswerOptions) -> LLMProvider:
+    return GeminiProvider(
+        settings.gemini_api_key.get_secret_value(), settings.gemini_model, options.thinking_level
+    )
+
+
 def build_answer_service(retriever: Retriever) -> AnswerService:
-    provider = GeminiProvider(settings.gemini_api_key.get_secret_value(), settings.gemini_model)
-    return AnswerService(retriever, provider, connect)
+    options = AnswerOptions()
+    return AnswerService(retriever, build_provider(options), connect, options)

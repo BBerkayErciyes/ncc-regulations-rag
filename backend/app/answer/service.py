@@ -3,6 +3,7 @@
 import logging
 import random
 import time
+import unicodedata
 from collections.abc import Callable
 from contextlib import AbstractContextManager
 from dataclasses import dataclass, field
@@ -13,12 +14,13 @@ import psycopg
 from app.answer.context import Article, expand_to_articles
 from app.answer.prompt import build_prompt
 from app.answer.provider import LLMError, LLMProvider, ModelAnswer, Prompt
+from app.config import settings
 from app.retrieval.language import is_turkish
-from app.retrieval.service import VARIANTS, Retriever
+from app.retrieval.search import Hit
+from app.retrieval.service import CANDIDATES, VARIANTS, Retriever, fuse
 
 log = logging.getLogger(__name__)
 
-HITS = 5
 MAX_ATTEMPTS = 3
 # Someone is waiting for the answer, so a longer pause asked by the provider is cut to this.
 MAX_PAUSE_SECONDS = 8
@@ -30,6 +32,18 @@ DISCLAIMERS = {
 }
 
 Status = Literal["answered", "refused", "llm_unavailable"]
+
+
+@dataclass(frozen=True)
+class AnswerOptions:
+    """What ADR 2 compares. The defaults are what it chose."""
+
+    # Chunks that are expanded to articles and sent.
+    hits: int = 5
+    threshold: float = settings.dense_threshold
+    # Also search with an English translation of a Turkish question.
+    translate: bool = False
+    thinking_level: str = "low"
 
 
 @dataclass(frozen=True)
@@ -49,38 +63,55 @@ class AnswerService:
         retriever: Retriever,
         provider: LLMProvider,
         connect: Callable[[], AbstractContextManager[psycopg.Connection]],
+        options: AnswerOptions = AnswerOptions(),
         sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._retriever = retriever
         self._provider = provider
         self._connect = connect
+        self._options = options
         self._sleep = sleep
 
     def ask(self, question: str) -> AnswerResult:
         language = "Turkish" if is_turkish(question) else "English"
         disclaimer = DISCLAIMERS[language]
-        variant = VARIANTS["dense"]
-        # The connection is closed before the slow call to the model.
+        hits, confidence = self._search(question)
+        if not hits or confidence < self._options.threshold:
+            return AnswerResult("refused", disclaimer, confidence)
+        if self._options.translate and language == "Turkish":
+            hits = self._add_translated_search(question, hits)
         with self._connect() as conn:
-            found = self._retriever.search(conn, question, variant, HITS)
-            passed = bool(found.hits) and found.confidence >= variant.threshold
-            articles = expand_to_articles(conn, found.hits) if passed else []
-        if not articles:
-            return AnswerResult("refused", disclaimer, found.confidence)
+            articles = expand_to_articles(conn, hits[: self._options.hits])
+        if not articles:  # the document was ingested again since the search
+            return AnswerResult("refused", disclaimer, confidence)
 
         output = self._generate(build_prompt(question, articles, language))
         if output is None:
-            return AnswerResult("llm_unavailable", disclaimer, found.confidence, articles=articles)
+            return AnswerResult("llm_unavailable", disclaimer, confidence, articles=articles)
         if not output.answerable:
-            return AnswerResult("refused", disclaimer, found.confidence, articles=articles)
+            return AnswerResult("refused", disclaimer, confidence, articles=articles)
         return AnswerResult(
             "answered",
             disclaimer,
-            found.confidence,
+            confidence,
             answer=output.answer.strip(),
             citations=[article for article in articles if article.id in output.cited_ids],
             articles=articles,
         )
+
+    # No connection is held during the slow calls to the model.
+    def _search(self, text: str) -> tuple[list[Hit], float]:
+        with self._connect() as conn:
+            found = self._retriever.search(conn, text, VARIANTS["dense"], CANDIDATES)
+        return found.hits, found.confidence
+
+    def _add_translated_search(self, question: str, hits: list[Hit]) -> list[Hit]:
+        try:
+            english = self._provider.to_english(question)
+        except LLMError as exc:
+            log.warning("searching without a translation: %s", exc)
+            return hits
+        return fuse(hits, self._search(english)[0])
 
     def _generate(self, prompt: Prompt) -> ModelAnswer | None:
         for attempt in range(1, MAX_ATTEMPTS + 1):
@@ -107,3 +138,10 @@ def check_output(output: ModelAnswer, article_ids: list[str]) -> None:
         raise LLMError("the answer has no citation")
     if not set(output.cited_ids) <= set(article_ids):
         raise LLMError("the answer cites an article that was not sent")
+    if not is_latin(output.answer):
+        raise LLMError("the answer has letters of another script")
+
+
+def is_latin(text: str) -> bool:
+    """Turkish and English use Latin letters only. Digits, signs and punctuation do not matter."""
+    return all(unicodedata.name(char, "").startswith("LATIN") for char in text if char.isalpha())

@@ -16,12 +16,64 @@ Rules:
    string and "cited_ids" to an empty list. An article about a related topic is not an answer.
 3. Otherwise set "answerable" to true and list in "cited_ids" the id of every article the answer
    relies on, and no others.
-4. The articles can come from different regulations. If the rule depends on the kind of student or
-   program, say which one it applies to.
-5. Keep numbers, deadlines, conditions and exceptions exactly as the articles state them.
-6. Write the answer in {language}, in a few short sentences of plain text without Markdown. Do not
-   mention the ids; name the regulation and article number instead if that helps.
+4. Say which students each rule applies to. If the articles have different rules for different
+   groups of students and the question does not name a group, give the rule for each of them.
+5. State every condition, exception and deadline in the articles that can change the answer for
+   the student who asks. Spell them out: never write only that some conditions or exceptions
+   apply. Leave out details that do not affect the answer.
+6. Keep numbers, limits, negations and the names of penalties and statuses exactly as the articles
+   state them. Do not make a rule stricter, looser or more general than it is.
+7. Write the answer in {language}, in plain text without Markdown. Be concise, but never at the
+   cost of rules 4 to 6. Do not mention the ids; name the regulation and article number instead if
+   that helps.
 """
+
+# The words of the official Turkish texts: the undergraduate regulation of METU, the dormitory
+# regulation of the campus and its registration guide.
+_TERMS = {
+    "warning (penalty)": "uyarma (uyarı)",
+    "reprimand": "kınama",
+    "temporary dismissal from the dormitory": "yurttan geçici çıkarma",
+    "permanent dismissal from the dormitory": "yurttan kesin çıkarma",
+    "dismissal from the University": "Üniversite ile ilişiğin kesilmesi",
+    "withdrawal from a course": "dersten çekilme",
+    "add/drop period": "ders ekleme-bırakma süresi",
+    "on probation": "sınamalı",
+    "leave of absence, on leave": "izinli sayılma, izinli",
+    "unregistered": "kayıtsız",
+    "credit course": "kredili ders",
+    "non-credit course": "kredisiz ders",
+    "course load": "ders yükü",
+    "repeating a course": "ders tekrarı",
+    "prerequisite": "ön koşul",
+    "curriculum": "müfredat",
+    "attendance": "devam",
+    "resit exam": "bütünleme sınavı",
+    "English Proficiency Exam": "İngilizce Yeterlik Sınavı",
+    "English Preparatory Program": "İngilizce Hazırlık Programı",
+    "doctoral comprehensive exam": "doktora yeterlik sınavı",
+    "academic deficiency program": "bilimsel hazırlık programı",
+    "semester": "yarıyıl",
+    "Semester Grade Point Average": "yarıyıl not ortalaması",
+    "Cumulative Grade Point Average": "genel not ortalaması",
+    "Honors student": "şeref öğrencisi",
+    "High Honors student": "yüksek şeref öğrencisi",
+    "maximum period of study": "azami öğrenim süresi",
+    "minor program": "yan dal programı",
+    "double major program": "çift ana dal programı",
+    "summer school": "yaz okulu",
+    "special student": "özel öğrenci",
+    "transfer from another university or program": "yatay geçiş",
+    "quota": "kontenjan",
+    "academic advisor": "akademik danışman",
+    "petition": "dilekçe",
+    "valid excuse": "geçerli mazeret",
+}
+GLOSSARY = (
+    "\nThe articles are in English. Use these Turkish terms for them:\n"
+    + "\n".join(f"- {english} = {turkish}" for english, turkish in _TERMS.items())
+    + "\n"
+)
 
 
 def build_prompt(question: str, articles: list[Article], language: str) -> Prompt:
@@ -40,7 +92,8 @@ def build_prompt(question: str, articles: list[Article], language: str) -> Promp
         "question": question,
     }
     return Prompt(
-        instructions=INSTRUCTIONS.format(language=language),
+        instructions=INSTRUCTIONS.format(language=language)
+        + (GLOSSARY if language == "Turkish" else ""),
         data=json.dumps(data, ensure_ascii=False),
         article_ids=[article.id for article in articles],
     )

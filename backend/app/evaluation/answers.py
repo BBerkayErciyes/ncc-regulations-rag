@@ -3,16 +3,15 @@
 import hashlib
 import json
 import time
-from collections.abc import Callable
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from statistics import median
 
 from app.answer.context import Article
 from app.answer.service import AnswerService
+from app.evaluation.meter import MeteredProvider
 from app.evaluation.questions import Question
 
-# A question makes no call when the gate refuses, and more than one when a call is retried. The
-# pause covers the usual single call.
 MAX_CONSECUTIVE_FAILURES = 3
 
 
@@ -44,7 +43,9 @@ class Record:
     answer: str | None
     citations: list[Place]
     sent: list[Place]
+    # Without waiting for the rate limit.
     seconds: float
+    llm_calls: int = 0
 
     @property
     def refused_by_gate(self) -> bool:
@@ -80,8 +81,7 @@ def run_answers(
     questions: list[Question],
     setup: str,
     path: Path,
-    pause: float,
-    sleep: Callable[[float], None] = time.sleep,
+    meter: MeteredProvider,
 ) -> bool:
     """Ask every question that has no result yet, saving each result at once.
 
@@ -93,8 +93,10 @@ def run_answers(
     print(f"{len(questions) - len(todo)} of {len(questions)} already done", flush=True)
     failures = 0
     for question in todo:
+        meter.start_question()
         start = time.perf_counter()
         result = service.ask(question.question)
+        own_seconds = time.perf_counter() - start - meter.wall_seconds
         record = Record(
             question_id=question.id,
             key=record_key(question, setup),
@@ -103,7 +105,8 @@ def run_answers(
             answer=result.answer,
             citations=[Place.of(article) for article in result.citations],
             sent=[Place.of(article) for article in result.articles],
-            seconds=round(time.perf_counter() - start, 1),
+            seconds=round(own_seconds + meter.model_seconds, 2),
+            llm_calls=meter.calls,
         )
         with path.open("a", encoding="utf-8", newline="\n") as file:
             # The newline comes first in case an earlier write was cut off.
@@ -112,8 +115,6 @@ def run_answers(
         failures = failures + 1 if record.status == "llm_unavailable" else 0
         if failures == MAX_CONSECUTIVE_FAILURES:
             return False
-        if record.sent and question is not todo[-1]:
-            sleep(pause)
     return True
 
 
@@ -125,7 +126,7 @@ def cites_expected(question: Question, places: list[Place]) -> bool:
     )
 
 
-def summarise_answers(questions: list[Question], records: dict[str, Record]) -> dict[str, int]:
+def summarise_answers(questions: list[Question], records: dict[str, Record]) -> dict[str, float]:
     pairs = [(q, records[q.id]) for q in questions if q.id in records]
     answerable = [(q, r) for q, r in pairs if q.answerable]
     unanswerable = [r for q, r in pairs if not q.answerable]
@@ -138,6 +139,7 @@ def summarise_answers(questions: list[Question], records: dict[str, Record]) -> 
         "correct_refusals_by_gate": sum(r.refused_by_gate for r in unanswerable),
         "wrongly_answered": sum(r.status == "answered" for r in unanswerable),
         "answerable": len(answerable),
+        "expected_article_sent": sum(cites_expected(q, r.sent) for q, r in answerable),
         "answered": len(answered),
         "answers_citing_expected": sum(cites_expected(q, r.citations) for q, r in answered),
         "false_refusals": len(false_refusals),
@@ -146,6 +148,9 @@ def summarise_answers(questions: list[Question], records: dict[str, Record]) -> 
             cites_expected(q, r.sent) for q, r in false_refusals
         ),
         "llm_unavailable": sum(r.status == "llm_unavailable" for _, r in pairs),
+        "llm_calls": sum(r.llm_calls for _, r in pairs),
+        "median_seconds": round(median(r.seconds for _, r in pairs), 2) if pairs else 0,
+        "max_seconds": round(max((r.seconds for _, r in pairs), default=0), 2),
     }
 
 

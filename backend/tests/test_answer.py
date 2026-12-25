@@ -9,7 +9,13 @@ import pytest
 from app.answer.context import expand_to_articles
 from app.answer.gemini import GeminiProvider
 from app.answer.provider import LLMError, ModelAnswer, Prompt
-from app.answer.service import MAX_ATTEMPTS, MAX_PAUSE_SECONDS, AnswerService
+from app.answer.service import (
+    MAX_ATTEMPTS,
+    MAX_PAUSE_SECONDS,
+    AnswerOptions,
+    AnswerService,
+    is_latin,
+)
 from app.config import settings
 from app.embed import DIMENSIONS
 from app.ingest.documents import Chunk, ListedDocument, ParsedDocument
@@ -86,19 +92,26 @@ def hits_for(conn, *places):
 class FakeRetriever:
     def __init__(self, hits, confidence=CONFIDENT):
         self.result = SearchResult(hits, confidence, "")
-        self.limits = []
+        self.questions = []
+        self.results = {}  # for single questions
 
     def search(self, conn, question, variant, limit):
-        self.limits.append(limit)
-        return self.result
+        self.questions.append(question)
+        return self.results.get(question, self.result)
 
 
 class FakeProvider:
     """Returns or raises the given outcomes one after the other."""
 
-    def __init__(self, *outcomes):
+    def __init__(self, *outcomes, english=""):
+        self.english = english
         self.outcomes = list(outcomes)
         self.prompts = []
+
+    def to_english(self, question):
+        if isinstance(self.english, Exception):
+            raise self.english
+        return self.english
 
     def generate(self, prompt):
         self.prompts.append(prompt)
@@ -118,7 +131,7 @@ REFUSAL = ModelAnswer(answerable=False, answer="", cited_ids=[])
 def service(conn, hits, provider, confidence=CONFIDENT, pauses=None):
     pauses = [] if pauses is None else pauses
     retriever = FakeRetriever(hits, confidence)
-    return AnswerService(retriever, provider, lambda: nullcontext(conn), pauses.append)
+    return AnswerService(retriever, provider, lambda: nullcontext(conn), sleep=pauses.append)
 
 
 # --- article expansion
@@ -191,8 +204,14 @@ def test_an_answer_has_citations_from_the_database(library):
 
 @pytest.mark.parametrize(
     "invalid",
-    [good(), good("A9"), good("A1", "A9"), good("A1", answer="  ")],
-    ids=["no citation", "unknown citation", "partly unknown", "empty answer"],
+    [
+        good(),
+        good("A9"),
+        good("A1", "A9"),
+        good("A1", answer="  "),
+        good("A1", answer="Kullan거나."),
+    ],
+    ids=["no citation", "unknown citation", "partly unknown", "empty answer", "other script"],
 )
 def test_an_invalid_answer_is_retried_and_never_returned(library, invalid):
     hits = hits_for(library, (RULES, 5))
@@ -229,6 +248,64 @@ def test_answer_language_follows_the_question(library, question, language, discl
 
     assert f"Write the answer in {language}" in provider.prompts[0].instructions
     assert disclaimer in result.disclaimer
+
+
+def test_only_turkish_answers_get_the_glossary(library):
+    provider = FakeProvider(REFUSAL, REFUSAL)
+    answers = service(library, hits_for(library, (RULES, 5)), provider)
+    answers.ask("Sınava girebilir miyim?")
+    answers.ask("Can I sit the exam?")
+
+    turkish, english = [prompt.instructions for prompt in provider.prompts]
+    assert "reprimand = kınama" in turkish
+    assert "kınama" not in english
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Ğğ İı Şş Çç Öö Üü âîû: %80, 2.50–4.00 – “ek” …", True),
+        ("kullan거나", False),
+        ("yönetmeлик", False),
+        ("α", False),
+    ],
+)
+def test_is_latin(text, expected):
+    assert is_latin(text) is expected
+
+
+# --- options
+
+
+def test_number_of_hits_is_an_option(library):
+    provider = FakeProvider(REFUSAL)
+    retriever = FakeRetriever(hits_for(library, (RULES, 5), (RULES, 3), (GUIDE, 4)))
+    options = AnswerOptions(hits=2)
+    AnswerService(retriever, provider, lambda: nullcontext(library), options).ask("Exams?")
+
+    assert provider.prompts[0].article_ids == ["A1", "A2"]
+
+
+@pytest.mark.parametrize(
+    ("question", "english", "searched", "sent"),
+    [
+        ("Sınav var mı?", "Is there an exam?", 2, ["Exams.", "Forms."]),
+        ("Sınav var mı?", LLMError("down"), 1, ["Exams."]),
+        ("Can I sit the exam?", "not used", 1, ["Exams."]),
+    ],
+    ids=["merged", "translation failed", "already English"],
+)
+def test_translated_search_is_merged(library, question, english, searched, sent):
+    provider = FakeProvider(REFUSAL, english=english)
+    retriever = FakeRetriever(hits_for(library, (RULES, 5)))
+    forms = hits_for(library, (GUIDE, 4))
+    retriever.results["Is there an exam?"] = SearchResult(forms, CONFIDENT, "")
+    options = AnswerOptions(translate=True)
+    AnswerService(retriever, provider, lambda: nullcontext(library), options).ask(question)
+
+    assert len(retriever.questions) == searched
+    articles = json.loads(provider.prompts[0].data)["articles"]
+    assert [article["text"] for article in articles] == sent
 
 
 # --- failures
@@ -294,7 +371,7 @@ def gemini():
     server = HTTPServer(("127.0.0.1", 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_port}"
-    yield GeminiProvider("test-key", "test-model", base_url=url), replies, requests
+    yield GeminiProvider("test-key", "test-model", "low", base_url=url), replies, requests
     server.shutdown()
     server.server_close()
 
@@ -338,13 +415,22 @@ def test_gemini_failures(gemini, reply, retryable, retry_after):
     assert len(requests) == 1  # the SDK does not retry on its own
 
 
+def test_gemini_translates_a_question(gemini):
+    provider, replies, requests = gemini
+    replies.append(interaction('{"english": "Is there an exam?"}'))
+
+    assert provider.to_english("Sınav var mı?") == "Is there an exam?"
+    assert requests[0]["input"] == "Sınav var mı?"
+    assert requests[0]["generation_config"]["thinking_level"] == "minimal"
+
+
 def test_gemini_connection_failure_is_retryable():
     with pytest.raises(LLMError) as caught:
-        GeminiProvider("test-key", "m", base_url="http://127.0.0.1:9").generate(PROMPT)
+        GeminiProvider("test-key", "m", "low", base_url="http://127.0.0.1:9").generate(PROMPT)
     assert caught.value.retryable
 
 
 def test_without_a_key_only_generating_fails():
     with pytest.raises(LLMError) as caught:
-        GeminiProvider("", "test-model").generate(PROMPT)
+        GeminiProvider("", "test-model", "low").generate(PROMPT)
     assert not caught.value.retryable
