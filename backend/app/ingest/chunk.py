@@ -157,6 +157,9 @@ def clause_range(group: list[tuple[str | None, str]]) -> str | None:
     numbers = [number for number, _ in group if number]
     if not numbers:
         return None
+    # Numbering can restart within an article, so the last clause is not always the highest.
+    if all(number.isdigit() for number in numbers):
+        numbers.sort(key=int)
     return numbers[0] if numbers[0] == numbers[-1] else f"{numbers[0]}-{numbers[-1]}"
 
 

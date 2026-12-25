@@ -68,6 +68,17 @@ def test_long_article_is_split_between_clauses_and_keeps_its_number():
     assert "\n".join(c.content for c in chunks) == "\n".join(clauses)
 
 
+def test_clause_label_covers_restarted_numbering():
+    lines = [
+        "ARTICLE 9",
+        f"(1) {words(100)}",
+        f"(2) {words(100)}",
+        "(1) Again.",
+        f"(2) {words(200)}",
+    ]
+    assert [c.clauses for c in chunk_document(lines)] == ["1-2", "2"]
+
+
 def test_long_clause_is_split_between_sub_items_then_sentences():
     items = [f"{letter}) {words(150)}" for letter in "abcd"]
     long_sentences = "(2) " + " ".join([words(50)] * 12)
