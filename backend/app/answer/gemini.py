@@ -98,7 +98,14 @@ def answer_schema(article_ids: list[str]) -> dict:
             },
             "answer": {
                 "type": "string",
-                "description": "The answer, or an empty string when answerable is false.",
+                "description": "The direct answer in one or two short sentences, or an empty "
+                "string when answerable is false.",
+            },
+            "conditions": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "Conditions, exceptions, deadlines and rules for other groups of "
+                "students, one short sentence each.",
             },
             "cited_ids": {
                 "type": "array",
@@ -106,7 +113,7 @@ def answer_schema(article_ids: list[str]) -> dict:
                 "description": "IDs of the articles that support the answer.",
             },
         },
-        "required": ["answerable", "answer", "cited_ids"],
+        "required": ["answerable", "answer", "conditions", "cited_ids"],
     }
 
 

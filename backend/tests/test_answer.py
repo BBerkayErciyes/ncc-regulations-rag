@@ -121,11 +121,13 @@ class FakeProvider:
         return outcome
 
 
-def good(*ids, answer="Yes."):
-    return ModelAnswer(answerable=True, answer=answer, cited_ids=list(ids))
+def good(*ids, answer="Yes.", conditions=()):
+    return ModelAnswer(
+        answerable=True, answer=answer, conditions=list(conditions), cited_ids=list(ids)
+    )
 
 
-REFUSAL = ModelAnswer(answerable=False, answer="", cited_ids=[])
+REFUSAL = ModelAnswer(answerable=False, answer="", conditions=[], cited_ids=[])
 
 
 def service(conn, hits, provider, confidence=CONFIDENT, pauses=None):
@@ -183,7 +185,9 @@ def test_below_the_threshold_the_model_is_not_called(library):
 
 
 def test_the_model_can_refuse(library):
-    provider = FakeProvider(ModelAnswer(answerable=False, answer="Maybe.", cited_ids=["A1"]))
+    provider = FakeProvider(
+        ModelAnswer(answerable=False, answer="Maybe.", conditions=["If."], cited_ids=["A1"])
+    )
     result = service(library, hits_for(library, (RULES, 5)), provider).ask("What about exams?")
 
     assert (result.status, result.answer, result.citations) == ("refused", None, [])
@@ -210,8 +214,16 @@ def test_an_answer_has_citations_from_the_database(library):
         good("A1", "A9"),
         good("A1", answer="  "),
         good("A1", answer="Kullan거나."),
+        good("A1", conditions=["Tamam.", "vđrenci"]),
     ],
-    ids=["no citation", "unknown citation", "partly unknown", "empty answer", "other script"],
+    ids=[
+        "no citation",
+        "unknown citation",
+        "partly unknown",
+        "empty answer",
+        "other script",
+        "in a condition",
+    ],
 )
 def test_an_invalid_answer_is_retried_and_never_returned(library, invalid):
     hits = hits_for(library, (RULES, 5))
@@ -246,8 +258,17 @@ def test_answer_language_follows_the_question(library, question, language, discl
     provider = FakeProvider(good("A1"))
     result = service(library, hits_for(library, (RULES, 5)), provider).ask(question)
 
-    assert f"Write the answer in {language}" in provider.prompts[0].instructions
+    assert f"Write in {language}" in provider.prompts[0].instructions
     assert disclaimer in result.disclaimer
+
+
+def test_answer_has_separate_conditions_and_sources_in_search_order(library):
+    provider = FakeProvider(good("A3", "A1", conditions=[" In May. ", " "]))
+    hits = hits_for(library, (GUIDE, 4), (RULES, 3), (RULES, 5))
+    result = service(library, hits, provider).ask("Can I sit the exam?")
+
+    assert result.conditions == ["In May."]
+    assert [article.content for article in result.citations] == ["Forms.", "Exams."]
 
 
 def test_only_turkish_answers_get_the_glossary(library):
@@ -385,9 +406,13 @@ def interaction(text, status="completed"):
 
 def test_gemini_request_and_reply(gemini):
     provider, replies, requests = gemini
-    replies.append(interaction('{"answerable": true, "answer": "Yes.", "cited_ids": ["A2"]}'))
+    replies.append(
+        interaction(
+            '{"answerable": true, "answer": "Yes.", "conditions": ["If."], "cited_ids": ["A2"]}'
+        )
+    )
 
-    assert provider.generate(PROMPT) == good("A2")
+    assert provider.generate(PROMPT) == good("A2", conditions=["If."])
     [request] = requests
     assert (request["model"], request["store"]) == ("test-model", False)
     assert (request["system_instruction"], request["input"]) == (PROMPT.instructions, PROMPT.data)

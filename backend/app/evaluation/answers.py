@@ -3,7 +3,7 @@
 import hashlib
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from statistics import median
 
@@ -46,6 +46,7 @@ class Record:
     # Without waiting for the rate limit.
     seconds: float
     llm_calls: int = 0
+    conditions: list[str] = field(default_factory=list)
 
     @property
     def refused_by_gate(self) -> bool:
@@ -107,6 +108,7 @@ def run_answers(
             sent=[Place.of(article) for article in result.articles],
             seconds=round(own_seconds + meter.model_seconds, 2),
             llm_calls=meter.calls,
+            conditions=result.conditions,
         )
         with path.open("a", encoding="utf-8", newline="\n") as file:
             # The newline comes first in case an earlier write was cut off.
@@ -187,7 +189,8 @@ def answers_markdown(questions: list[Question], records: dict[str, Record]) -> s
             "",
         ]
         if record.answer:
-            lines += [f"> {line}" for line in record.answer.splitlines()] + [""]
+            text = [*record.answer.splitlines(), *(f"- {point}" for point in record.conditions)]
+            lines += [f"> {line}" for line in text] + [""]
         lines += [f"- Cited: [{place}]({place.source_url})" for place in record.citations]
         if not record.citations and record.sent:
             lines.append("- Articles the model saw: " + "; ".join(map(str, record.sent)))

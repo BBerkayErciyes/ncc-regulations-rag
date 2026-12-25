@@ -137,7 +137,9 @@ class FakeModel:
 
     def generate(self, prompt):
         self.made += 1
-        return ModelAnswer(answerable=True, answer=f"Reply {self.made}", cited_ids=["A1"])
+        return ModelAnswer(
+            answerable=True, answer=f"Reply {self.made}", conditions=[], cited_ids=["A1"]
+        )
 
     def to_english(self, question):
         self.made += 1

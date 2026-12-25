@@ -24,6 +24,8 @@ def main() -> int:
     print(f"status: {result.status}")
     if result.answer:
         print(f"\n{result.answer}")
+        for condition in result.conditions:
+            print(f"- {condition}")
     listed = result.citations
     if result.status == "llm_unavailable":
         listed = result.articles

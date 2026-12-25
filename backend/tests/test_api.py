@@ -86,12 +86,13 @@ def test_answer_with_citations(client):
 
     def reply(question):
         questions.append(question)
-        return AnswerResult("answered", "Binding.", 0.7, "Yes.", [ARTICLE], [ARTICLE])
+        return AnswerResult("answered", "Binding.", 0.7, "Yes.", [ARTICLE], [ARTICLE], ["In May."])
 
     answers_with(client, reply)
     assert ask(client, "  Is there a fee? ").json() == {
         "status": "answered",
         "answer": "Yes.",
+        "conditions": ["In May."],
         "citations": [
             {
                 "document": "Dorm Rules",

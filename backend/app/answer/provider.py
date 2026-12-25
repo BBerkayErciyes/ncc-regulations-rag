@@ -8,7 +8,10 @@ from pydantic import BaseModel
 
 class ModelAnswer(BaseModel):
     answerable: bool
+    # The direct answer, in a sentence or two.
     answer: str
+    # What it depends on, one point each.
+    conditions: list[str]
     cited_ids: list[str]
 
 

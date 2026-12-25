@@ -58,6 +58,8 @@ class AnswerResult:
     citations: list[Article] = field(default_factory=list)
     # The articles that were found. Empty when the threshold gate refused.
     articles: list[Article] = field(default_factory=list)
+    # What the answer depends on.
+    conditions: list[str] = field(default_factory=list)
 
 
 class AnswerService:
@@ -98,6 +100,8 @@ class AnswerService:
             disclaimer,
             confidence,
             answer=output.answer.strip(),
+            conditions=[point.strip() for point in output.conditions if point.strip()],
+            # The articles are in the order of the search, best first, whatever the model wrote.
             citations=[article for article in articles if article.id in output.cited_ids],
             articles=articles,
         )
@@ -141,7 +145,7 @@ def check_output(output: ModelAnswer, article_ids: list[str]) -> None:
         raise LLMError("the answer has no citation")
     if not set(output.cited_ids) <= set(article_ids):
         raise LLMError("the answer cites an article that was not sent")
-    if not is_readable(output.answer):
+    if not all(map(is_readable, [output.answer, *output.conditions])):
         raise LLMError("the answer has letters of another language")
 
 

@@ -91,7 +91,10 @@ class SourceArticle(BaseModel):
 
 class AnswerResponse(BaseModel):
     status: Status
+    # The direct answer, and what it depends on.
     answer: str | None
+    conditions: list[str]
+    # Both lists of articles have the best match of the search first.
     citations: list[SourceArticle]
     # What was found, for the reader to look through. Only filled when the status is
     # llm_unavailable; nothing has checked that these articles answer the question.
@@ -104,6 +107,7 @@ class AnswerResponse(BaseModel):
         return cls(
             status=result.status,
             answer=result.answer,
+            conditions=result.conditions,
             citations=[SourceArticle.from_article(article) for article in result.citations],
             retrieved_articles=[SourceArticle.from_article(article) for article in retrieved],
             disclaimer=result.disclaimer,
