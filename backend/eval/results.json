@@ -1,5 +1,5 @@
 {
- "labels": "50 of 50 unverified",
+ "labels": "50 ai-reviewed",
  "models": {
   "embedding": "bge-m3",
   "translation": "translategemma:4b",
@@ -7,16 +7,16 @@
  },
  "variants": {
   "dense": {
-   "measured_at": "2026-12-25T14:00:15+00:00",
+   "measured_at": "2026-12-25T15:01:35+00:00",
    "summary": {
     "ranking": {
      "all": {
       "questions": 40,
-      "recall@1": 0.525,
+      "recall@1": 0.55,
       "recall@5": 0.875,
-      "mrr": 0.684,
+      "mrr": 0.7,
       "median_ms": 22,
-      "p95_ms": 34
+      "p95_ms": 69
      },
      "tr": {
       "questions": 20,
@@ -24,31 +24,31 @@
       "recall@5": 0.8,
       "mrr": 0.593,
       "median_ms": 22,
-      "p95_ms": 34
+      "p95_ms": 69
      },
      "en": {
       "questions": 20,
-      "recall@1": 0.6,
+      "recall@1": 0.65,
       "recall@5": 0.95,
-      "mrr": 0.774,
-      "median_ms": 23,
-      "p95_ms": 33
+      "mrr": 0.807,
+      "median_ms": 22,
+      "p95_ms": 62
      },
      "tune": {
       "questions": 20,
       "recall@1": 0.65,
       "recall@5": 0.9,
       "mrr": 0.749,
-      "median_ms": 23,
-      "p95_ms": 34
+      "median_ms": 22,
+      "p95_ms": 83
      },
      "report": {
       "questions": 20,
-      "recall@1": 0.4,
+      "recall@1": 0.45,
       "recall@5": 0.85,
-      "mrr": 0.618,
+      "mrr": 0.652,
       "median_ms": 22,
-      "p95_ms": 33
+      "p95_ms": 62
      }
     },
     "refusal": {
@@ -75,10 +75,10 @@
      "id": "tr-01",
      "rank": 1,
      "confidence": 0.545,
-     "latency_ms": 155,
+     "latency_ms": 875,
      "timings_ms": {
-      "embed": 150,
-      "search": 5
+      "embed": 871,
+      "search": 4
      },
      "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
      "top": [
@@ -93,9 +93,9 @@
      "id": "en-01",
      "rank": 1,
      "confidence": 0.6228,
-     "latency_ms": 34,
+     "latency_ms": 83,
      "timings_ms": {
-      "embed": 29,
+      "embed": 79,
       "search": 4
      },
      "searched_text": "I lost my diploma, can I get another one?",
@@ -111,10 +111,10 @@
      "id": "tr-02",
      "rank": 1,
      "confidence": 0.56,
-     "latency_ms": 23,
+     "latency_ms": 67,
      "timings_ms": {
-      "embed": 20,
-      "search": 3
+      "embed": 63,
+      "search": 4
      },
      "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
      "top": [
@@ -129,10 +129,10 @@
      "id": "en-02",
      "rank": 1,
      "confidence": 0.5882,
-     "latency_ms": 20,
+     "latency_ms": 62,
      "timings_ms": {
-      "embed": 17,
-      "search": 3
+      "embed": 58,
+      "search": 4
      },
      "searched_text": "what grade do i get if i skip too many classes",
      "top": [
@@ -147,9 +147,9 @@
      "id": "tr-03",
      "rank": 1,
      "confidence": 0.5504,
-     "latency_ms": 24,
+     "latency_ms": 69,
      "timings_ms": {
-      "embed": 20,
+      "embed": 64,
       "search": 4
      },
      "searched_text": "Yurttan aldığım cezaya itiraz edebilir miyim, kaç günüm var?",
@@ -165,10 +165,10 @@
      "id": "en-03",
      "rank": 1,
      "confidence": 0.6506,
-     "latency_ms": 22,
+     "latency_ms": 23,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 19,
+      "search": 3
      },
      "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
      "top": [
@@ -185,7 +185,7 @@
      "confidence": 0.5248,
      "latency_ms": 22,
      "timings_ms": {
-      "embed": 19,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
@@ -199,11 +199,11 @@
     },
     {
      "id": "en-04",
-     "rank": 3,
+     "rank": 1,
      "confidence": 0.6374,
-     "latency_ms": 26,
+     "latency_ms": 29,
      "timings_ms": {
-      "embed": 22,
+      "embed": 25,
       "search": 4
      },
      "searched_text": "Can I retake a class I passed with a CC to raise my average?",
@@ -237,10 +237,10 @@
      "id": "en-05",
      "rank": 1,
      "confidence": 0.6445,
-     "latency_ms": 23,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 20,
-      "search": 4
+      "embed": 18,
+      "search": 3
      },
      "searched_text": "How long do I have to get my incomplete turned into a real grade?",
      "top": [
@@ -255,9 +255,9 @@
      "id": "tr-06",
      "rank": 1,
      "confidence": 0.6612,
-     "latency_ms": 24,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 21,
+      "embed": 19,
       "search": 3
      },
      "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
@@ -273,9 +273,9 @@
      "id": "en-06",
      "rank": 1,
      "confidence": 0.6986,
-     "latency_ms": 33,
+     "latency_ms": 39,
      "timings_ms": {
-      "embed": 29,
+      "embed": 36,
       "search": 4
      },
      "searched_text": "What happens if I just don't register for a semester?",
@@ -291,10 +291,10 @@
      "id": "tr-07",
      "rank": null,
      "confidence": 0.5468,
-     "latency_ms": 25,
+     "latency_ms": 23,
      "timings_ms": {
-      "embed": 20,
-      "search": 5
+      "embed": 19,
+      "search": 3
      },
      "searched_text": "Raporum var ama sınavı kaçırdım, telafi hakkım oluyor mu?",
      "top": [
@@ -309,7 +309,7 @@
      "id": "en-07",
      "rank": 1,
      "confidence": 0.6223,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 19,
       "search": 3
@@ -327,9 +327,9 @@
      "id": "tr-08",
      "rank": 3,
      "confidence": 0.6381,
-     "latency_ms": 23,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 20,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "Devlet hastanesinden aldığım raporu okula ne zamana kadar vermem lazım?",
@@ -345,9 +345,9 @@
      "id": "en-08",
      "rank": 1,
      "confidence": 0.6892,
-     "latency_ms": 33,
+     "latency_ms": 37,
      "timings_ms": {
-      "embed": 30,
+      "embed": 33,
       "search": 4
      },
      "searched_text": "Can the dorm staff search my stuff?",
@@ -363,10 +363,10 @@
      "id": "tr-09",
      "rank": 4,
      "confidence": 0.5703,
-     "latency_ms": 22,
+     "latency_ms": 20,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 17,
+      "search": 3
      },
      "searched_text": "Hazırlıkta devamsızlık sınırı ne, geçersem ne oluyor?",
      "top": [
@@ -381,9 +381,9 @@
      "id": "en-09",
      "rank": 1,
      "confidence": 0.5518,
-     "latency_ms": 21,
+     "latency_ms": 20,
      "timings_ms": {
-      "embed": 18,
+      "embed": 17,
       "search": 3
      },
      "searched_text": "Is it ok to have beer in my dorm room?",
@@ -399,10 +399,10 @@
      "id": "tr-10",
      "rank": 2,
      "confidence": 0.6104,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 19,
-      "search": 4
+      "search": 3
      },
      "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
      "top": [
@@ -417,9 +417,9 @@
      "id": "en-10",
      "rank": 2,
      "confidence": 0.6176,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 20,
+      "embed": 19,
       "search": 3
      },
      "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
@@ -435,9 +435,9 @@
      "id": "tr-11",
      "rank": 7,
      "confidence": 0.5581,
-     "latency_ms": 34,
+     "latency_ms": 39,
      "timings_ms": {
-      "embed": 30,
+      "embed": 35,
       "search": 4
      },
      "searched_text": "Hazırlığı atlamak için yeterlik sınavından kaç almam gerekiyor?",
@@ -453,10 +453,10 @@
      "id": "en-11",
      "rank": 1,
      "confidence": 0.7074,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 19,
-      "search": 4
+      "search": 3
      },
      "searched_text": "What's the longest I can take to finish a master's with a thesis?",
      "top": [
@@ -471,9 +471,9 @@
      "id": "tr-12",
      "rank": 17,
      "confidence": 0.5142,
-     "latency_ms": 33,
+     "latency_ms": 37,
      "timings_ms": {
-      "embed": 29,
+      "embed": 33,
       "search": 3
      },
      "searched_text": "Yan dal yapmak için not ortalamam kaç olmalı?",
@@ -492,7 +492,7 @@
      "latency_ms": 22,
      "timings_ms": {
       "embed": 18,
-      "search": 4
+      "search": 3
      },
      "searched_text": "Can I drop a course as a PhD student?",
      "top": [
@@ -507,10 +507,10 @@
      "id": "tr-13",
      "rank": 3,
      "confidence": 0.6516,
-     "latency_ms": 22,
+     "latency_ms": 20,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 17,
+      "search": 3
      },
      "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
      "top": [
@@ -528,7 +528,7 @@
      "latency_ms": 23,
      "timings_ms": {
       "embed": 19,
-      "search": 4
+      "search": 3
      },
      "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
      "top": [
@@ -546,7 +546,7 @@
      "latency_ms": 23,
      "timings_ms": {
       "embed": 19,
-      "search": 4
+      "search": 3
      },
      "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
      "top": [
@@ -561,7 +561,7 @@
      "id": "en-14",
      "rank": 2,
      "confidence": 0.7036,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 19,
       "search": 4
@@ -579,10 +579,10 @@
      "id": "tr-15",
      "rank": 1,
      "confidence": 0.6883,
-     "latency_ms": 21,
+     "latency_ms": 20,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 17,
+      "search": 3
      },
      "searched_text": "Yaz okulunda üç ders alabilir miyim?",
      "top": [
@@ -597,10 +597,10 @@
      "id": "en-15",
      "rank": 2,
      "confidence": 0.6472,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 20,
-      "search": 4
+      "embed": 19,
+      "search": 3
      },
      "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
      "top": [
@@ -615,10 +615,10 @@
      "id": "tr-16",
      "rank": 1,
      "confidence": 0.542,
-     "latency_ms": 24,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 20,
-      "search": 4
+      "embed": 18,
+      "search": 3
      },
      "searched_text": "Bölümdeyim, dönem dondurmak için en geç ne zaman başvurmalıyım?",
      "top": [
@@ -633,10 +633,10 @@
      "id": "en-16",
      "rank": 2,
      "confidence": 0.6484,
-     "latency_ms": 21,
+     "latency_ms": 20,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 17,
+      "search": 3
      },
      "searched_text": "How much can I miss class in the engineering pathway program?",
      "top": [
@@ -651,9 +651,9 @@
      "id": "tr-17",
      "rank": 1,
      "confidence": 0.6089,
-     "latency_ms": 22,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 18,
+      "embed": 17,
       "search": 3
      },
      "searched_text": "Şeref öğrencisi olmak için ortalama kaç olmalı?",
@@ -687,9 +687,9 @@
      "id": "tr-18",
      "rank": null,
      "confidence": 0.4732,
-     "latency_ms": 20,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Bütünlemeye kimler girebiliyor?",
@@ -723,10 +723,10 @@
      "id": "tr-19",
      "rank": 4,
      "confidence": 0.5584,
-     "latency_ms": 31,
+     "latency_ms": 38,
      "timings_ms": {
-      "embed": 27,
-      "search": 3
+      "embed": 35,
+      "search": 4
      },
      "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
      "top": [
@@ -759,7 +759,7 @@
      "id": "tr-20",
      "rank": 2,
      "confidence": 0.6671,
-     "latency_ms": 20,
+     "latency_ms": 21,
      "timings_ms": {
       "embed": 17,
       "search": 3
@@ -777,10 +777,10 @@
      "id": "en-20",
      "rank": 2,
      "confidence": 0.6266,
-     "latency_ms": 20,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 17,
-      "search": 4
+      "embed": 18,
+      "search": 3
      },
      "searched_text": "When are the student council elections?",
      "top": [
@@ -795,9 +795,9 @@
      "id": "tr-21",
      "rank": null,
      "confidence": 0.4738,
-     "latency_ms": 20,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
@@ -833,7 +833,7 @@
      "confidence": 0.5098,
      "latency_ms": 21,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "Bu yıl yurt ücretleri ne kadar?",
@@ -849,9 +849,9 @@
      "id": "en-22",
      "rank": null,
      "confidence": 0.6253,
-     "latency_ms": 31,
+     "latency_ms": 37,
      "timings_ms": {
-      "embed": 28,
+      "embed": 34,
       "search": 3
      },
      "searched_text": "How much is tuition for international students?",
@@ -870,7 +870,7 @@
      "latency_ms": 22,
      "timings_ms": {
       "embed": 18,
-      "search": 3
+      "search": 4
      },
      "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
      "top": [
@@ -905,7 +905,7 @@
      "confidence": 0.4251,
      "latency_ms": 22,
      "timings_ms": {
-      "embed": 19,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
@@ -921,9 +921,9 @@
      "id": "en-24",
      "rank": null,
      "confidence": 0.4248,
-     "latency_ms": 20,
+     "latency_ms": 21,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 3
      },
      "searched_text": "Where do I get a parking sticker for my car?",
@@ -939,7 +939,7 @@
      "id": "tr-25",
      "rank": null,
      "confidence": 0.3962,
-     "latency_ms": 21,
+     "latency_ms": 20,
      "timings_ms": {
       "embed": 17,
       "search": 3
@@ -974,16 +974,16 @@
    ]
   },
   "hybrid": {
-   "measured_at": "2026-12-25T14:00:15+00:00",
+   "measured_at": "2026-12-25T15:01:35+00:00",
    "summary": {
     "ranking": {
      "all": {
       "questions": 40,
       "recall@1": 0.45,
-      "recall@5": 0.8,
-      "mrr": 0.603,
+      "recall@5": 0.85,
+      "mrr": 0.613,
       "median_ms": 22,
-      "p95_ms": 24
+      "p95_ms": 25
      },
      "tr": {
       "questions": 20,
@@ -996,10 +996,10 @@
      "en": {
       "questions": 20,
       "recall@1": 0.5,
-      "recall@5": 0.85,
-      "mrr": 0.66,
+      "recall@5": 0.95,
+      "mrr": 0.681,
       "median_ms": 23,
-      "p95_ms": 24
+      "p95_ms": 26
      },
      "tune": {
       "questions": 20,
@@ -1007,14 +1007,14 @@
       "recall@5": 0.8,
       "mrr": 0.688,
       "median_ms": 22,
-      "p95_ms": 24
+      "p95_ms": 25
      },
      "report": {
       "questions": 20,
       "recall@1": 0.3,
-      "recall@5": 0.8,
-      "mrr": 0.517,
-      "median_ms": 22,
+      "recall@5": 0.9,
+      "mrr": 0.538,
+      "median_ms": 23,
       "p95_ms": 24
      }
     },
@@ -1042,9 +1042,9 @@
      "id": "tr-01",
      "rank": 1,
      "confidence": 0.545,
-     "latency_ms": 24,
+     "latency_ms": 25,
      "timings_ms": {
-      "embed": 18,
+      "embed": 19,
       "search": 6
      },
      "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
@@ -1080,7 +1080,7 @@
      "confidence": 0.56,
      "latency_ms": 23,
      "timings_ms": {
-      "embed": 19,
+      "embed": 18,
       "search": 5
      },
      "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
@@ -1098,7 +1098,7 @@
      "confidence": 0.5882,
      "latency_ms": 22,
      "timings_ms": {
-      "embed": 18,
+      "embed": 17,
       "search": 5
      },
      "searched_text": "what grade do i get if i skip too many classes",
@@ -1132,10 +1132,10 @@
      "id": "en-03",
      "rank": 8,
      "confidence": 0.6506,
-     "latency_ms": 24,
+     "latency_ms": 26,
      "timings_ms": {
-      "embed": 18,
-      "search": 6
+      "embed": 19,
+      "search": 7
      },
      "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
      "top": [
@@ -1150,10 +1150,10 @@
      "id": "tr-04",
      "rank": 2,
      "confidence": 0.5248,
-     "latency_ms": 23,
+     "latency_ms": 24,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 19,
+      "search": 5
      },
      "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
      "top": [
@@ -1166,12 +1166,12 @@
     },
     {
      "id": "en-04",
-     "rank": 6,
+     "rank": 4,
      "confidence": 0.6374,
      "latency_ms": 26,
      "timings_ms": {
-      "embed": 20,
-      "search": 6
+      "embed": 21,
+      "search": 5
      },
      "searched_text": "Can I retake a class I passed with a CC to raise my average?",
      "top": [
@@ -1204,9 +1204,9 @@
      "id": "en-05",
      "rank": 1,
      "confidence": 0.6445,
-     "latency_ms": 23,
+     "latency_ms": 24,
      "timings_ms": {
-      "embed": 18,
+      "embed": 19,
       "search": 5
      },
      "searched_text": "How long do I have to get my incomplete turned into a real grade?",
@@ -1222,10 +1222,10 @@
      "id": "tr-06",
      "rank": 1,
      "confidence": 0.6612,
-     "latency_ms": 22,
+     "latency_ms": 23,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 19,
+      "search": 5
      },
      "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
      "top": [
@@ -1243,7 +1243,7 @@
      "latency_ms": 22,
      "timings_ms": {
       "embed": 17,
-      "search": 5
+      "search": 4
      },
      "searched_text": "What happens if I just don't register for a semester?",
      "top": [
@@ -1312,9 +1312,9 @@
      "id": "en-08",
      "rank": 2,
      "confidence": 0.6892,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Can the dorm staff search my stuff?",
@@ -1348,7 +1348,7 @@
      "id": "en-09",
      "rank": 1,
      "confidence": 0.5518,
-     "latency_ms": 22,
+     "latency_ms": 21,
      "timings_ms": {
       "embed": 17,
       "search": 4
@@ -1366,9 +1366,9 @@
      "id": "tr-10",
      "rank": 2,
      "confidence": 0.6104,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 19,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
@@ -1387,7 +1387,7 @@
      "latency_ms": 24,
      "timings_ms": {
       "embed": 19,
-      "search": 6
+      "search": 5
      },
      "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
      "top": [
@@ -1402,7 +1402,7 @@
      "id": "tr-11",
      "rank": 7,
      "confidence": 0.5581,
-     "latency_ms": 22,
+     "latency_ms": 21,
      "timings_ms": {
       "embed": 17,
       "search": 4
@@ -1422,7 +1422,7 @@
      "confidence": 0.7074,
      "latency_ms": 23,
      "timings_ms": {
-      "embed": 19,
+      "embed": 18,
       "search": 5
      },
      "searched_text": "What's the longest I can take to finish a master's with a thesis?",
@@ -1458,7 +1458,7 @@
      "confidence": 0.6338,
      "latency_ms": 23,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 5
      },
      "searched_text": "Can I drop a course as a PhD student?",
@@ -1476,7 +1476,7 @@
      "confidence": 0.6516,
      "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
@@ -1510,9 +1510,9 @@
      "id": "tr-14",
      "rank": 5,
      "confidence": 0.5672,
-     "latency_ms": 23,
+     "latency_ms": 24,
      "timings_ms": {
-      "embed": 18,
+      "embed": 19,
       "search": 5
      },
      "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
@@ -1526,7 +1526,7 @@
     },
     {
      "id": "en-14",
-     "rank": 6,
+     "rank": 2,
      "confidence": 0.7036,
      "latency_ms": 23,
      "timings_ms": {
@@ -1546,9 +1546,9 @@
      "id": "tr-15",
      "rank": 1,
      "confidence": 0.6883,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Yaz okulunda üç ders alabilir miyim?",
@@ -1566,7 +1566,7 @@
      "confidence": 0.6472,
      "latency_ms": 23,
      "timings_ms": {
-      "embed": 18,
+      "embed": 19,
       "search": 5
      },
      "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
@@ -1600,7 +1600,7 @@
      "id": "en-16",
      "rank": 4,
      "confidence": 0.6484,
-     "latency_ms": 23,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 18,
       "search": 5
@@ -1638,8 +1638,8 @@
      "confidence": 0.6157,
      "latency_ms": 24,
      "timings_ms": {
-      "embed": 19,
-      "search": 6
+      "embed": 20,
+      "search": 5
      },
      "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
      "top": [
@@ -1672,7 +1672,7 @@
      "id": "en-18",
      "rank": 1,
      "confidence": 0.5926,
-     "latency_ms": 24,
+     "latency_ms": 23,
      "timings_ms": {
       "embed": 19,
       "search": 5
@@ -1690,9 +1690,9 @@
      "id": "tr-19",
      "rank": 4,
      "confidence": 0.5584,
-     "latency_ms": 22,
+     "latency_ms": 23,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
@@ -1708,9 +1708,9 @@
      "id": "en-19",
      "rank": 1,
      "confidence": 0.6009,
-     "latency_ms": 23,
+     "latency_ms": 24,
      "timings_ms": {
-      "embed": 18,
+      "embed": 19,
       "search": 5
      },
      "searched_text": "I already finished a degree somewhere else, will those credits count here?",
@@ -1726,9 +1726,9 @@
      "id": "tr-20",
      "rank": 2,
      "confidence": 0.6671,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Öğrenci temsilcisi adayı olmak istiyorum, hangi şartları sağlamam lazım?",
@@ -1744,9 +1744,9 @@
      "id": "en-20",
      "rank": 3,
      "confidence": 0.6266,
-     "latency_ms": 22,
+     "latency_ms": 24,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 5
      },
      "searched_text": "When are the student council elections?",
@@ -1762,10 +1762,10 @@
      "id": "tr-21",
      "rank": null,
      "confidence": 0.4738,
-     "latency_ms": 22,
+     "latency_ms": 21,
      "timings_ms": {
       "embed": 17,
-      "search": 5
+      "search": 4
      },
      "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
      "top": [
@@ -1783,7 +1783,7 @@
      "latency_ms": 22,
      "timings_ms": {
       "embed": 17,
-      "search": 5
+      "search": 4
      },
      "searched_text": "What date does add/drop start this spring?",
      "top": [
@@ -1798,7 +1798,7 @@
      "id": "tr-22",
      "rank": null,
      "confidence": 0.5098,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 17,
       "search": 4
@@ -1818,8 +1818,8 @@
      "confidence": 0.6253,
      "latency_ms": 22,
      "timings_ms": {
-      "embed": 16,
-      "search": 6
+      "embed": 17,
+      "search": 5
      },
      "searched_text": "How much is tuition for international students?",
      "top": [
@@ -1834,9 +1834,9 @@
      "id": "tr-23",
      "rank": null,
      "confidence": 0.4037,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
@@ -1855,7 +1855,7 @@
      "latency_ms": 22,
      "timings_ms": {
       "embed": 16,
-      "search": 6
+      "search": 5
      },
      "searched_text": "Do high honor students get a scholarship?",
      "top": [
@@ -1870,10 +1870,10 @@
      "id": "tr-24",
      "rank": null,
      "confidence": 0.4251,
-     "latency_ms": 22,
+     "latency_ms": 23,
      "timings_ms": {
-      "embed": 18,
-      "search": 4
+      "embed": 19,
+      "search": 5
      },
      "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
      "top": [
@@ -1906,9 +1906,9 @@
      "id": "tr-25",
      "rank": null,
      "confidence": 0.3962,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
-      "embed": 17,
+      "embed": 18,
       "search": 4
      },
      "searched_text": "Yurtta kedi besleyebilir miyim?",
@@ -1924,10 +1924,10 @@
      "id": "en-25",
      "rank": null,
      "confidence": 0.4651,
-     "latency_ms": 21,
+     "latency_ms": 22,
      "timings_ms": {
       "embed": 17,
-      "search": 5
+      "search": 4
      },
      "searched_text": "How do I connect my laptop to the campus wifi?",
      "top": [
@@ -1941,48 +1941,48 @@
    ]
   },
   "hybrid-translate": {
-   "measured_at": "2026-12-25T14:01:29+00:00",
+   "measured_at": "2026-12-25T15:02:55+00:00",
    "summary": {
     "ranking": {
      "all": {
       "questions": 40,
       "recall@1": 0.45,
-      "recall@5": 0.75,
-      "mrr": 0.594,
-      "median_ms": 1057,
-      "p95_ms": 2617
+      "recall@5": 0.8,
+      "mrr": 0.605,
+      "median_ms": 1097,
+      "p95_ms": 2877
      },
      "tr": {
       "questions": 20,
       "recall@1": 0.4,
       "recall@5": 0.65,
       "mrr": 0.528,
-      "median_ms": 2323,
-      "p95_ms": 2653
+      "median_ms": 2494,
+      "p95_ms": 3032
      },
      "en": {
       "questions": 20,
       "recall@1": 0.5,
-      "recall@5": 0.85,
-      "mrr": 0.66,
-      "median_ms": 25,
-      "p95_ms": 36
+      "recall@5": 0.95,
+      "mrr": 0.681,
+      "median_ms": 32,
+      "p95_ms": 47
      },
      "tune": {
       "questions": 20,
       "recall@1": 0.65,
       "recall@5": 0.85,
       "mrr": 0.748,
-      "median_ms": 2077,
-      "p95_ms": 2546
+      "median_ms": 2170,
+      "p95_ms": 2673
      },
      "report": {
       "questions": 20,
       "recall@1": 0.25,
-      "recall@5": 0.65,
-      "mrr": 0.441,
-      "median_ms": 36,
-      "p95_ms": 2653
+      "recall@5": 0.75,
+      "mrr": 0.462,
+      "median_ms": 47,
+      "p95_ms": 3032
      }
     },
     "refusal": {
@@ -2009,11 +2009,11 @@
      "id": "tr-01",
      "rank": 1,
      "confidence": 0.6516,
-     "latency_ms": 2077,
+     "latency_ms": 2379,
      "timings_ms": {
-      "translate": 1811,
-      "embed": 261,
-      "search": 5
+      "translate": 1931,
+      "embed": 442,
+      "search": 6
      },
      "searched_text": "What kind of penalties can I expect if I listen to music at a high volume in my dorm room late at night?",
      "top": [
@@ -2028,9 +2028,9 @@
      "id": "en-01",
      "rank": 1,
      "confidence": 0.6228,
-     "latency_ms": 32,
+     "latency_ms": 33,
      "timings_ms": {
-      "embed": 27,
+      "embed": 28,
       "search": 5
      },
      "searched_text": "I lost my diploma, can I get another one?",
@@ -2046,10 +2046,10 @@
      "id": "tr-02",
      "rank": 1,
      "confidence": 0.5946,
-     "latency_ms": 2747,
+     "latency_ms": 3391,
      "timings_ms": {
-      "translate": 2625,
-      "embed": 117,
+      "translate": 3130,
+      "embed": 256,
       "search": 5
      },
      "searched_text": "They found an electric heater and a stove in my room, and I'm worried they'll kick me out of the dorm.",
@@ -2065,9 +2065,9 @@
      "id": "en-02",
      "rank": 3,
      "confidence": 0.5882,
-     "latency_ms": 22,
+     "latency_ms": 26,
      "timings_ms": {
-      "embed": 17,
+      "embed": 21,
       "search": 5
      },
      "searched_text": "what grade do i get if i skip too many classes",
@@ -2083,11 +2083,11 @@
      "id": "tr-03",
      "rank": 1,
      "confidence": 0.6469,
-     "latency_ms": 2546,
+     "latency_ms": 2673,
      "timings_ms": {
-      "translate": 2422,
-      "embed": 118,
-      "search": 7
+      "translate": 2524,
+      "embed": 143,
+      "search": 6
      },
      "searched_text": "Can I appeal the penalty I received from the authorities? How much time do I have to do so?",
      "top": [
@@ -2102,10 +2102,10 @@
      "id": "en-03",
      "rank": 8,
      "confidence": 0.6506,
-     "latency_ms": 26,
+     "latency_ms": 25,
      "timings_ms": {
       "embed": 19,
-      "search": 7
+      "search": 6
      },
      "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
      "top": [
@@ -2120,11 +2120,11 @@
      "id": "tr-04",
      "rank": 12,
      "confidence": 0.6029,
-     "latency_ms": 2417,
+     "latency_ms": 2739,
      "timings_ms": {
-      "translate": 2295,
-      "embed": 116,
-      "search": 6
+      "translate": 2588,
+      "embed": 142,
+      "search": 9
      },
      "searched_text": "Would I get my money back if I dropped out of school during the middle of the semester?",
      "top": [
@@ -2137,12 +2137,12 @@
     },
     {
      "id": "en-04",
-     "rank": 6,
+     "rank": 4,
      "confidence": 0.6374,
-     "latency_ms": 24,
+     "latency_ms": 31,
      "timings_ms": {
-      "embed": 18,
-      "search": 6
+      "embed": 23,
+      "search": 9
      },
      "searched_text": "Can I retake a class I passed with a CC to raise my average?",
      "top": [
@@ -2157,11 +2157,11 @@
      "id": "tr-05",
      "rank": 7,
      "confidence": 0.7072,
-     "latency_ms": 2280,
+     "latency_ms": 2220,
      "timings_ms": {
-      "translate": 1975,
-      "embed": 299,
-      "search": 5
+      "translate": 2012,
+      "embed": 202,
+      "search": 6
      },
      "searched_text": "How many courses can I drop out of at a time?",
      "top": [
@@ -2176,10 +2176,10 @@
      "id": "en-05",
      "rank": 1,
      "confidence": 0.6445,
-     "latency_ms": 23,
+     "latency_ms": 29,
      "timings_ms": {
-      "embed": 18,
-      "search": 5
+      "embed": 23,
+      "search": 6
      },
      "searched_text": "How long do I have to get my incomplete turned into a real grade?",
      "top": [
@@ -2194,11 +2194,11 @@
      "id": "tr-06",
      "rank": 1,
      "confidence": 0.7103,
-     "latency_ms": 2653,
+     "latency_ms": 2865,
      "timings_ms": {
-      "translate": 2524,
-      "embed": 121,
-      "search": 7
+      "translate": 2737,
+      "embed": 120,
+      "search": 8
      },
      "searched_text": "My average is 2.6. How many more courses can I take on top of the standard course load?",
      "top": [
@@ -2213,10 +2213,10 @@
      "id": "en-06",
      "rank": 1,
      "confidence": 0.6986,
-     "latency_ms": 36,
+     "latency_ms": 44,
      "timings_ms": {
-      "embed": 30,
-      "search": 6
+      "embed": 37,
+      "search": 7
      },
      "searched_text": "What happens if I just don't register for a semester?",
      "top": [
@@ -2231,11 +2231,11 @@
      "id": "tr-07",
      "rank": 2,
      "confidence": 0.6202,
-     "latency_ms": 2610,
+     "latency_ms": 2856,
      "timings_ms": {
-      "translate": 2489,
+      "translate": 2733,
       "embed": 114,
-      "search": 7
+      "search": 9
      },
      "searched_text": "I have a report, but I missed the exam. Am I entitled to a make-up exam?",
      "top": [
@@ -2250,10 +2250,10 @@
      "id": "en-07",
      "rank": 1,
      "confidence": 0.6223,
-     "latency_ms": 26,
+     "latency_ms": 47,
      "timings_ms": {
-      "embed": 21,
-      "search": 5
+      "embed": 39,
+      "search": 8
      },
      "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
      "top": [
@@ -2268,11 +2268,11 @@
      "id": "tr-08",
      "rank": 4,
      "confidence": 0.6719,
-     "latency_ms": 2386,
+     "latency_ms": 3032,
      "timings_ms": {
-      "translate": 2277,
-      "embed": 104,
-      "search": 5
+      "translate": 2795,
+      "embed": 231,
+      "search": 7
      },
      "searched_text": "How long do I have to submit the report I received from the hospital to the school?",
      "top": [
@@ -2287,10 +2287,10 @@
      "id": "en-08",
      "rank": 2,
      "confidence": 0.6892,
-     "latency_ms": 32,
+     "latency_ms": 47,
      "timings_ms": {
-      "embed": 28,
-      "search": 4
+      "embed": 43,
+      "search": 5
      },
      "searched_text": "Can the dorm staff search my stuff?",
      "top": [
@@ -2305,11 +2305,11 @@
      "id": "tr-09",
      "rank": 1,
      "confidence": 0.6154,
-     "latency_ms": 2293,
+     "latency_ms": 2602,
      "timings_ms": {
-      "translate": 2190,
-      "embed": 99,
-      "search": 5
+      "translate": 2458,
+      "embed": 138,
+      "search": 6
      },
      "searched_text": "What is the attendance threshold for excused absences, and what happens if I exceed it?",
      "top": [
@@ -2324,10 +2324,10 @@
      "id": "en-09",
      "rank": 1,
      "confidence": 0.5518,
-     "latency_ms": 24,
+     "latency_ms": 29,
      "timings_ms": {
-      "embed": 20,
-      "search": 4
+      "embed": 23,
+      "search": 6
      },
      "searched_text": "Is it ok to have beer in my dorm room?",
      "top": [
@@ -2342,11 +2342,11 @@
      "id": "tr-10",
      "rank": 2,
      "confidence": 0.6244,
-     "latency_ms": 2542,
+     "latency_ms": 2877,
      "timings_ms": {
-      "translate": 2427,
-      "embed": 109,
-      "search": 6
+      "translate": 2726,
+      "embed": 142,
+      "search": 9
      },
      "searched_text": "If I am unable to complete the preparations within two years, will my enrollment in the program be terminated?",
      "top": [
@@ -2361,9 +2361,9 @@
      "id": "en-10",
      "rank": 2,
      "confidence": 0.6176,
-     "latency_ms": 25,
+     "latency_ms": 31,
      "timings_ms": {
-      "embed": 20,
+      "embed": 26,
       "search": 5
      },
      "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
@@ -2379,11 +2379,11 @@
      "id": "tr-11",
      "rank": 1,
      "confidence": 0.5565,
-     "latency_ms": 2413,
+     "latency_ms": 2499,
      "timings_ms": {
-      "translate": 2306,
-      "embed": 100,
-      "search": 6
+      "translate": 2364,
+      "embed": 127,
+      "search": 8
      },
      "searched_text": "What score do I need on the entrance exam to avoid having to go through the preparatory course?",
      "top": [
@@ -2398,10 +2398,10 @@
      "id": "en-11",
      "rank": 3,
      "confidence": 0.7074,
-     "latency_ms": 25,
+     "latency_ms": 34,
      "timings_ms": {
-      "embed": 20,
-      "search": 5
+      "embed": 28,
+      "search": 6
      },
      "searched_text": "What's the longest I can take to finish a master's with a thesis?",
      "top": [
@@ -2416,11 +2416,11 @@
      "id": "tr-12",
      "rank": null,
      "confidence": 0.5354,
-     "latency_ms": 2273,
+     "latency_ms": 2221,
      "timings_ms": {
-      "translate": 2165,
-      "embed": 103,
-      "search": 5
+      "translate": 2127,
+      "embed": 88,
+      "search": 6
      },
      "searched_text": "What average score do I need to achieve to be eligible for a side branch?",
      "top": [
@@ -2435,10 +2435,10 @@
      "id": "en-12",
      "rank": 1,
      "confidence": 0.6338,
-     "latency_ms": 35,
+     "latency_ms": 39,
      "timings_ms": {
-      "embed": 29,
-      "search": 5
+      "embed": 32,
+      "search": 6
      },
      "searched_text": "Can I drop a course as a PhD student?",
      "top": [
@@ -2453,11 +2453,11 @@
      "id": "tr-13",
      "rank": 10,
      "confidence": 0.6843,
-     "latency_ms": 2330,
+     "latency_ms": 2426,
      "timings_ms": {
-      "translate": 2222,
-      "embed": 103,
-      "search": 5
+      "translate": 2288,
+      "embed": 132,
+      "search": 6
      },
      "searched_text": "I would like to spend a semester at the Ankara campus, what are the requirements?",
      "top": [
@@ -2472,10 +2472,10 @@
      "id": "en-13",
      "rank": 1,
      "confidence": 0.5816,
-     "latency_ms": 27,
+     "latency_ms": 34,
      "timings_ms": {
-      "embed": 22,
-      "search": 5
+      "embed": 27,
+      "search": 7
      },
      "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
      "top": [
@@ -2490,11 +2490,11 @@
      "id": "tr-14",
      "rank": 8,
      "confidence": 0.5504,
-     "latency_ms": 2534,
+     "latency_ms": 2611,
      "timings_ms": {
-      "translate": 2411,
-      "embed": 118,
-      "search": 5
+      "translate": 2502,
+      "embed": 101,
+      "search": 8
      },
      "searched_text": "The only thing left is my graduation, but my 7 years are also up. What happens now?",
      "top": [
@@ -2507,12 +2507,12 @@
     },
     {
      "id": "en-14",
-     "rank": 6,
+     "rank": 2,
      "confidence": 0.7036,
-     "latency_ms": 23,
+     "latency_ms": 41,
      "timings_ms": {
-      "embed": 18,
-      "search": 5
+      "embed": 34,
+      "search": 7
      },
      "searched_text": "I want to switch from another university to METU, what GPA do I need?",
      "top": [
@@ -2527,10 +2527,10 @@
      "id": "tr-15",
      "rank": 1,
      "confidence": 0.7116,
-     "latency_ms": 2206,
+     "latency_ms": 2178,
      "timings_ms": {
-      "translate": 1865,
-      "embed": 335,
+      "translate": 1924,
+      "embed": 247,
       "search": 6
      },
      "searched_text": "Can I take three courses during the summer program?",
@@ -2546,9 +2546,9 @@
      "id": "en-15",
      "rank": 2,
      "confidence": 0.6472,
-     "latency_ms": 25,
+     "latency_ms": 35,
      "timings_ms": {
-      "embed": 20,
+      "embed": 30,
       "search": 5
      },
      "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
@@ -2564,10 +2564,10 @@
      "id": "tr-16",
      "rank": 9,
      "confidence": 0.6001,
-     "latency_ms": 2617,
+     "latency_ms": 2814,
      "timings_ms": {
-      "translate": 2507,
-      "embed": 104,
+      "translate": 2706,
+      "embed": 102,
       "search": 6
      },
      "searched_text": "I'm in a department; what is the latest date I should apply to defer my studies for a semester?",
@@ -2583,10 +2583,10 @@
      "id": "en-16",
      "rank": 4,
      "confidence": 0.6484,
-     "latency_ms": 24,
+     "latency_ms": 29,
      "timings_ms": {
-      "embed": 19,
-      "search": 5
+      "embed": 23,
+      "search": 6
      },
      "searched_text": "How much can I miss class in the engineering pathway program?",
      "top": [
@@ -2601,11 +2601,11 @@
      "id": "tr-17",
      "rank": 4,
      "confidence": 0.6138,
-     "latency_ms": 2182,
+     "latency_ms": 2198,
      "timings_ms": {
-      "translate": 1909,
-      "embed": 267,
-      "search": 6
+      "translate": 2055,
+      "embed": 134,
+      "search": 8
      },
      "searched_text": "What average score is needed to become a distinguished student?",
      "top": [
@@ -2620,10 +2620,10 @@
      "id": "en-17",
      "rank": 1,
      "confidence": 0.6157,
-     "latency_ms": 26,
+     "latency_ms": 38,
      "timings_ms": {
-      "embed": 20,
-      "search": 5
+      "embed": 28,
+      "search": 9
      },
      "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
      "top": [
@@ -2638,11 +2638,11 @@
      "id": "tr-18",
      "rank": null,
      "confidence": 0.6049,
-     "latency_ms": 2165,
+     "latency_ms": 2147,
      "timings_ms": {
-      "translate": 1724,
-      "embed": 436,
-      "search": 5
+      "translate": 1815,
+      "embed": 326,
+      "search": 6
      },
      "searched_text": "Who is eligible to apply for admission?",
      "top": [
@@ -2657,10 +2657,10 @@
      "id": "en-18",
      "rank": 1,
      "confidence": 0.5926,
-     "latency_ms": 26,
+     "latency_ms": 34,
      "timings_ms": {
-      "embed": 21,
-      "search": 5
+      "embed": 28,
+      "search": 7
      },
      "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
      "top": [
@@ -2675,10 +2675,10 @@
      "id": "tr-19",
      "rank": 1,
      "confidence": 0.7083,
-     "latency_ms": 2249,
+     "latency_ms": 2336,
      "timings_ms": {
-      "translate": 2146,
-      "embed": 96,
+      "translate": 2217,
+      "embed": 113,
       "search": 6
      },
      "searched_text": "What happens if I get accused of plagiarism in my master's thesis?",
@@ -2694,10 +2694,10 @@
      "id": "en-19",
      "rank": 1,
      "confidence": 0.6009,
-     "latency_ms": 36,
+     "latency_ms": 32,
      "timings_ms": {
-      "embed": 28,
-      "search": 7
+      "embed": 26,
+      "search": 6
      },
      "searched_text": "I already finished a degree somewhere else, will those credits count here?",
      "top": [
@@ -2712,11 +2712,11 @@
      "id": "tr-20",
      "rank": 2,
      "confidence": 0.6814,
-     "latency_ms": 2349,
+     "latency_ms": 2494,
      "timings_ms": {
-      "translate": 2257,
-      "embed": 85,
-      "search": 6
+      "translate": 2376,
+      "embed": 109,
+      "search": 8
      },
      "searched_text": "I would like to be a student representative candidate. What requirements do I need to meet?",
      "top": [
@@ -2731,10 +2731,10 @@
      "id": "en-20",
      "rank": 3,
      "confidence": 0.6266,
-     "latency_ms": 26,
+     "latency_ms": 34,
      "timings_ms": {
-      "embed": 20,
-      "search": 6
+      "embed": 27,
+      "search": 8
      },
      "searched_text": "When are the student council elections?",
      "top": [
@@ -2749,11 +2749,11 @@
      "id": "tr-21",
      "rank": null,
      "confidence": 0.5571,
-     "latency_ms": 2323,
+     "latency_ms": 2609,
      "timings_ms": {
-      "translate": 2218,
-      "embed": 100,
-      "search": 5
+      "translate": 2433,
+      "embed": 169,
+      "search": 7
      },
      "searched_text": "What is the minimum GPA I need to have in order to pursue a dual major?",
      "top": [
@@ -2768,9 +2768,9 @@
      "id": "en-21",
      "rank": null,
      "confidence": 0.4742,
-     "latency_ms": 24,
+     "latency_ms": 28,
      "timings_ms": {
-      "embed": 18,
+      "embed": 22,
       "search": 6
      },
      "searched_text": "What date does add/drop start this spring?",
@@ -2786,10 +2786,10 @@
      "id": "tr-22",
      "rank": null,
      "confidence": 0.5876,
-     "latency_ms": 2150,
+     "latency_ms": 2176,
      "timings_ms": {
-      "translate": 1773,
-      "embed": 373,
+      "translate": 1895,
+      "embed": 276,
       "search": 5
      },
      "searched_text": "What are the tuition fees for this year?",
@@ -2805,9 +2805,9 @@
      "id": "en-22",
      "rank": null,
      "confidence": 0.6253,
-     "latency_ms": 25,
+     "latency_ms": 31,
      "timings_ms": {
-      "embed": 19,
+      "embed": 26,
       "search": 5
      },
      "searched_text": "How much is tuition for international students?",
@@ -2823,10 +2823,10 @@
      "id": "tr-23",
      "rank": null,
      "confidence": 0.4335,
-     "latency_ms": 2146,
+     "latency_ms": 2189,
      "timings_ms": {
-      "translate": 1785,
-      "embed": 356,
+      "translate": 1889,
+      "embed": 294,
       "search": 5
      },
      "searched_text": "What time does the cafeteria close on weekends?",
@@ -2842,10 +2842,10 @@
      "id": "en-23",
      "rank": null,
      "confidence": 0.5505,
-     "latency_ms": 26,
+     "latency_ms": 31,
      "timings_ms": {
-      "embed": 21,
-      "search": 5
+      "embed": 24,
+      "search": 7
      },
      "searched_text": "Do high honor students get a scholarship?",
      "top": [
@@ -2860,11 +2860,11 @@
      "id": "tr-24",
      "rank": null,
      "confidence": 0.4894,
-     "latency_ms": 2153,
+     "latency_ms": 2411,
      "timings_ms": {
-      "translate": 2059,
-      "embed": 90,
-      "search": 5
+      "translate": 2281,
+      "embed": 120,
+      "search": 9
      },
      "searched_text": "What time does the bus from the campus depart for Lefkoşa?",
      "top": [
@@ -2879,10 +2879,10 @@
      "id": "en-24",
      "rank": null,
      "confidence": 0.4248,
-     "latency_ms": 25,
+     "latency_ms": 31,
      "timings_ms": {
-      "embed": 20,
-      "search": 5
+      "embed": 24,
+      "search": 6
      },
      "searched_text": "Where do I get a parking sticker for my car?",
      "top": [
@@ -2897,11 +2897,11 @@
      "id": "tr-25",
      "rank": null,
      "confidence": 0.5287,
-     "latency_ms": 2151,
+     "latency_ms": 2170,
      "timings_ms": {
-      "translate": 1841,
-      "embed": 306,
-      "search": 4
+      "translate": 1923,
+      "embed": 242,
+      "search": 5
      },
      "searched_text": "Can I keep a cat in my dorm room?",
      "top": [
@@ -2916,9 +2916,9 @@
      "id": "en-25",
      "rank": null,
      "confidence": 0.4651,
-     "latency_ms": 24,
+     "latency_ms": 27,
      "timings_ms": {
-      "embed": 19,
+      "embed": 22,
       "search": 5
      },
      "searched_text": "How do I connect my laptop to the campus wifi?",
@@ -2933,48 +2933,48 @@
    ]
   },
   "dense-rerank": {
-   "measured_at": "2026-12-25T14:06:05+00:00",
+   "measured_at": "2026-12-25T15:08:27+00:00",
    "summary": {
     "ranking": {
      "all": {
       "questions": 40,
-      "recall@1": 0.5,
+      "recall@1": 0.525,
       "recall@5": 0.85,
-      "mrr": 0.64,
-      "median_ms": 5402,
-      "p95_ms": 6547
+      "mrr": 0.66,
+      "median_ms": 6086,
+      "p95_ms": 7936
      },
      "tr": {
       "questions": 20,
       "recall@1": 0.35,
       "recall@5": 0.7,
       "mrr": 0.492,
-      "median_ms": 5388,
-      "p95_ms": 6169
+      "median_ms": 6367,
+      "p95_ms": 10164
      },
      "en": {
       "questions": 20,
-      "recall@1": 0.65,
+      "recall@1": 0.7,
       "recall@5": 1,
-      "mrr": 0.787,
-      "median_ms": 5417,
-      "p95_ms": 6608
+      "mrr": 0.829,
+      "median_ms": 5707,
+      "p95_ms": 7621
      },
      "tune": {
       "questions": 20,
       "recall@1": 0.6,
       "recall@5": 0.8,
       "mrr": 0.698,
-      "median_ms": 5556,
-      "p95_ms": 6324
+      "median_ms": 6192,
+      "p95_ms": 7936
      },
      "report": {
       "questions": 20,
-      "recall@1": 0.4,
+      "recall@1": 0.45,
       "recall@5": 0.9,
-      "mrr": 0.581,
-      "median_ms": 5146,
-      "p95_ms": 6547
+      "mrr": 0.622,
+      "median_ms": 5957,
+      "p95_ms": 7713
      }
     },
     "refusal": {
@@ -3001,11 +3001,11 @@
      "id": "tr-01",
      "rank": 1,
      "confidence": 0.2116,
-     "latency_ms": 6086,
+     "latency_ms": 6473,
      "timings_ms": {
-      "embed": 158,
-      "search": 6,
-      "rerank": 5922
+      "embed": 379,
+      "search": 5,
+      "rerank": 6089
      },
      "searched_text": "Yurtta gece geç saatte yüksek sesle müzik dinlersem ne ceza alırım?",
      "top": [
@@ -3020,11 +3020,11 @@
      "id": "en-01",
      "rank": 1,
      "confidence": 0.4557,
-     "latency_ms": 5534,
+     "latency_ms": 4846,
      "timings_ms": {
-      "embed": 172,
+      "embed": 189,
       "search": 4,
-      "rerank": 5358
+      "rerank": 4654
      },
      "searched_text": "I lost my diploma, can I get another one?",
      "top": [
@@ -3039,11 +3039,11 @@
      "id": "tr-02",
      "rank": 1,
      "confidence": 0.0004,
-     "latency_ms": 3899,
+     "latency_ms": 10164,
      "timings_ms": {
-      "embed": 172,
-      "search": 4,
-      "rerank": 3722
+      "embed": 6308,
+      "search": 3,
+      "rerank": 3853
      },
      "searched_text": "Odamda elektrikli ısıtıcı ve ocak yakaladılar, yurttan atılır mıyım?",
      "top": [
@@ -3058,11 +3058,11 @@
      "id": "en-02",
      "rank": 1,
      "confidence": 0.0236,
-     "latency_ms": 6371,
+     "latency_ms": 5957,
      "timings_ms": {
-      "embed": 160,
-      "search": 4,
-      "rerank": 6207
+      "embed": 112,
+      "search": 5,
+      "rerank": 5839
      },
      "searched_text": "what grade do i get if i skip too many classes",
      "top": [
@@ -3077,11 +3077,11 @@
      "id": "tr-03",
      "rank": 1,
      "confidence": 0.0563,
-     "latency_ms": 5634,
+     "latency_ms": 10610,
      "timings_ms": {
-      "embed": 154,
+      "embed": 4930,
       "search": 4,
-      "rerank": 5475
+      "rerank": 5675
      },
      "searched_text": "Yurttan aldığım cezaya itiraz edebilir miyim, kaç günüm var?",
      "top": [
@@ -3096,11 +3096,11 @@
      "id": "en-03",
      "rank": 1,
      "confidence": 0.2647,
-     "latency_ms": 6324,
+     "latency_ms": 5712,
      "timings_ms": {
-      "embed": 176,
+      "embed": 287,
       "search": 3,
-      "rerank": 6145
+      "rerank": 5422
      },
      "searched_text": "My GPA is 1.7 and I'm on probation, can I still take new courses next term?",
      "top": [
@@ -3115,11 +3115,11 @@
      "id": "tr-04",
      "rank": 4,
      "confidence": 0.0001,
-     "latency_ms": 4427,
+     "latency_ms": 7713,
      "timings_ms": {
-      "embed": 161,
-      "search": 3,
-      "rerank": 4263
+      "embed": 3568,
+      "search": 4,
+      "rerank": 4141
      },
      "searched_text": "yurttan donem ortasinda cikarsam param iade olur mu",
      "top": [
@@ -3132,13 +3132,13 @@
     },
     {
      "id": "en-04",
-     "rank": 3,
+     "rank": 1,
      "confidence": 0.1531,
-     "latency_ms": 5307,
+     "latency_ms": 5028,
      "timings_ms": {
-      "embed": 197,
+      "embed": 282,
       "search": 3,
-      "rerank": 5107
+      "rerank": 4742
      },
      "searched_text": "Can I retake a class I passed with a CC to raise my average?",
      "top": [
@@ -3153,11 +3153,11 @@
      "id": "tr-05",
      "rank": 1,
      "confidence": 0.1543,
-     "latency_ms": 5373,
+     "latency_ms": 6103,
      "timings_ms": {
-      "embed": 158,
+      "embed": 94,
       "search": 4,
-      "rerank": 5212
+      "rerank": 6005
      },
      "searched_text": "Bir dönemde en fazla kaç dersten çekilebilirim?",
      "top": [
@@ -3172,11 +3172,11 @@
      "id": "en-05",
      "rank": 1,
      "confidence": 0.4864,
-     "latency_ms": 5759,
+     "latency_ms": 6698,
      "timings_ms": {
-      "embed": 185,
+      "embed": 350,
       "search": 4,
-      "rerank": 5571
+      "rerank": 6345
      },
      "searched_text": "How long do I have to get my incomplete turned into a real grade?",
      "top": [
@@ -3191,11 +3191,11 @@
      "id": "tr-06",
      "rank": 2,
      "confidence": 0.0029,
-     "latency_ms": 6120,
+     "latency_ms": 7067,
      "timings_ms": {
-      "embed": 158,
-      "search": 3,
-      "rerank": 5958
+      "embed": 111,
+      "search": 4,
+      "rerank": 6952
      },
      "searched_text": "Ortalamam 2.6, normal ders yükünün üstüne kaç ders daha alabilirim?",
      "top": [
@@ -3210,11 +3210,11 @@
      "id": "en-06",
      "rank": 1,
      "confidence": 0.8246,
-     "latency_ms": 5146,
+     "latency_ms": 4890,
      "timings_ms": {
-      "embed": 167,
+      "embed": 191,
       "search": 3,
-      "rerank": 4976
+      "rerank": 4695
      },
      "searched_text": "What happens if I just don't register for a semester?",
      "top": [
@@ -3229,11 +3229,11 @@
      "id": "tr-07",
      "rank": null,
      "confidence": 0.0005,
-     "latency_ms": 6169,
+     "latency_ms": 5859,
      "timings_ms": {
-      "embed": 155,
-      "search": 3,
-      "rerank": 6011
+      "embed": 111,
+      "search": 4,
+      "rerank": 5743
      },
      "searched_text": "Raporum var ama sınavı kaçırdım, telafi hakkım oluyor mu?",
      "top": [
@@ -3248,11 +3248,11 @@
      "id": "en-07",
      "rank": 1,
      "confidence": 0.2583,
-     "latency_ms": 5997,
+     "latency_ms": 6192,
      "timings_ms": {
-      "embed": 157,
-      "search": 3,
-      "rerank": 5836
+      "embed": 246,
+      "search": 4,
+      "rerank": 5942
      },
      "searched_text": "The professor made a mistake in my final grade, can it still be fixed?",
      "top": [
@@ -3267,11 +3267,11 @@
      "id": "tr-08",
      "rank": 2,
      "confidence": 0.0207,
-     "latency_ms": 5726,
+     "latency_ms": 6804,
      "timings_ms": {
-      "embed": 176,
-      "search": 3,
-      "rerank": 5546
+      "embed": 246,
+      "search": 4,
+      "rerank": 6555
      },
      "searched_text": "Devlet hastanesinden aldığım raporu okula ne zamana kadar vermem lazım?",
      "top": [
@@ -3286,11 +3286,11 @@
      "id": "en-08",
      "rank": 1,
      "confidence": 0.4547,
-     "latency_ms": 3714,
+     "latency_ms": 4811,
      "timings_ms": {
-      "embed": 171,
-      "search": 3,
-      "rerank": 3539
+      "embed": 234,
+      "search": 7,
+      "rerank": 4570
      },
      "searched_text": "Can the dorm staff search my stuff?",
      "top": [
@@ -3305,11 +3305,11 @@
      "id": "tr-09",
      "rank": 7,
      "confidence": 0.001,
-     "latency_ms": 5926,
+     "latency_ms": 7034,
      "timings_ms": {
-      "embed": 154,
+      "embed": 214,
       "search": 4,
-      "rerank": 5768
+      "rerank": 6816
      },
      "searched_text": "Hazırlıkta devamsızlık sınırı ne, geçersem ne oluyor?",
      "top": [
@@ -3324,11 +3324,11 @@
      "id": "en-09",
      "rank": 1,
      "confidence": 0.0747,
-     "latency_ms": 3689,
+     "latency_ms": 4291,
      "timings_ms": {
-      "embed": 169,
-      "search": 3,
-      "rerank": 3516
+      "embed": 190,
+      "search": 4,
+      "rerank": 4097
      },
      "searched_text": "Is it ok to have beer in my dorm room?",
      "top": [
@@ -3343,11 +3343,11 @@
      "id": "tr-10",
      "rank": 3,
      "confidence": 0.003,
-     "latency_ms": 6547,
+     "latency_ms": 7594,
      "timings_ms": {
-      "embed": 171,
-      "search": 3,
-      "rerank": 6374
+      "embed": 308,
+      "search": 4,
+      "rerank": 7283
      },
      "searched_text": "Hazırlığı iki yılda bitiremezsem okulla ilişiğim kesilir mi?",
      "top": [
@@ -3362,11 +3362,11 @@
      "id": "en-10",
      "rank": 1,
      "confidence": 0.1842,
-     "latency_ms": 3475,
+     "latency_ms": 3973,
      "timings_ms": {
-      "embed": 172,
-      "search": 4,
-      "rerank": 3299
+      "embed": 237,
+      "search": 3,
+      "rerank": 3733
      },
      "searched_text": "Does the campus pay for my medicine if I go to a hospital in town?",
      "top": [
@@ -3381,11 +3381,11 @@
      "id": "tr-11",
      "rank": 6,
      "confidence": 0.0008,
-     "latency_ms": 5556,
+     "latency_ms": 6929,
      "timings_ms": {
-      "embed": 163,
-      "search": 3,
-      "rerank": 5390
+      "embed": 325,
+      "search": 4,
+      "rerank": 6600
      },
      "searched_text": "Hazırlığı atlamak için yeterlik sınavından kaç almam gerekiyor?",
      "top": [
@@ -3400,11 +3400,11 @@
      "id": "en-11",
      "rank": 1,
      "confidence": 0.931,
-     "latency_ms": 5980,
+     "latency_ms": 6924,
      "timings_ms": {
-      "embed": 169,
-      "search": 3,
-      "rerank": 5807
+      "embed": 189,
+      "search": 4,
+      "rerank": 6731
      },
      "searched_text": "What's the longest I can take to finish a master's with a thesis?",
      "top": [
@@ -3419,11 +3419,11 @@
      "id": "tr-12",
      "rank": 13,
      "confidence": 0.0008,
-     "latency_ms": 6123,
+     "latency_ms": 6729,
      "timings_ms": {
-      "embed": 148,
-      "search": 3,
-      "rerank": 5972
+      "embed": 215,
+      "search": 4,
+      "rerank": 6510
      },
      "searched_text": "Yan dal yapmak için not ortalamam kaç olmalı?",
      "top": [
@@ -3438,11 +3438,11 @@
      "id": "en-12",
      "rank": 3,
      "confidence": 0.0438,
-     "latency_ms": 4894,
+     "latency_ms": 5375,
      "timings_ms": {
-      "embed": 171,
-      "search": 4,
-      "rerank": 4719
+      "embed": 26,
+      "search": 5,
+      "rerank": 5345
      },
      "searched_text": "Can I drop a course as a PhD student?",
      "top": [
@@ -3457,11 +3457,11 @@
      "id": "tr-13",
      "rank": 3,
      "confidence": 0.2065,
-     "latency_ms": 3790,
+     "latency_ms": 4426,
      "timings_ms": {
-      "embed": 158,
-      "search": 3,
-      "rerank": 3629
+      "embed": 227,
+      "search": 4,
+      "rerank": 4196
      },
      "searched_text": "Bir dönemliğine Ankara kampüsüne gitmek istiyorum, şartları neler?",
      "top": [
@@ -3476,11 +3476,11 @@
      "id": "en-13",
      "rank": 1,
      "confidence": 0.0351,
-     "latency_ms": 6007,
+     "latency_ms": 6679,
      "timings_ms": {
-      "embed": 139,
+      "embed": 320,
       "search": 4,
-      "rerank": 5865
+      "rerank": 6355
      },
      "searched_text": "How many times can I fail the PhD qualifying exam before I'm kicked out?",
      "top": [
@@ -3495,11 +3495,11 @@
      "id": "tr-14",
      "rank": 1,
      "confidence": 0.0026,
-     "latency_ms": 5663,
+     "latency_ms": 6355,
      "timings_ms": {
-      "embed": 177,
+      "embed": 202,
       "search": 3,
-      "rerank": 5482
+      "rerank": 6149
      },
      "searched_text": "Mezun olmama tek ders kaldı ama 7 yılım da doldu, şimdi ne olacak?",
      "top": [
@@ -3512,13 +3512,13 @@
     },
     {
      "id": "en-14",
-     "rank": 3,
+     "rank": 2,
      "confidence": 0.9634,
-     "latency_ms": 6010,
+     "latency_ms": 6419,
      "timings_ms": {
-      "embed": 216,
-      "search": 3,
-      "rerank": 5790
+      "embed": 286,
+      "search": 4,
+      "rerank": 6129
      },
      "searched_text": "I want to switch from another university to METU, what GPA do I need?",
      "top": [
@@ -3533,11 +3533,11 @@
      "id": "tr-15",
      "rank": 1,
      "confidence": 0.2211,
-     "latency_ms": 4587,
+     "latency_ms": 4957,
      "timings_ms": {
-      "embed": 151,
-      "search": 3,
-      "rerank": 4432
+      "embed": 269,
+      "search": 4,
+      "rerank": 4685
      },
      "searched_text": "Yaz okulunda üç ders alabilir miyim?",
      "top": [
@@ -3552,11 +3552,11 @@
      "id": "en-15",
      "rank": 2,
      "confidence": 0.5651,
-     "latency_ms": 4728,
+     "latency_ms": 5320,
      "timings_ms": {
-      "embed": 141,
-      "search": 4,
-      "rerank": 4583
+      "embed": 194,
+      "search": 3,
+      "rerank": 5123
      },
      "searched_text": "Do I get my application fee back if my transfer application was missing a document?",
      "top": [
@@ -3571,11 +3571,11 @@
      "id": "tr-16",
      "rank": 5,
      "confidence": 0.0041,
-     "latency_ms": 5060,
+     "latency_ms": 6069,
      "timings_ms": {
-      "embed": 151,
+      "embed": 191,
       "search": 4,
-      "rerank": 4905
+      "rerank": 5874
      },
      "searched_text": "Bölümdeyim, dönem dondurmak için en geç ne zaman başvurmalıyım?",
      "top": [
@@ -3590,11 +3590,11 @@
      "id": "en-16",
      "rank": 4,
      "confidence": 0.2371,
-     "latency_ms": 5762,
+     "latency_ms": 5607,
      "timings_ms": {
-      "embed": 166,
+      "embed": 232,
       "search": 3,
-      "rerank": 5593
+      "rerank": 5371
      },
      "searched_text": "How much can I miss class in the engineering pathway program?",
      "top": [
@@ -3609,11 +3609,11 @@
      "id": "tr-17",
      "rank": 4,
      "confidence": 0.0027,
-     "latency_ms": 6074,
+     "latency_ms": 6836,
      "timings_ms": {
-      "embed": 192,
-      "search": 3,
-      "rerank": 5878
+      "embed": 306,
+      "search": 4,
+      "rerank": 6527
      },
      "searched_text": "Şeref öğrencisi olmak için ortalama kaç olmalı?",
      "top": [
@@ -3628,11 +3628,11 @@
      "id": "en-17",
      "rank": 1,
      "confidence": 0.0894,
-     "latency_ms": 5417,
+     "latency_ms": 6329,
      "timings_ms": {
-      "embed": 159,
+      "embed": 280,
       "search": 3,
-      "rerank": 5256
+      "rerank": 6046
      },
      "searched_text": "My friend isn't enrolled here but wants to take a couple of classes, for how many semesters can he do that?",
      "top": [
@@ -3647,11 +3647,11 @@
      "id": "tr-18",
      "rank": null,
      "confidence": 0.0,
-     "latency_ms": 4983,
+     "latency_ms": 5882,
      "timings_ms": {
-      "embed": 165,
-      "search": 3,
-      "rerank": 4815
+      "embed": 130,
+      "search": 4,
+      "rerank": 5748
      },
      "searched_text": "Bütünlemeye kimler girebiliyor?",
      "top": [
@@ -3666,11 +3666,11 @@
      "id": "en-18",
      "rank": 1,
      "confidence": 0.0358,
-     "latency_ms": 6608,
+     "latency_ms": 7621,
      "timings_ms": {
-      "embed": 157,
-      "search": 3,
-      "rerank": 6447
+      "embed": 62,
+      "search": 4,
+      "rerank": 7555
      },
      "searched_text": "If two people tie for first place at graduation, who gets the top rank?",
      "top": [
@@ -3685,11 +3685,11 @@
      "id": "tr-19",
      "rank": 13,
      "confidence": 0.0006,
-     "latency_ms": 5845,
+     "latency_ms": 7290,
      "timings_ms": {
-      "embed": 171,
-      "search": 4,
-      "rerank": 5670
+      "embed": 245,
+      "search": 5,
+      "rerank": 7040
      },
      "searched_text": "Yüksek lisans tezimde intihal çıkarsa ne olur?",
      "top": [
@@ -3704,11 +3704,11 @@
      "id": "en-19",
      "rank": 2,
      "confidence": 0.2068,
-     "latency_ms": 6739,
+     "latency_ms": 7936,
      "timings_ms": {
-      "embed": 175,
-      "search": 3,
-      "rerank": 6561
+      "embed": 348,
+      "search": 4,
+      "rerank": 7583
      },
      "searched_text": "I already finished a degree somewhere else, will those credits count here?",
      "top": [
@@ -3723,11 +3723,11 @@
      "id": "tr-20",
      "rank": 1,
      "confidence": 0.8653,
-     "latency_ms": 5274,
+     "latency_ms": 5554,
      "timings_ms": {
-      "embed": 153,
-      "search": 3,
-      "rerank": 5117
+      "embed": 25,
+      "search": 4,
+      "rerank": 5525
      },
      "searched_text": "Öğrenci temsilcisi adayı olmak istiyorum, hangi şartları sağlamam lazım?",
      "top": [
@@ -3742,11 +3742,11 @@
      "id": "en-20",
      "rank": 2,
      "confidence": 0.6925,
-     "latency_ms": 4164,
+     "latency_ms": 4551,
      "timings_ms": {
-      "embed": 183,
+      "embed": 170,
       "search": 3,
-      "rerank": 3978
+      "rerank": 4377
      },
      "searched_text": "When are the student council elections?",
      "top": [
@@ -3761,11 +3761,11 @@
      "id": "tr-21",
      "rank": null,
      "confidence": 0.0004,
-     "latency_ms": 5388,
+     "latency_ms": 6367,
      "timings_ms": {
-      "embed": 162,
-      "search": 3,
-      "rerank": 5222
+      "embed": 304,
+      "search": 4,
+      "rerank": 6058
      },
      "searched_text": "Çift anadal yapmak için ortalamam en az kaç olmalı?",
      "top": [
@@ -3780,11 +3780,11 @@
      "id": "en-21",
      "rank": null,
      "confidence": 0.1504,
-     "latency_ms": 4747,
+     "latency_ms": 5853,
      "timings_ms": {
-      "embed": 150,
+      "embed": 330,
       "search": 4,
-      "rerank": 4594
+      "rerank": 5520
      },
      "searched_text": "What date does add/drop start this spring?",
      "top": [
@@ -3799,11 +3799,11 @@
      "id": "tr-22",
      "rank": null,
      "confidence": 0.0011,
-     "latency_ms": 3376,
+     "latency_ms": 4639,
      "timings_ms": {
-      "embed": 146,
-      "search": 4,
-      "rerank": 3226
+      "embed": 275,
+      "search": 5,
+      "rerank": 4359
      },
      "searched_text": "Bu yıl yurt ücretleri ne kadar?",
      "top": [
@@ -3818,11 +3818,11 @@
      "id": "en-22",
      "rank": null,
      "confidence": 0.0143,
-     "latency_ms": 3840,
+     "latency_ms": 5260,
      "timings_ms": {
-      "embed": 148,
-      "search": 3,
-      "rerank": 3689
+      "embed": 74,
+      "search": 9,
+      "rerank": 5176
      },
      "searched_text": "How much is tuition for international students?",
      "top": [
@@ -3837,11 +3837,11 @@
      "id": "tr-23",
      "rank": null,
      "confidence": 0.0001,
-     "latency_ms": 4514,
+     "latency_ms": 5549,
      "timings_ms": {
-      "embed": 145,
-      "search": 4,
-      "rerank": 4365
+      "embed": 78,
+      "search": 5,
+      "rerank": 5466
      },
      "searched_text": "Yemekhane hafta sonu kaçta kapanıyor?",
      "top": [
@@ -3856,11 +3856,11 @@
      "id": "en-23",
      "rank": null,
      "confidence": 0.0512,
-     "latency_ms": 6199,
+     "latency_ms": 7386,
      "timings_ms": {
-      "embed": 146,
-      "search": 3,
-      "rerank": 6049
+      "embed": 215,
+      "search": 4,
+      "rerank": 7168
      },
      "searched_text": "Do high honor students get a scholarship?",
      "top": [
@@ -3875,11 +3875,11 @@
      "id": "tr-24",
      "rank": null,
      "confidence": 0.0001,
-     "latency_ms": 4838,
+     "latency_ms": 6188,
      "timings_ms": {
-      "embed": 156,
+      "embed": 97,
       "search": 4,
-      "rerank": 4679
+      "rerank": 6087
      },
      "searched_text": "Kampüsten Lefkoşa'ya otobüs kaçta kalkıyor?",
      "top": [
@@ -3894,11 +3894,11 @@
      "id": "en-24",
      "rank": null,
      "confidence": 0.0,
-     "latency_ms": 4433,
+     "latency_ms": 5707,
      "timings_ms": {
-      "embed": 173,
-      "search": 3,
-      "rerank": 4257
+      "embed": 39,
+      "search": 7,
+      "rerank": 5661
      },
      "searched_text": "Where do I get a parking sticker for my car?",
      "top": [
@@ -3913,11 +3913,11 @@
      "id": "tr-25",
      "rank": null,
      "confidence": 0.0,
-     "latency_ms": 4474,
+     "latency_ms": 5218,
      "timings_ms": {
-      "embed": 148,
-      "search": 3,
-      "rerank": 4323
+      "embed": 269,
+      "search": 4,
+      "rerank": 4945
      },
      "searched_text": "Yurtta kedi besleyebilir miyim?",
      "top": [
@@ -3932,11 +3932,11 @@
      "id": "en-25",
      "rank": null,
      "confidence": 0.0001,
-     "latency_ms": 4116,
+     "latency_ms": 4539,
      "timings_ms": {
-      "embed": 147,
-      "search": 3,
-      "rerank": 3965
+      "embed": 79,
+      "search": 4,
+      "rerank": 4456
      },
      "searched_text": "How do I connect my laptop to the campus wifi?",
      "top": [

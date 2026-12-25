@@ -30,7 +30,7 @@ class Question(BaseModel):
     id: str
     language: Literal["tr", "en"]
     split: Literal["tune", "report"]
-    status: Literal["unverified", "verified"]
+    status: Literal["unverified", "ai-reviewed", "verified"]  # verified: by a person
     question: str
     answerable: bool
     # Any one of these is a correct result.

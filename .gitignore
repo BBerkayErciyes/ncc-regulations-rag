@@ -25,5 +25,6 @@ dist/
 .vscode/
 .DS_Store
 
-# evaluation review file: contains regulation text
+# evaluation files that contain regulation text
 backend/eval/review.md
+backend/eval/corpus.txt

@@ -2,6 +2,7 @@ import argparse
 import json
 import logging
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -104,8 +105,9 @@ def main() -> int:
         return 1
 
     summaries = {name: summarise(outcomes) for name, outcomes in results.items()}
-    unverified = sum(question.status == "unverified" for question in questions)
-    print(f"{unverified} of {len(questions)} labels are unverified.\n")
+    statuses = Counter(question.status for question in questions)
+    labels = ", ".join(f"{count} {status}" for status, count in statuses.items())
+    print(f'Labels: {labels}. Only "verified" ones were checked by a person.\n')
     print(ranking_table(summaries))
     print("\nThresholds are tuned on one half of the questions and applied to the other.\n")
     print(refusal_table(summaries))
@@ -116,7 +118,7 @@ def main() -> int:
             kept = json.loads(args.output.read_text(encoding="utf-8"))["variants"]
         measured_at = datetime.now(UTC).isoformat(timespec="seconds")
         record = {
-            "labels": f"{unverified} of {len(questions)} unverified",
+            "labels": labels,
             "models": {
                 "embedding": settings.embedding_model,
                 "translation": settings.translation_model,
