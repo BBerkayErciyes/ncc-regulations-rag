@@ -4,8 +4,8 @@ A question answering assistant over the public METU Northern Cyprus Campus regul
 directives ([list](https://ncc.metu.edu.tr/node/792)). Users ask in Turkish or English and get
 answers that cite the article they come from.
 
-Status: phases 1 (scaffold, schema, ingestion), 2 (retrieval and its evaluation) and 3 (answers with
-citations) are implemented. The web interface is not built yet.
+Status: phases 1 (scaffold, schema, ingestion), 2 (retrieval and its evaluation), 3 (answers with
+citations) and 4 (web interface, described in [ui.md](ui.md)) are implemented.
 
 ## Stack
 

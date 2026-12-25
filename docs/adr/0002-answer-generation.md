@@ -158,5 +158,5 @@ Reading run 1 against the articles, again by an AI, showed that these problems r
 - Answers in Turkish need two calls, so the daily quota covers fewer questions and they are slower.
 - Without a key the application still starts and searches; questions that pass the gate return
   `llm_unavailable`.
-- The free tier has request limits that Google does not publish per model. The endpoint has no
-  limit of its own and must get one before it is exposed to the public.
+- The free tier has request limits that Google does not publish per model. The endpoint
+  limits the questions per client (`ANSWER_RATE_LIMIT`), not those of all clients together.

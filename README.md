@@ -4,16 +4,16 @@ A question answering assistant over the public
 [METU Northern Cyprus Campus regulations and directives](https://ncc.metu.edu.tr/node/792).
 Ask in Turkish or English and get an answer that cites the articles it comes from, or a refusal.
 
-**Status:** phase 3. Ingestion, retrieval and answers with citations work and are measured on a
-question set. The web interface is not built yet. The design is in
-[docs/architecture.md](docs/architecture.md).
+**Status:** phase 4. Ingestion, retrieval, answers with citations and the web interface work; the
+answers are measured on a question set. Nothing is deployed. The design is in
+[docs/architecture.md](docs/architecture.md) and [docs/ui.md](docs/ui.md).
 
 This is an unofficial project. The university's own pages are the authoritative text, and several
 of them state that the Turkish version prevails.
 
 ## Setup
 
-Needs Docker, Python 3.12+ and [Ollama](https://ollama.com).
+Needs Docker, Python 3.12+, Node.js 24 and [Ollama](https://ollama.com).
 
 ```sh
 cp .env.example .env          # set a password, in both places
@@ -42,6 +42,19 @@ site's robots.txt asks, so a run takes a few minutes. The exit code is 1 if a do
 
 Downloaded documents are processed in memory and are not part of this repository.
 
+## Web interface
+
+With the database and Ollama running and the documents ingested:
+
+```sh
+cd backend && uvicorn app.main:app --port 8001    # first terminal
+cd frontend && npm ci && npm run dev              # second terminal, http://localhost:5173
+```
+
+`npm run dev:mock` needs no backend and no key: it shows made-up answers, and
+[docs/ui.md](docs/ui.md#development-without-the-model) says how to see every state. `API_URL` points
+the dev server at another address, such as `http://127.0.0.1:8000` for the API in Docker.
+
 ## Answers
 
 Set `GEMINI_API_KEY` in `.env` ([get a key](https://aistudio.google.com/apikey)). `GEMINI_MODEL`
@@ -59,9 +72,13 @@ curl http://127.0.0.1:8001/api/answer -H "Content-Type: application/json" \
 | --- | --- |
 | `status` | `answered`, `refused` (the regulations do not seem to answer it) or `llm_unavailable` |
 | `answer` | The answer in the language of the question; `null` unless `answered` |
-| `citations` | Document, article number, title and source URL of every article the answer relies on |
-| `retrieved_articles` | For `llm_unavailable` only: the articles that were found, with their text |
+| `citations` | Document, article number, title, source URL and full text of every article the answer relies on |
+| `retrieved_articles` | For `llm_unavailable` only: the articles that were found, in the same form |
 | `disclaimer` | A reminder that the Turkish version of the regulations is binding |
+
+One client may ask `ANSWER_RATE_LIMIT` questions in any 60 seconds, 5 by default; after that the
+reply is HTTP 429 with `Retry-After`. The counts are in the memory of one process and go by IP
+address. Everyone behind a proxy counts as one client until the server is told to trust that proxy.
 
 A citation is checked against the articles that were sent to the model. That does not prove that the
 answer reads them correctly, so open the source before relying on it. Without a key the application
@@ -135,7 +152,8 @@ ruff check . && ruff format --check .
 pytest                              # set TEST_DATABASE_URL to include the database tests
 
 cd frontend
-npm ci && npm run build
+npm ci
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
 Point `TEST_DATABASE_URL` at a separate, migrated database. The tests roll back everything they
