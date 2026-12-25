@@ -48,7 +48,8 @@ answer is empty. Invalid output is never shown.
 answer, and the question is refused.
 
 **Failure.** Timeouts, connection errors, HTTP 408, 429 and 5xx, and invalid output are tried up to
-three times with growing pauses. Other errors, such as a missing or wrong key, are not retried.
+three times with growing pauses, or the pause the provider asks for, but never more than 8 seconds.
+Other errors, such as a missing or wrong key, are not retried.
 After that the response has the status `llm_unavailable`, no answer, and the retrieved articles.
 The SDK's own retries are off, so that there is one limit and not two.
 
@@ -56,6 +57,37 @@ The SDK's own retries are off, so that there is one limit and not two.
 article number, title, source URL), `retrieved_articles` (only for `llm_unavailable`) and a
 `disclaimer` that the Turkish version of the regulations is binding. The answer and the disclaimer
 are in the language of the question, which is detected by code and not left to the model.
+
+## Results
+
+All 50 questions of the evaluation set, answered once with `ncc-eval answers` and
+`gemini-3.5-flash-lite`. **The labels were written and reviewed by an AI; no person has verified
+them.** The prompt was fixed before the run and not changed afterwards.
+
+| | all | Turkish | English |
+| --- | --- | --- | --- |
+| Unanswerable questions refused | 10 of 10 | 5 of 5 | 5 of 5 |
+| - by the threshold, by the model | 7, 3 | 4, 1 | 3, 2 |
+| Answerable questions answered | 34 of 40 | 15 of 20 | 19 of 20 |
+| Answers citing an expected article | 34 of 34 | 15 of 15 | 19 of 19 |
+| Answerable questions refused | 6 of 40 | 5 of 20 | 1 of 20 |
+| `llm_unavailable` at the end | 0 | 0 | 0 |
+
+- **One question first ended in `llm_unavailable`**, after a single HTTP 503. The code gave up
+  because the server asked for a long pause. That pause is now limited instead, and the question was
+  answered when the run was resumed.
+- **Five of the six false refusals come from retrieval.** The threshold stopped one, and for four the
+  expected article was not among the five hits. In the sixth (tr-09) one of two expected articles was
+  sent, but not the one with the attendance limit that was asked for.
+- **A right citation is not a right answer.** Reading the answers against the articles showed two
+  with a wrong statement, both in Turkish: tr-01 names a reprimand where the article says warning,
+  and tr-13 says non-credit where the article says credit courses. A third, tr-02, has two Korean
+  letters inside a Turkish word. All three count as successes in the table. That reading was done by
+  an AI too and did not cover every answer.
+- Ten unanswerable questions are too few for a refusal rate, and half of them were used to tune the
+  threshold.
+
+Results per question, without the answers, are in `backend/eval/answer_results.json`.
 
 ## Consequences
 
